@@ -29,7 +29,7 @@ The Court's power is measured in SATED MARKERS, blood harvested from others, kep
 
 BLOOD MARKERS on a Court model function as normal: your opponent may spend them against your rolls — they are a weakness. SATED MARKERS are the Court's strength, fuelling its states and abilities. A model can hold a maximum of 6 Sated Markers. Track them with a distinct counter.
 
-The Feed ACTION: a model with the FEED keyword may take a Feed ACTION against an enemy model, or a friendly non-VAMPIRE model, within 1" that has no BLESSING MARKERS and does not have the ARTIFICIAL keyword, then take a Risky Success Roll. On a Success, place 1 BLOOD MARKER on that model and the feeding model gains 1 SATED MARKER. Feed is a Risky action — a failure ends the Activation — so it is usually taken last.
+The Feed ACTION: a model with the FEED keyword may take a Feed ACTION against an enemy model, or a friendly non-VAMPIRE model, within 1" that has no BLESSING MARKERS and does not have the ARTIFICIAL keyword, then take a Risky Success Roll. On a Success, place 1 BLOOD MARKER on that model and the feeding model gains 1 SATED MARKER. Feed is a Risky action — a failure ends the Activation — so it is usually taken last. The exception is a friendly Bled, which offers the vein and needs no roll (see the Bled's Offer the Vein).
 
 ### THE STATE LADDER
 
@@ -518,7 +518,7 @@ Leech only. A Bled chained at the shoulder, walking where it is walked. Chained 
 
 **Cattle:** When a Bled is taken Out of Action by an enemy, a friendly vampire within 3" may immediately gain 1 Sated.
 
-**Offer the Vein:** Once per Activation, a friendly VAMPIRE within 1" of a friendly Bled may take a Feed ACTION targeting it, adding +1 DICE to the Risky Success Roll. On a Success or Critical Success, place the BLOOD MARKER and the vampire gains its Sated as normal; then make an Injury Roll against the Bled, which may take it Out of Action. On a Failure, the Bled suffers no Injury Roll and the vampire's Activation ends as normal.
+**Offer the Vein:** Once per Activation, a friendly VAMPIRE with the FEED keyword within 1" of a friendly Bled may take a Feed ACTION targeting it without taking a Success Roll: the Bled is offering. Place the BLOOD MARKER on the Bled and the vampire gains its Sated as normal; then make an Injury Roll against the Bled, which may take it Out of Action.
 
 ---
 
@@ -532,7 +532,7 @@ Leech only. A Bled chained at the shoulder, walking where it is walked. Chained 
 
 | Movement | Ranged | Melee | Armour | Base |
 |---|---|---|---|---|
-| 6"/Infantry | — | +0 DICE | −1 | 25mm |
+| 6"/Infantry | — | +0 DICE | 0 | 25mm |
 
 **Battlekit:** The Vein-Wife has Standard Armour, a Gas Mask, a Medi-kit and a Culling Knife.  
 **Keywords:** NEGATE X
@@ -559,23 +559,6 @@ Leech only. A Bled chained at the shoulder, walking where it is walked. Chained 
 **Unmoved:** A Călușar cannot be moved by any rule other than its own Activation.
 
 **The Dance (ACTION):** Take a Risky Success Roll. On a Failure the Călușar's Activation ends. On a Success or Critical Success, remove 2 Sated from a friendly VAMPIRE within 3".
-
-**Limited Potential:** This model cannot have more than 7 Experience Points.
-
-### THE SOLOMONAR — 3☼
-
-*0–1 per Warband. Ten scholars enter the Scholomance; nine walk out. He paid, and owes nothing to anyone since.*
-
-| Movement | Ranged | Melee | Armour | Base |
-|---|---|---|---|---|
-| 6"/Infantry | +1 DICE | +0 DICE | 0 | 32mm |
-
-**Battlekit:** The Solomonar has a Polearm — an iron-shod weather-staff.  
-**Keywords:** NEGATE X
-
-**The Rain-Book (ACTION):** Take a Risky Success Roll. On a Failure the Solomonar's Activation ends. On a Success pick one of the following; on a Critical Success pick one or both. The effect lasts until the start of his next Activation. Hail: -1 DICE to all Ranged Attacks made by any model. Mountain Fog: no model may be targeted by a Ranged Attack made from more than 12" away.
-
-**Mist of the Passes:** -1 DICE to Ranged Attacks that target the Solomonar.
 
 **Limited Potential:** This model cannot have more than 7 Experience Points.
 
@@ -616,6 +599,7 @@ A Court of the Dragon Warband may purchase the Court Glory Items. It may also pu
 | The Cask Cart | Limit 1 | 3☼ |
 | The Cup of Târgoviște | VAMPIRE only, Limit 1 | 3☼ |
 | The Grave-Nail | Limit 2 | 3☼ |
+| The Rain-Book | Limit 1 | 3☼ |
 | The Rookery | Limit 1 | 3☼ |
 | The Vesper Bell | VAMPIRE only, Limit 1 | 4☼ |
 | The Bucium of the Pass | DOMINION only, Limit 1 | 5☼ |
@@ -646,6 +630,9 @@ Represented by a model or marker on a 25mm base. What is in it is not water. Set
 
 **The Grave-Nail**  
 1-Handed Melee, ARMOUR PIERCING. Gravediggers hammer a square iron nail through the skull before the lid goes down, so that what is in the box stays in the box. Drawn out and set into a haft, it keeps the only trick it ever knew.
+
+**The Rain-Book**  
+HELD, Limit 1. Ten scholars enter the Scholomance; nine walk out. The tenth left his book behind, and the weather in it still answers. Read the Weather ACTION: take a Risky Success Roll. On a Failure the model's Activation ends. On a Success pick one of the following; on a Critical Success pick one or both. Each lasts until the start of the bearer's next Activation. Hail: -1 DICE to all Ranged Attacks made by any model. Mountain Fog: no model may be targeted by a Ranged Attack made from more than 12" away.
 
 **The Rookery**  
 A wicker loft strapped to the baggage wagon; what lives in it is not tame and is not fed enough to leave. The Loft Is Never Empty: not allocated to a model; add it to your Arsenal. In each game you may deploy 1 Strix in addition to the models in your Warband. It does not count towards your Warband's model count, Threshold Value or Field Strength, and is not counted as part of your Warband for Morale Checks. If it is taken Out of Action, do not roll for its survival — it is replaced free of charge before your next game.
