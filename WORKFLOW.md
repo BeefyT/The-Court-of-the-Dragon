@@ -141,14 +141,17 @@ Almost all of it is generated. A few sections are prose constants inside
 - **THE BLOODLINES** — the Elder Bloodline Skill Tables. The app can hold the
   three Elder Blood purchases as upgrades, but not the skill tables.
 
-- **The campaign tables** — the Grave-Soil Table and the Court of the Dragon
-  Exploration rulings (`GRAVE_SOIL`, `EXPLORATION`). They print under the
-  Long Hunger rule text, which itself comes from the JSON.
-
 To change any of these, edit the constant in `gen_codex.py`, then rebuild.
 Everything else — armoury tables, Court Battlekit, all warband entries,
 mercenaries, glory items, special rules, the campaign rule text — comes from the
 JSON.
+
+**The Grave-Soil and Exploration tables live in the JSON**, as the faction rules
+"Campaign: The Grave-Soil Table" and "Campaign: Exploration Rulings", one
+paragraph per row, so the app shows them. `gen_codex.py` rebuilds them into
+tables and stops with an error if a row is not in the expected format
+(`<D66> - <Result>: <effect> Thirst: <n>.` and `<Table> <roll> - <Location>:
+<ruling>`).
 
 **The campaign supplement is generated too.** `gen_codex.py` also writes
 `docs/Court-of-the-Dragon-Campaign.md` from the same campaign text plus the

@@ -14,6 +14,8 @@ text. Shapes follow the app's data snapshot
   explorationlocation           Court-only options on existing Locations, and
                                 A Sealed Crypt on Legendary 28 (an empty roll)
   factionmodelrelationship      the Bled the Survivor Location adds
+  factionrule                   the Grave-Soil Table and the Exploration rulings,
+                                as text the app shows (one paragraph per row)
   upgrade + modelupgraderel.    The Embrace: a Bled upgrade that swaps it for a
                                 Boyar (the app's replace_model hook)
 
@@ -196,6 +198,113 @@ SKILLS = [
 ] + [patron_skill(e) for e in ELDER_NAME]
 
 
+
+# ---------------------------------------------------------------- rule text
+# The two campaign tables, as faction rules so the app shows them. One
+# paragraph per row in a fixed format that gen_codex.py turns back into tables:
+#   "<D66> - <Result>: <effect> Thirst: <n>."
+#   "<Table> <roll> - <Location>: <ruling>"
+def P(*p):
+    return [{"tags": {"desc_type": "paragraph"}, "content": x} for x in p]
+
+
+GRAVE_SOIL_ROWS = [
+    ("11", "Lost to the Hunger", "It gains Thirst Markers until it is Lost.", "to Lost"),
+    ("12", "Staked", "The enemy has the head and the heart. Resolve as Captured: your "
+     "opponent may ransom it back, and if the ransom is paid, treat this result as "
+     "Grave-Sleep. If no ransom is paid, it misses the next game and the captor "
+     "gains 2 Glory.", "2 if not ransomed"),
+    ("13", "Grave-Palsy", "All Success Rolls for this model are Risky Success Rolls.", "1"),
+    ("14", "Consecrated Wound", "A blessed blade's cut that will not close. Its "
+     "REGENERATE is reduced by 1 (minimum 0).", "1"),
+    ("15", "Sun-Blind", "-1 DICE to its Ranged Attacks; what the sun burns does not "
+     "regrow. If it suffers this a second time, it is Lost.", "1"),
+    ("16", "The Stake Is Still In", "+1 INJURY DICE to Injury Rolls for attacks that "
+     "target it.", "1"),
+    ("21", "Restless in the Coffin", "It must be the first model you deploy in any game "
+     "it takes part in, and loses INFILTRATOR.", "1"),
+    ("22", "A Century Forgotten", "It can no longer gain Experience. It may be assigned "
+     "Promotion Dice as if it were a Troop; if one rolls a 6, it regains the ability "
+     "to gain Experience.", "1"),
+    ("23", "Sun-Sick", "The first time it is deployed in a game, roll a D6. On a 1-2, "
+     "-1 DICE to its rolls for the rest of the game.", "1"),
+    ("24", "Fear of the Slayer", "Write down the enemy Warband. -1 DICE to its Melee "
+     "Attacks against models from that Warband.", "1"),
+    ("25", "Solitary Hunger", "It cannot be deployed within 8\" of a friendly model.", "1"),
+    ("26", "The Counting", "The strigoi's curse: it must count every spilled seed. At "
+     "the start of each of its Activations, roll a D6. On a 1 it takes no ACTIONS "
+     "that Activation.", "1"),
+    ("31", "Sluggish Blood", "While it is in its Base state (0-2 Sated), -2\" Movement "
+     "and -1 DICE to the Risky Success Roll for its Dash ACTIONS.", "1"),
+    ("32", "Blood-Price", "Before you deploy it, spend 1 Vintage or 10 ducats from your "
+     "Strongbox. This does not count towards your Threshold Value.", "1"),
+    ("33", "The Elder's Voice", "When it is Activated more than 1\" from any enemy "
+     "model, its first ACTION must be a Dash, and the first 3\" of that move must be "
+     "in a straight line away from where it started. If it is Down, it stands and "
+     "moves 3\" in a straight line away.", "1"),
+    ("34", "Thin Blood", "-1 DICE to the Risky Success Roll for its Feed ACTION.", "1"),
+    ("35", "Torpor", "It cannot be used in the next game.", "1"),
+    ("36", "Grave-Robbed", "All of its Battlekit is lost, unless it cannot be removed.", "0"),
+    ("41-63", "Grave-Sleep", "No effect.", "0"),
+    ("64", "Fattened", "Remove 1 Thirst Marker from it.", "-1"),
+    ("65", "Bitter Vintage", "It gains D3 Experience.", "0"),
+    ("66", "Grudge of the Blood", "Write down the enemy Warband. +1 DICE to its Melee "
+     "Attacks against models from that Warband.", "0"),
+]
+
+EXPLORATION_ROWS = [
+    ("Common", 4, "Moonshine Stash", "Sell, or Cellar It: gain 3 Vintage."),
+    ("Common", 9, "Survivor", "Add a Bled with no Battlekit, or Drain Them: gain 2 Vintage."),
+    ("Common", 16, "Sniper's Lair", "A Vein-Seeker Rifle. If you cannot take it, gain "
+     "its Cost in ducats instead."),
+    ("Rare", 12, "Ransacked Alchemist Workshop", "Curative Fluids remove 1 Thirst "
+     "Marker from a vampire, but not the injury that came with it. This does not "
+     "count towards the once-per-Campaign-Phase Quench."),
+    ("Rare", 32, "Abandoned Resurrection Machines", "The Salvaged Resurrection Machine "
+     "removes 1 Thirst Marker and the injury that came with it from one vampire."),
+    ("Legendary", 8, "Esoteric Library", "The Court may choose Study, or The Scholomance "
+     "Hand: in the next Quartermaster Step, one ELITE vampire may buy another Elder's "
+     "Elder Blood gift at its normal Cost. It gains 1 Thirst Marker."),
+    ("Legendary", 10, "Hidden Passages", "Duplicate, or The Crypt Road: choose one model. "
+     "In every game, it may use the Coffin of Grave-Soil's Buried Advance."),
+    ("Legendary", 16, "Treasure of the Holies", "Score the D3 Campaign Victory Points as "
+     "normal. Instead of the Glory Item, you may take Laid Before the Elders: gain 10 "
+     "Vintage."),
+    ("Legendary", 18, "Skull of a Saint", "The Screaming Skull option, or Ground into the "
+     "Grave-Soil: one vampire's REGENERATE rises by 1 (maximum 3), and it loses "
+     "Consecrated Wound if it has it."),
+    ("Legendary", 23, "Patron's Visit", "Exchange Glory for Campaign Victory Points as "
+     "normal, or The Elder Dreams: one vampire pledged to the Voivode's Elder learns "
+     "that Elder's star skill now, without waiting for its 4th Advancement."),
+    ("Legendary", 26, "Sample of Holy DNA", "It cannot be given to a VAMPIRE; a Bled or a "
+     "Mercenary may be treated with it. Or Grace Drunk Down: one vampire drinks it, and "
+     "The Betrayed Church no longer applies to attacks against it."),
+    ("Legendary", 28, "A Sealed Crypt (Court only)", "A lesser tomb of the Order. Choose "
+     "one. Wake the sleeper: add a Boyar to your Warband at no Cost; you pay for its "
+     "Order as normal, and it has no Battlekit. Drain it: gain 15 Vintage."),
+]
+
+GRAVE_SOIL_RULE = {
+    "id": "rl_dragoncourt_gravesoil", "name": "Campaign: The Grave-Soil Table",
+    "source": SRC, "tags": [], "contextdata": [], "options": [],
+    "description": P(
+        "Roll D66 for each ELITE vampire taken Out of Action (see Campaign Play: The "
+        "Long Hunger). Slots 11, 12, 14, 26, 31, 32, 34 and 64 carry rules of their "
+        "own; every other result has the same effect as the standard Trauma Table "
+        "result in the same slot, renamed for the dead.",
+        *[f"{d} - {n}: {e} Thirst: {t}." for d, n, e, t in GRAVE_SOIL_ROWS])}
+
+EXPLORATION_RULE = {
+    "id": "rl_dragoncourt_exploration", "name": "Campaign: Exploration Rulings",
+    "source": SRC, "tags": [], "contextdata": [], "options": [],
+    "description": P(
+        "Rulings for Locations that name a Faction or assume Battle Scars, and the "
+        "Court's own options. A Court option is taken instead of the Location's other "
+        "options. Where the app's Location takes options, these also appear there.",
+        *[f"{t} {r} - {n}: {x}" for t, r, n, x in EXPLORATION_ROWS])}
+
+RULES = [GRAVE_SOIL_RULE, EXPLORATION_RULE]
+
 # ---------------------------------------------------------------- exploration
 def option(base, slug, name, text, ctx=None):
     c = dict(COURT_ONLY)
@@ -323,6 +432,7 @@ RETIRED = {"upgrade": {f"up_hb{HB}_embrace"},
            "modelupgraderelationship": {f"rel_dragoncourt_md_up_hb{HB}_embrace"}}
 
 ADDITIONS = {
+    "factionrule": RULES,
     "upgrade": [u for u, _ in EMBRACES],
     "modelupgraderelationship": [r for _, r in EMBRACES],
     "skillgroup": SKILLGROUPS,
@@ -358,6 +468,10 @@ def main():
                 data.append(obj)
                 added += 1
         print(f"  {btype:26} +{added} added, {replaced} replaced, {len(data)} total")
+    fac = blocks["faction"]["data"][0]
+    for r in RULES:
+        if r["id"] not in fac["rules"]:
+            fac["rules"].append(r["id"])
     json.dump(doc, open(OUT, "w", encoding="utf-8", newline="\n"),
               indent=2, ensure_ascii=False)
     print("out:", OUT)
