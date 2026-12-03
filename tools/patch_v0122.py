@@ -8,7 +8,7 @@ v0.12.2 - fifth playtest. Re-running is safe: every edit sets a value by id.
 - The Solomonar is retired; his Rain-Book becomes a Glory Item (3 Glory, HELD).
 - Offer the Vein: drinking from your own Bled needs no Success Roll; the Feed
   rule says which feeding is Risky."""
-import json, os, sys
+import json, os, re, sys
 
 HB = 470028
 SRC = "homebrew"
@@ -93,12 +93,13 @@ def main():
             blk["content"] = blk["content"][: -len(FEED_OLD)] + FEED_NEW
             report.append("Feed rule: friendly Bled exception added")
 
+    # set, don't replace: a plain replace of "Rules v0.12." also matched inside
+    # "Rules v0.12.2." on a second run and produced "v0.12.2.2"
     for blk in doc["description"]:
-        for old in ("Rules v0.12.1.", "Rules v0.12."):
-            if old in blk["content"]:
-                blk["content"] = blk["content"].replace(old, "Rules v0.12.2.")
-                report.append("version -> v0.12.2")
-                break
+        new = re.sub(r"Rules v[0-9]+(?:\.[0-9]+)*\.", "Rules v0.12.2.", blk["content"])
+        if new != blk["content"]:
+            blk["content"] = new
+            report.append("version -> v0.12.2")
 
     json.dump(doc, open(OUT, "w", encoding="utf-8", newline="\n"),
               indent=2, ensure_ascii=False)

@@ -146,6 +146,15 @@ Everything else — armoury tables, Court Battlekit, all warband entries,
 mercenaries, glory items, special rules, the campaign rule text — comes from the
 JSON.
 
+**The website export is generated too.** `gen_codex.py` also writes
+`dist/site/court-of-the-dragon.json`: the same rules, structured for the Well
+Done Minis site (units, mercenaries, armoury, Glory Items, Bloodline tables,
+campaign tables, and the changelog parsed from `docs/CHANGELOG.md`). CI commits
+it with the codex. The site pulls it with `npm run sync:court`; it keeps only its
+own lore, images and page copy. Keep CHANGELOG entries in the existing shape
+(`## vX — Title`, an intro paragraph, `### Group` headings, `- ` bullets) so it
+parses.
+
 **The Grave-Soil and Exploration tables live in the JSON**, as the faction rules
 "Campaign: The Grave-Soil Table" and "Campaign: Exploration Rulings", one
 paragraph per row, so the app shows them. `gen_codex.py` rebuilds them into

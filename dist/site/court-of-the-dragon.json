@@ -1,0 +1,1918 @@
+{
+ "rulesVersion": "0.12.2",
+ "generatedFrom": "BeefyT/The-Court-of-the-Dragon — tools/gen_codex.py",
+ "specialRules": [
+  {
+   "id": "sated-markers",
+   "title": "Sated Markers",
+   "paragraphs": [
+    "The Court's power is measured in SATED MARKERS, blood harvested from others, kept entirely separate from BLOOD MARKERS.",
+    "BLOOD MARKERS on a Court model function as normal: your opponent may spend them against your rolls — they are a weakness. SATED MARKERS are the Court's strength, fuelling its states and abilities. A model can hold a maximum of 6 Sated Markers. Track them with a distinct counter.",
+    "The Feed ACTION: a model with the FEED keyword may take a Feed ACTION against an enemy model, or a friendly non-VAMPIRE model, within 1\" that has no BLESSING MARKERS and does not have the ARTIFICIAL keyword, then take a Risky Success Roll. On a Success, place 1 BLOOD MARKER on that model and the feeding model gains 1 SATED MARKER. Feed is a Risky action — a failure ends the Activation — so it is usually taken last. The exception is a friendly Bled, which offers the vein and needs no roll (see the Bled's Offer the Vein)."
+   ]
+  },
+  {
+   "id": "the-state-ladder",
+   "title": "The State Ladder",
+   "paragraphs": [
+    "Every vampire model checks its Sated total to determine its state: Base (0-2 Sated), Ascended (3-4 Sated), Blood-Crazed (5-6 Sated).",
+    "A model's state is locked at the start of its Activation and does not change until the start of its next Activation, even if it gains or spends Sated in between. A model may use only one ability that costs Sated per Activation."
+   ]
+  },
+  {
+   "id": "blood-crazed-behaviour",
+   "title": "Blood-Crazed Behaviour",
+   "paragraphs": [
+    "A Blood-Crazed model may take no ACTION other than Move, Dash, Charge or Fight, and must take a Charge ACTION if it is able to. Which model it must Charge is determined by The Leash."
+   ]
+  },
+  {
+   "id": "the-leash",
+   "title": "The Leash",
+   "paragraphs": [
+    "Each time a friendly Blood-Crazed model is Activated, check for a friendly DOMINION model within 6\". In range: it must Charge the nearest enemy model. Not in range: it must Charge the nearest model, friend or foe. While no friendly DOMINION model is on the battlefield, every friendly Blood-Crazed model is loose and must Charge the nearest model, friend or foe."
+   ]
+  },
+  {
+   "id": "undead-fortitude",
+   "title": "Undead Fortitude",
+   "paragraphs": [
+    "Court vampires do not bleed out as mortals do. A model with the VAMPIRE keyword relies on REGENERATE rather than on medical treatment: it cannot benefit from a Medi-kit, and no Treat ACTION may be carried out on it."
+   ]
+  },
+  {
+   "id": "the-betrayed-church",
+   "title": "The Betrayed Church",
+   "paragraphs": [
+    "The Court are apostates. Models attacking a Court model gain +1 INJURY DICE if they have one or more BLESSING MARKERS."
+   ]
+  },
+  {
+   "id": "grave-law",
+   "title": "Grave-Law",
+   "paragraphs": [
+    "A model may reform (return from Out of Action) no more than once per game, regardless of source."
+   ]
+  },
+  {
+   "id": "armoury-restrictions",
+   "title": "Armoury Restrictions",
+   "paragraphs": [
+    "The Court may not take FIRE weapons, and no Court model may wear Machine Armour — the Order predates the machine, and dead flesh will not be bolted into it. Effects that would grant Machine Armour grant nothing."
+   ]
+  }
+ ],
+ "newKeywords": [
+  {
+   "keyword": "DRAGON COURT",
+   "tag": "Tag",
+   "description": "This model is part of the Court of the Dragon faction."
+  },
+  {
+   "keyword": "FEED",
+   "tag": "Tag",
+   "description": "A model with the FEED keyword may take the Feed ACTION (see Sated Markers) to harvest Sated from a valid target."
+  },
+  {
+   "keyword": "VAMPIRE",
+   "tag": "Tag",
+   "description": "A deathless lord of the Court. VAMPIRE models use Sated Markers and the State Ladder, and cannot be targeted by their own faction's Feed ACTION."
+  },
+  {
+   "keyword": "DOMINION",
+   "tag": "Tag",
+   "description": "A model with the DOMINION keyword holds the Leash. Friendly Blood-Crazed models within 6\" of a DOMINION model must Charge the nearest enemy model rather than the nearest model of any kind."
+  }
+ ],
+ "bloodlines": {
+  "intro": {
+   "paragraphs": [
+    "The Court's power flows from three Elders sleeping in the crypts beneath Castle Dracula — the things the Voivode himself first drank from.",
+    "Pledge. Each ELITE vampire pledges to one Elder as its origin blood when it is recruited, or when it becomes ELITE during a campaign. This is per-model: a Warband may field a Mara Voivode beside a Cazimir Boyar. Origin blood is fixed and never changes.",
+    "Elder Blood — bought with ducats when the model pledges. A vampire may take 1 Elder Blood gift, from its pledged Elder only. In one-off games, the pledge and its Elder Blood gift are all the Bloodlines do.",
+    "Patron. In a campaign, each ELITE vampire's Patron is the Elder it pledged to.",
+    "Bloodline Skill Tables — campaign only. When a Court ELITE vampire makes an Advancement Roll, it picks two tables and rolls 2D6 on each as normal; its pledged Elder's Bloodline Skill Table is an additional table it may pick."
+   ],
+   "bullets": [
+    "Patron Skill and Elder's Choice results: choose any skill on its pledged Elder's table except the ★.",
+    "The Elder's Gift (★). From its 4th Advancement onward, when the vampire would make an Advancement Roll, it may instead learn its pledged Elder's ★ skill. Every Advancement counts, whichever tables it was rolled on. A vampire can only ever learn its own Elder's ★.",
+    "Foreign blood. It may pick another Elder's table instead of its own. If it learns a skill from that table, it gains 1 Thirst Marker — power pulls the blood, and the blood takes its share.",
+    "Duplicates follow the standard rule: a skill it already has becomes the next lowest skill it does not have, otherwise the next highest. Elder's Choice entries are skipped."
+   ]
+  },
+  "elders": [
+   {
+    "id": "mara",
+    "name": "Mara, the Red Famine",
+    "flavor": "The eldest and hungriest. Her blood is appetite; it grows by killing and drinking, and it pays the whole Court back.",
+    "gifts": [
+     {
+      "name": "Glutton for Blood",
+      "cost": 25,
+      "text": "its Feed ACTION grants 2 Sated instead of 1."
+     }
+    ],
+    "table": [
+     {
+      "roll": "2",
+      "name": "Elder's Choice",
+      "text": "Choose any skill on this table except the ★."
+     },
+     {
+      "roll": "3–4",
+      "name": "Blood in the Water",
+      "text": "Add 2\" to its Movement when it takes a Charge ACTION against a model with 1 or more BLOOD MARKERS."
+     },
+     {
+      "roll": "5–6",
+      "name": "Sate the Kill",
+      "text": "When this model takes an enemy Out of Action with a Melee Attack, it gains 1 Sated (no action, no roll)."
+     },
+     {
+      "roll": "7",
+      "name": "Bloodscent",
+      "text": "Its Feed ACTION may target a model within 2\" instead of 1\"."
+     },
+     {
+      "roll": "8–9",
+      "name": "Shared Feast",
+      "text": "Whenever this model gains Sated from a Feed ACTION or from Sate the Kill, one friendly VAMPIRE within 6\" also gains 1 Sated. Once per Activation."
+     },
+     {
+      "roll": "10–11",
+      "name": "Bottomless",
+      "text": "It can hold up to 8 Sated instead of 6. At 7–8 Sated it is Blood-Crazed."
+     },
+     {
+      "roll": "12",
+      "name": "Elder's Choice",
+      "text": "Choose any skill on this table except the ★."
+     }
+    ],
+    "gift": {
+     "name": "The Red Famine",
+     "text": "while Ascended, its Melee Attacks gain +1 INJURY DICE against any model carrying 1 or more BLOOD MARKERS."
+    }
+   },
+   {
+    "id": "negru",
+    "name": "Negru Vodă, the Throne of Thorns",
+    "flavor": "The Black Voivode who ruled these mountains first. His blood is rulership — it grows by holding the leash.",
+    "gifts": [
+     {
+      "name": "Crown of Dread",
+      "cost": 25,
+      "text": "−1 DICE to all Success Rolls for enemy models within 6\". With the bearer's FEAR, melee attacks against it suffer −2 in total. A model cannot suffer this penalty from more than one Crown of Dread."
+     }
+    ],
+    "table": [
+     {
+      "roll": "2",
+      "name": "Elder's Choice",
+      "text": "Choose any skill on this table except the ★."
+     },
+     {
+      "roll": "3–4",
+      "name": "Withering Gaze",
+      "text": "At the end of its Activation, choose 1 enemy model within 8\" and in Line of Sight. That model adds −1 DICE to its next Success Roll."
+     },
+     {
+      "roll": "5–6",
+      "name": "Seat of Command",
+      "text": "Gains the DOMINION keyword."
+     },
+     {
+      "roll": "7",
+      "name": "Voice of the Voivode",
+      "text": "While this model is on the battlefield and not Down, add +1 DICE to your Warband's Morale Checks."
+     },
+     {
+      "roll": "8–9",
+      "name": "The Driven Hunt",
+      "text": "Friendly Blood-Crazed models within 6\" of this model add +1 DICE to their Melee Attacks."
+     },
+     {
+      "roll": "10–11",
+      "name": "Greater Dread",
+      "text": "Enemy models within 3\" of this model treat all their Success Rolls as Risky Success Rolls. This does not apply to Morale Checks."
+     },
+     {
+      "roll": "12",
+      "name": "Elder's Choice",
+      "text": "Choose any skill on this table except the ★."
+     }
+    ],
+    "gift": {
+     "name": "The Throne of Thorns",
+     "text": "enemies treat the area within 6\" of this model as Difficult terrain, and while this model is on the battlefield and not Down, your Warband ignores the Shaken rule."
+    }
+   },
+   {
+    "id": "cazimir",
+    "name": "Cazimir, the Hundred-Graved",
+    "flavor": "Buried a hundred times, risen from every grave. His blood is the curse that will not let the body rest. It grows by refusing to die.",
+    "gifts": [
+     {
+      "name": "Unhallowed Flesh",
+      "cost": 25,
+      "text": "Injury Rolls against this model suffer −1 INJURY DICE, applied after all other modifiers; this can cancel The Betrayed Church bonus."
+     }
+    ],
+    "table": [
+     {
+      "roll": "2",
+      "name": "Elder's Choice",
+      "text": "Choose any skill on this table except the ★."
+     },
+     {
+      "roll": "3–4",
+      "name": "Buried Deep",
+      "text": "In the Trauma Step, make two D66 rolls on the Grave-Soil Table for this model and choose which result to use."
+     },
+     {
+      "roll": "5–6",
+      "name": "Knit the Wound",
+      "text": "Its REGENERATE value rises by 1, to a maximum of REGENERATE (3)."
+     },
+     {
+      "roll": "7",
+      "name": "Rise from the Mire",
+      "text": "The first time it is taken Down each game, it immediately stands and may move 3\". This does not trigger on a Grave-Law reform."
+     },
+     {
+      "roll": "8–9",
+      "name": "Unquiet Body",
+      "text": "Gains TOUGH. A model that already has TOUGH re-rolls this result."
+     },
+     {
+      "roll": "10–11",
+      "name": "Grave-Chill",
+      "text": "The first BLOOD MARKER that would be placed on this model each Turn is not placed."
+     },
+     {
+      "roll": "12",
+      "name": "Elder's Choice",
+      "text": "Choose any skill on this table except the ★."
+     }
+    ],
+    "gift": {
+     "name": "The Hundred Graves",
+     "text": "the first time this model would be taken Out of Action each game, it is instead removed and reforms at a friendly board edge at the start of your next Turn with 2 Sated. This does not trigger if the wound was caused by a FIRE or BLESSED attack."
+    }
+   }
+  ]
+ },
+ "armoury": {
+  "note": "Items marked ❖ are unique to the Court; their rules follow in Court Battlekit.",
+  "restrictions": "The Court may not take FIRE weapons, and no Court model may wear Machine Armour — the Order predates the machine, and dead flesh will not be bolted into it. Effects that would grant Machine Armour grant nothing.",
+  "tables": [
+   {
+    "title": "Ranged Weapons",
+    "items": [
+     {
+      "name": "Wheellock Culverin",
+      "notes": "",
+      "cost": "7👑",
+      "unique": true
+     },
+     {
+      "name": "The Arcan",
+      "notes": "",
+      "cost": "8👑",
+      "unique": true
+     },
+     {
+      "name": "Sanguine Arquebus",
+      "notes": "",
+      "cost": "12👑",
+      "unique": true
+     },
+     {
+      "name": "Vein-Seeker Rifle",
+      "notes": "ELITE only, Limit 3",
+      "cost": "25👑",
+      "unique": true
+     },
+     {
+      "name": "Grave-Damp Sprayer",
+      "notes": "Limit 2",
+      "cost": "30👑",
+      "unique": true
+     },
+     {
+      "name": "Organ Gun",
+      "notes": "Limit 1",
+      "cost": "50👑",
+      "unique": true
+     }
+    ]
+   },
+   {
+    "title": "Melee Weapons",
+    "items": [
+     {
+      "name": "Cârlig",
+      "notes": "",
+      "cost": "8👑",
+      "unique": true
+     },
+     {
+      "name": "Draconist Sabre",
+      "notes": "",
+      "cost": "8👑",
+      "unique": true
+     },
+     {
+      "name": "Grave-Iron Halberd",
+      "notes": "",
+      "cost": "9👑",
+      "unique": true
+     },
+     {
+      "name": "Grave-Sickle",
+      "notes": "",
+      "cost": "10👑",
+      "unique": true
+     },
+     {
+      "name": "Impaler's Stake",
+      "notes": "Limit 3",
+      "cost": "10👑",
+      "unique": true
+     },
+     {
+      "name": "Widow's Knives",
+      "notes": "",
+      "cost": "10👑",
+      "unique": true
+     },
+     {
+      "name": "Blood-Blade",
+      "notes": "",
+      "cost": "12👑",
+      "unique": true
+     },
+     {
+      "name": "Buzdugan",
+      "notes": "",
+      "cost": "14👑",
+      "unique": true
+     },
+     {
+      "name": "Sanguine Reaver",
+      "notes": "The Voivode only, Limit 1",
+      "cost": "40👑",
+      "unique": true
+     }
+    ]
+   },
+   {
+    "title": "Grenades & Indirect",
+    "items": [
+     {
+      "name": "Bombard",
+      "notes": "Limit 1",
+      "cost": "40👑",
+      "unique": true
+     }
+    ]
+   },
+   {
+    "title": "Shields",
+    "items": [
+     {
+      "name": "Coffin-Lid Pavise",
+      "notes": "",
+      "cost": "12👑",
+      "unique": true
+     }
+    ]
+   },
+   {
+    "title": "Armour",
+    "items": [
+     {
+      "name": "Shroud of the Bled",
+      "notes": "",
+      "cost": "12👑",
+      "unique": true
+     },
+     {
+      "name": "Grave-Soil Plate",
+      "notes": "ELITE only, Limit 1",
+      "cost": "20👑",
+      "unique": true
+     },
+     {
+      "name": "Grave-Iron",
+      "notes": "",
+      "cost": "35👑",
+      "unique": true
+     }
+    ]
+   },
+   {
+    "title": "Equipment",
+    "items": [
+     {
+      "name": "A Copy of the Usages",
+      "notes": "",
+      "cost": "8👑",
+      "unique": true
+     },
+     {
+      "name": "Pouch of Grave-Earth",
+      "notes": "",
+      "cost": "8👑",
+      "unique": true
+     },
+     {
+      "name": "Herd-Bell",
+      "notes": "Limit 1",
+      "cost": "10👑",
+      "unique": true
+     },
+     {
+      "name": "Vial of Stolen Blood",
+      "notes": "",
+      "cost": "10👑",
+      "unique": true
+     },
+     {
+      "name": "Coffin of Grave-Soil",
+      "notes": "",
+      "cost": "15👑",
+      "unique": true
+     },
+     {
+      "name": "Censer of Grave-Soil",
+      "notes": "Limit 2",
+      "cost": "20👑",
+      "unique": true
+     },
+     {
+      "name": "Yoke of the Herd",
+      "notes": "The Leech only",
+      "cost": "20👑",
+      "unique": true
+     }
+    ]
+   },
+   {
+    "title": "From the Standard Armoury",
+    "items": [
+     {
+      "name": "Knife",
+      "notes": "",
+      "cost": "1👑",
+      "unique": false
+     },
+     {
+      "name": "Troop Flag",
+      "notes": "",
+      "cost": "1👑",
+      "unique": false
+     },
+     {
+      "name": "Trench Club",
+      "notes": "",
+      "cost": "3👑",
+      "unique": false
+     },
+     {
+      "name": "Sword/Axe",
+      "notes": "",
+      "cost": "4👑",
+      "unique": false
+     },
+     {
+      "name": "Combat Helmet",
+      "notes": "",
+      "cost": "5👑",
+      "unique": false
+     },
+     {
+      "name": "Gas Mask",
+      "notes": "",
+      "cost": "5👑",
+      "unique": false
+     },
+     {
+      "name": "Pistol",
+      "notes": "",
+      "cost": "6👑",
+      "unique": false
+     },
+     {
+      "name": "Polearm",
+      "notes": "",
+      "cost": "7👑",
+      "unique": false
+     },
+     {
+      "name": "Great-Hammer/Maul",
+      "notes": "",
+      "cost": "10👑",
+      "unique": false
+     },
+     {
+      "name": "Medi-kit",
+      "notes": "",
+      "cost": "10👑",
+      "unique": false
+     },
+     {
+      "name": "Shotgun",
+      "notes": "",
+      "cost": "10👑",
+      "unique": false
+     },
+     {
+      "name": "Trench Shield",
+      "notes": "",
+      "cost": "10👑",
+      "unique": false
+     },
+     {
+      "name": "Great-Sword/Axe",
+      "notes": "",
+      "cost": "12👑",
+      "unique": false
+     },
+     {
+      "name": "Standard Armour",
+      "notes": "",
+      "cost": "15👑",
+      "unique": false
+     },
+     {
+      "name": "Reinforced Armour",
+      "notes": "ELITE only",
+      "cost": "40👑",
+      "unique": false
+     }
+    ]
+   }
+  ],
+  "battleKit": [
+   {
+    "name": "Wheellock Culverin",
+    "stats": "1-Handed · 8\" · ASSAULT",
+    "text": "1-Handed, 8\". Thunderous: +1 INJURY DICE against targets within 4\"."
+   },
+   {
+    "name": "The Arcan",
+    "stats": "1-Handed · 8\" · ASSAULT",
+    "text": "1-Handed, Thrown, 8\". Snared: makes no Injury Roll. On a successful hit, the target may not Dash or Charge until the end of its next Activation."
+   },
+   {
+    "name": "Sanguine Arquebus",
+    "stats": "2-Handed · 18\" · CUMBERSOME",
+    "text": "2-Handed, 18\", CUMBERSOME. Bleeding Shot: place 1 additional BLOOD MARKER on any model wounded by this weapon."
+   },
+   {
+    "name": "Vein-Seeker Rifle",
+    "stats": "2-Handed · 30\" · HEAVY",
+    "text": "2-Handed, 30\", HEAVY. ELITE only. Hungry Rounds: place 1 extra BLOOD MARKER on a wounded target, and a friendly vampire within 6\" of that target may immediately take a Feed ACTION against it as if in contact."
+   },
+   {
+    "name": "Organ Gun",
+    "stats": "2-Handed · 30\" · HEAVY · RELOAD · CUMBERSOME",
+    "text": "2-Handed, 30\", AUTOMATIC 3, HEAVY, RELOAD, CUMBERSOME. A rack of musket barrels fired in a single volley; a fixed battery, not a mobile gun."
+   },
+   {
+    "name": "Bombard",
+    "stats": "2-Handed · 36\" · HEAVY · SCATTER · RISKY",
+    "text": "2-Handed, Indirect, RISKY. Uses the Trench Mortar profile; on a failed Success Roll, place 1 BLOOD MARKER next to the firer as the crude charge misfires."
+   },
+   {
+    "name": "Draconist Sabre",
+    "stats": "1-Handed Melee",
+    "text": "1-Handed Melee. Highborn Edge: while the wielder is Ascended, this weapon gains CLEAVE 2."
+   },
+   {
+    "name": "Widow's Knives",
+    "stats": "1-Handed Melee",
+    "text": "Paired 1-Handed Melee. Waltz of Knives: +1 DICE to the wielder's Melee Attacks; may not carry a Shield. After resolving its Melee Attacks, the wielder may move up to 2\"; this move does not count as Retreating."
+   },
+   {
+    "name": "Grave-Iron Halberd",
+    "stats": "2-Handed Melee",
+    "text": "2-Handed Melee, Polearm. Set to Receive: enemies gain no bonus DICE for Charging the wielder. If the wielder did not move this Activation, its Melee Attacks against a model that Charged it this Turn gain +1 INJURY DICE."
+   },
+   {
+    "name": "Blood-Blade",
+    "stats": "1-Handed Melee",
+    "text": "1-Handed Melee. Thirst: the first time this weapon wounds a model each Activation, the wielder gains 1 Sated."
+   },
+   {
+    "name": "Impaler's Stake",
+    "stats": "2-Handed Melee · BLOCK",
+    "text": "2-Handed Melee, BLOCK. The Impaling: when this weapon takes an enemy Out of Action, you may place a permanent Impaled Marker where it stood, then this weapon is lost for the rest of the game. The area within 3\" of an Impaled Marker is Difficult terrain for non-DRAGON COURT models."
+   },
+   {
+    "name": "Sanguine Reaver",
+    "stats": "2-Handed Melee · DEADLY",
+    "text": "2-Handed Melee, DEADLY. Voivode only. The Reaver Drinks Deep: each time this weapon takes a model Out of Action, the wielder gains 1 Sated."
+   },
+   {
+    "name": "Coffin-Lid Pavise",
+    "stats": "Shield · SHIELD COMBO",
+    "text": "Shield Combo. As a Trench Shield; in addition, Ranged Attacks against the bearer from more than 12\" away suffer -1 DICE."
+   },
+   {
+    "name": "Grave-Soil Plate",
+    "stats": "Armour",
+    "text": "ELITE VAMPIRE only, Limit 1 per Warband. Counts as Standard Armour. Interred: while the wearer has 1 or more BLOOD MARKERS, Injury Rolls against the wearer suffer an additional -1 INJURY MODIFIER."
+   },
+   {
+    "name": "Shroud of the Bled",
+    "stats": "Armour",
+    "text": "Grants no INJURY MODIFIER. Pauper's Ward: the first time each game the wearer would be taken Out of Action by a Ranged Attack, it is Down instead."
+   },
+   {
+    "name": "Coffin of Grave-Soil",
+    "stats": "Equipment",
+    "text": "Buried Advance: instead of deploying normally, this model is held in reserve and enters from any friendly board edge at the start of any of your first two Turns."
+   },
+   {
+    "name": "Vial of Stolen Blood",
+    "stats": "Equipment · CONSUMABLE",
+    "text": "Consumable. Once per game, from your second Turn onward, a vampire that drinks it gains 1 Sated."
+   },
+   {
+    "name": "Herd-Bell",
+    "stats": "Equipment",
+    "text": "Limit 1. A cracked bellwether's bell; the herd has stopped noticing which of them is wearing it. Driven Together: while a friendly Bled is within 6\" of a model with a Herd-Bell, the range of its Cattle rule is 6\" instead of 3\"."
+   },
+   {
+    "name": "A Copy of the Usages",
+    "stats": "Equipment",
+    "text": "DOMINION only. The Order's law, copied in a hand that never shook. The bearer's Leash range increases by 2\"."
+   },
+   {
+    "name": "Pouch of Grave-Earth",
+    "stats": "Equipment · CONSUMABLE",
+    "text": "Consumable. A fistful of home soil pressed into the wound. Once per game, at the end of the bearer's Activation, the bearer removes up to 2 additional BLOOD MARKERS."
+   },
+   {
+    "name": "Grave-Damp Sprayer",
+    "stats": "2-Handed · 8\" · FLAMETHROWER · GAS · IGNORE ARMOUR",
+    "text": "2-Handed, 8\", -1 INJURY DICE, FLAMETHROWER, GAS, IGNORE ARMOUR. A brass pump and a bladder of tomb air drawn off the deep vaults; it does not burn, it simply is not breathable. Choke-Damp: a Ranged Attack made with a Grave-Damp Sprayer may target a friendly model."
+   },
+   {
+    "name": "Cârlig",
+    "stats": "1-Handed Melee",
+    "text": "1-Handed Melee. A flesh-hook on a short chain; it is not for killing. The Hook Holds: when an enemy model within 1\" of a model with a Cârlig takes a Retreat ACTION, place 1 BLOOD MARKER next to that enemy model before any Melee Attacks allowed by the retreat are resolved."
+   },
+   {
+    "name": "Grave-Sickle",
+    "stats": "1-Handed Melee",
+    "text": "1-Handed Melee. The sickle laid at a strigoi's throat before the lid goes down. Laid at the Throat: +1 INJURY DICE against a model that has 1 or more BLOOD MARKERS."
+   },
+   {
+    "name": "Buzdugan",
+    "stats": "1-Handed Melee · BLOCK",
+    "text": "1-Handed Melee, BLOCK, +1 INJURY MODIFIER. The voivode's mace of office, unchanged since it was a symbol rather than a tool."
+   },
+   {
+    "name": "Grave-Iron",
+    "stats": "Armour",
+    "text": "Mail buried nine winters and dug up rusted shut. Counts as Standard Armour. Nine Winters Buried: increases the wearer's REGENERATE by 1, to a maximum of REGENERATE (2). The wearer's Movement is reduced by 1\"."
+   },
+   {
+    "name": "Censer of Grave-Soil",
+    "stats": "Equipment",
+    "text": "Limit 2. Earth from nine graves burned with myrrh in a pierced brass ball; the dead find it comforting, the living cannot breathe it. Grave-Smoke: at the end of this model's Activation, place 1 BLOOD MARKER on 1 enemy model within 8\"."
+   },
+   {
+    "name": "Yoke of the Herd",
+    "stats": "Equipment",
+    "text": "Leech only. A Bled chained at the shoulder, walking where it is walked. Chained at the Shoulder: at the start of each of the Leech's Activations, if a friendly Bled is within 2\", you may make an Injury Roll against that Bled. If you do, the Leech gains 1 Sated."
+   }
+  ]
+ },
+ "units": [
+  {
+   "id": "voivode",
+   "name": "The Voivode",
+   "cost": "160👑",
+   "limit": "1 per Warband",
+   "flavor": "The first knight of the Order to drink, and the last to repent. Lesser things do not disobey when he is near.",
+   "stats": {
+    "movement": "7\"/Infantry",
+    "ranged": "+1 DICE",
+    "melee": "+3 DICE",
+    "armour": "0",
+    "base": "40mm"
+   },
+   "battlekit": "The Voivode may take any Battlekit from the Court Armoury and may take a Pistol.",
+   "abilities": [
+    {
+     "name": "Master of the Hunger",
+     "text": "The Voivode can never become Blood-Crazed, regardless of his Sated count."
+    },
+    {
+     "name": "Ascended (Voivode)",
+     "text": "While Ascended (3+ Sated), the Voivode's Melee Attacks gain +1 INJURY DICE, his Movement becomes 10\", and his personal Leash radius extends to 9\"."
+    },
+    {
+     "name": "Sated Powers",
+     "text": "The Voivode may use one Sated Power per Activation:",
+     "bullets": [
+      "Crimson Surge (3 Sated): until the end of his Activation, his Melee Attacks gain CLEAVE 2.",
+      "Knit the Flesh (X Sated): remove X BLOOD MARKERS, to a maximum of 2, from himself or a friendly vampire within 6\".",
+      "Crack the Whip (1 Sated): choose a friendly Blood-Crazed model within 12\" and pick its Charge target this Activation."
+     ]
+    }
+   ],
+   "keywords": [
+    "DRAGON COURT",
+    "ELITE",
+    "LEADER",
+    "FEAR",
+    "TOUGH",
+    "STRONG",
+    "FEED",
+    "VAMPIRE",
+    "DOMINION",
+    "REGENERATE (2)"
+   ],
+   "tier": "elite"
+  },
+  {
+   "id": "strigoi-witch",
+   "name": "The Strigoi Witch",
+   "cost": "110👑",
+   "limit": "0–1 per Warband",
+   "flavor": "She rules by knowing whose veins answer when she calls.",
+   "stats": {
+    "movement": "6\"/Infantry",
+    "ranged": "—",
+    "melee": "+0 DICE",
+    "armour": "0",
+    "base": "32mm"
+   },
+   "battlekit": "The Strigoi Witch may take any Battlekit from the Court Armoury.",
+   "abilities": [
+    {
+     "name": "Blood Sorcery",
+     "text": "To cast a spell she pays its BLOOD MARKER cost from any models on the battlefield (friend or foe). She may Overcharge by additionally spending her own Sated, as noted per spell. Each time she casts, she gains 1 Sated."
+    },
+    {
+     "name": "Ascended (Witch)",
+     "text": "While Ascended (3-4 Sated), her spell ranges increase by 6\", and each spell's BLOOD MARKER cost is reduced by 1 (minimum 1)."
+    },
+    {
+     "name": "Blood-Crazed: The Red Hour",
+     "text": "While Blood-Crazed (5-6 Sated), she cannot cast spells, loses DOMINION, and is compelled to charge as any Blood-Crazed model. At the end of her Activation, every model within 6\" (friend or foe) suffers an Injury Roll; then remove 1 Sated from her."
+    },
+    {
+     "name": "Spells",
+     "text": "Boiling Veins (pay 2 BLOOD MARKERS): an enemy within 6\" suffers an Injury Roll with +1 INJURY DICE. Overcharge: each Sated spent adds +1 INJURY DICE. If 3+ Sated are spent, place 1 BLOOD MARKER on the Witch.",
+     "bullets": [
+      "Rise, Bleed Again (pay 1 BLOOD MARKER): a friendly vampire within 6\" stands up if Down, and you remove up to 2 BLOOD MARKERS from it. Overcharge: spend 1 Sated to also grant it 1 Sated.",
+      "Drive the Hunt (pay 3 BLOOD MARKERS): a friendly Blood-Crazed model within 8\" of the Witch immediately makes a Charge ACTION and Fights; the Witch chooses its target. Overcharge: spend 1 Sated; if that Fight takes a model Out of Action, it makes one more Charge and Fight."
+     ]
+    }
+   ],
+   "keywords": [
+    "DRAGON COURT",
+    "ELITE",
+    "FEAR",
+    "FEED",
+    "VAMPIRE",
+    "DOMINION",
+    "REGENERATE (1)"
+   ],
+   "tier": "elite"
+  },
+  {
+   "id": "moroi",
+   "name": "The Moroi",
+   "cost": "110👑",
+   "limit": "0–1 per Warband",
+   "flavor": "A higher vampire who hunts alone — heard before she is seen, and rarely seen at all.",
+   "stats": {
+    "movement": "7\"/Infantry",
+    "ranged": "+2 DICE",
+    "melee": "+2 DICE",
+    "armour": "0",
+    "base": "32mm"
+   },
+   "battlekit": "The Moroi may take any Battlekit from the Court Armoury.",
+   "abilities": [
+    {
+     "name": "Deathshriek",
+     "text": "Innate Ranged Weapon (8\", ASSAULT, BLAST 2\"): after resolving the attack, place 1 BLOOD MARKER on each model in the blast."
+    },
+    {
+     "name": "Stalker's Veil",
+     "text": "-1 DICE to Ranged Attacks that target the Moroi."
+    },
+    {
+     "name": "Vanish (Hide ACTION)",
+     "text": "While in contact with terrain at least 1/2\" high, the Moroi may take a Hide ACTION (Risky Success Roll, +1 DICE). On a Success or Critical Success, enemy models cannot choose the Moroi as the target of a Ranged Attack or Charge until she moves, charges, retreats, makes an attack, or an enemy model moves within 1.5\" of her. She can still be hit within the blast radius of a BLAST weapon."
+    },
+    {
+     "name": "Ascended (Moroi)",
+     "text": "While Ascended (3-4 Sated), she may take the Hide ACTION even when not in contact with terrain; and when she Charges, she may move through terrain and models at half the rolled Charge distance. If she cannot end this Charge in a legal position in base contact with the target, she instead ends as close to the target as possible and makes an Injury Roll against herself."
+    },
+    {
+     "name": "Blood-Crazed (Moroi)",
+     "text": "While Blood-Crazed (5-6 Sated), Blood-Crazed behaviour applies; she loses Deathshriek and Vanish, and her Melee Attacks gain +1 INJURY DICE."
+    }
+   ],
+   "keywords": [
+    "DRAGON COURT",
+    "ELITE",
+    "INFILTRATOR",
+    "FEAR",
+    "FEED",
+    "VAMPIRE",
+    "REGENERATE (1)"
+   ],
+   "tier": "elite"
+  },
+  {
+   "id": "boyar",
+   "name": "The Boyar",
+   "cost": "65👑",
+   "limit": "",
+   "flavor": "A knight of the Order of the Dragon, armored and ancient.",
+   "stats": {
+    "movement": "6\"/Infantry",
+    "ranged": "—",
+    "melee": "+2 DICE",
+    "armour": "0",
+    "base": "32mm"
+   },
+   "battlekit": "The Boyar may take any Battlekit from the Court Armoury. It must be recruited with one Order.",
+   "abilities": [
+    {
+     "name": "Ascended (Boyar)",
+     "text": "While Ascended (3-4 Sated), Melee rises to +3 DICE and it gains FEAR, plus its Order's effect."
+    },
+    {
+     "name": "Blood-Crazed (Boyar)",
+     "text": "While Blood-Crazed (5-6 Sated), its Melee Attacks gain +1 INJURY DICE and Blood-Crazed behaviour applies."
+    }
+   ],
+   "keywords": [
+    "DRAGON COURT",
+    "ELITE",
+    "STRONG",
+    "FEED",
+    "VAMPIRE",
+    "REGENERATE (1)"
+   ],
+   "tier": "elite",
+   "orders": {
+    "label": "Orders — chosen when recruited",
+    "options": [
+     {
+      "name": "Order: Feeder",
+      "cost": "+20👑",
+      "text": "Ascended: when it takes an enemy Out of Action with a Melee Attack, a friendly vampire within 6\" gains 1 Sated."
+     },
+     {
+      "name": "Knight-Captain",
+      "cost": "+20👑",
+      "text": "Any Order. This Boyar gains the DOMINION keyword."
+     },
+     {
+      "name": "Order: Anchor (Deathless)",
+      "cost": "+25👑",
+      "text": "Ascended adds TOUGH, and REGENERATE rises to (2). Its armour and shield are purchased separately from the Armoury."
+     },
+     {
+      "name": "Order: Hunt (the Huntsman)",
+      "cost": "+30👑",
+      "text": "Ranged becomes +2 DICE. Ascended: its Ranged Attacks gain IGNORE LONG RANGE and its Ranged Weapons count as having ASSAULT, regardless of weapon carried."
+     },
+     {
+      "name": "Order: Butcher",
+      "cost": "+40👑",
+      "text": "Ascended: its melee weapon gains CLEAVE 2 and its Melee Attacks gain +1 DICE."
+     }
+    ]
+   }
+  },
+  {
+   "id": "iele",
+   "name": "The Iele",
+   "cost": "100👑",
+   "limit": "0–1 per Warband",
+   "flavor": "She has never lifted a blade. She does not need to — the enemy will do it for her.",
+   "stats": {
+    "movement": "6\"/Infantry",
+    "ranged": "—",
+    "melee": "−1 DICE",
+    "armour": "0",
+    "base": "32mm"
+   },
+   "battlekit": "The Iele may take any Battlekit from the Court Armoury.",
+   "abilities": [
+    {
+     "name": "Allure",
+     "text": "Enemy models must treat all attacks against the Iele as Risky Success Rolls while within 6\" of her."
+    },
+    {
+     "name": "Beguile (ACTION)",
+     "text": "Take a Risky Success Roll, +1 DICE. On a Success or Critical Success, choose an enemy model within 12\" and move it up to 6\" directly toward the Iele. It may be moved within 1\" of friendly models (not a charge), off objectives, or out of cover."
+    },
+    {
+     "name": "Thrall (ACTION)",
+     "text": "Take a Risky Success Roll, +1 DICE. On a Success or Critical Success, choose an enemy within 12\" in Line of Sight; it makes a stripped activation under your control — either Move + one Ranged Attack, or Charge + one Melee Attack — and nothing else."
+    },
+    {
+     "name": "Ascended (Iele)",
+     "text": "While Ascended (3-4 Sated), Beguile and Thrall may target enemies within 18\", and Allure extends to 9\"."
+    },
+    {
+     "name": "Blood-Crazed: The Maddening Dance",
+     "text": "While Blood-Crazed (5-6 Sated), Blood-Crazed behaviour applies; she loses Beguile, Thrall, and DOMINION. At the end of her Activation, every other model within 12\" (friend and foe) is moved 4\" directly toward the Iele, stopping if it contacts another model, impassable terrain, or comes within 1\" of her."
+    }
+   ],
+   "keywords": [
+    "DRAGON COURT",
+    "ELITE",
+    "FEAR",
+    "FEED",
+    "VAMPIRE",
+    "DOMINION",
+    "REGENERATE (1)"
+   ],
+   "tier": "elite"
+  },
+  {
+   "id": "shrike",
+   "name": "The Shrike",
+   "cost": "70👑",
+   "limit": "0–4 per Warband",
+   "flavor": "Not sent, but released; it does not stop while anything nearby still moves.",
+   "stats": {
+    "movement": "8\"/Infantry",
+    "ranged": "—",
+    "melee": "+2 DICE",
+    "armour": "0",
+    "base": "32mm"
+   },
+   "battlekit": "The Shrike has no Battlekit. Its Melee Attacks have CLEAVE 2.",
+   "abilities": [
+    {
+     "name": "Loosed",
+     "text": "Always treated as Blood-Crazed."
+    },
+    {
+     "name": "The Kill Is Not Its Own",
+     "text": "When the Shrike takes an enemy model Out of Action with a Melee Attack, a friendly ELITE VAMPIRE within 6\" may gain 1 Sated."
+    },
+    {
+     "name": "Torn, Not Slain",
+     "text": "When a Melee Attack made by the Shrike results in Down, place 1 additional BLOOD MARKER on the target."
+    },
+    {
+     "name": "From the Dark",
+     "text": "Instead of deploying normally, it may be held in reserve and enter from any board edge at the start of any of your Turns."
+    },
+    {
+     "name": "Rampage",
+     "text": "Each time it takes a model Out of Action with a Melee Attack, it must immediately make a Charge ACTION against the nearest model and Fight again — friend or foe. While within a friendly DOMINION model's Leash, it instead charges the nearest enemy. This continues while kills follow; it ends when a Fight fails to take a model Out of Action."
+    }
+   ],
+   "keywords": [
+    "DRAGON COURT",
+    "INFILTRATOR",
+    "FEAR",
+    "STRONG",
+    "VAMPIRE",
+    "REGENERATE (1)"
+   ],
+   "tier": "troops"
+  },
+  {
+   "id": "leech",
+   "name": "The Leech",
+   "cost": "65👑",
+   "limit": "",
+   "flavor": "A wall that bleeds for others.",
+   "stats": {
+    "movement": "5\"/Infantry",
+    "ranged": "—",
+    "melee": "+1 DICE",
+    "armour": "−1",
+    "base": "40mm"
+   },
+   "battlekit": "The Leech may take any Battlekit from the Court Armoury.",
+   "abilities": [
+    {
+     "name": "Born Crazed",
+     "text": "Deploys with 3 Sated (cap 6) and is always treated as Blood-Crazed."
+    },
+    {
+     "name": "Bloodburn",
+     "text": "At the end of each of its Activations, remove 1 Sated."
+    },
+    {
+     "name": "Glutton",
+     "text": "Whenever a model is taken Out of Action within 6\" (friend or foe), gain 1 Sated."
+    },
+    {
+     "name": "Bloodletting",
+     "text": "A friendly vampire within 3\" may target the Leech with its Feed ACTION: take the Risky roll as normal; on a Success, no BLOOD MARKER is placed — instead transfer 1 Sated from the Leech to the feeder."
+    },
+    {
+     "name": "Gorged (2+ Sated)",
+     "text": "Has FEAR, TOUGH, REGENERATE (2), and Transfixing Dread — enemy models within 6\" treat each 1\" of any move away from the Leech as 2\"."
+    },
+    {
+     "name": "Starving (0-1 Sated)",
+     "text": "Loses FEAR, Transfixing Dread, and TOUGH; REGENERATE drops to (1)."
+    }
+   ],
+   "keywords": [
+    "DRAGON COURT",
+    "FEAR",
+    "TOUGH",
+    "STRONG",
+    "VAMPIRE",
+    "REGENERATE (2)"
+   ],
+   "tier": "troops"
+  },
+  {
+   "id": "strix",
+   "name": "The Strix",
+   "cost": "25👑",
+   "limit": "",
+   "flavor": "A leather-winged thing loosed at the enemy's rear.",
+   "stats": {
+    "movement": "10\"/Flying",
+    "ranged": "—",
+    "melee": "+0 DICE",
+    "armour": "0",
+    "base": "32mm"
+   },
+   "battlekit": null,
+   "abilities": [
+    {
+     "name": "Erratic Flight",
+     "text": "-1 DICE to Ranged Attacks that target a Strix."
+    }
+   ],
+   "keywords": [
+    "DRAGON COURT",
+    "FLYING"
+   ],
+   "tier": "troops"
+  },
+  {
+   "id": "bled",
+   "name": "The Bled",
+   "cost": "12👑",
+   "limit": "",
+   "flavor": "Walking blood-flasks the Court drives to war.",
+   "stats": {
+    "movement": "6\"/Infantry",
+    "ranged": "—",
+    "melee": "−1 DICE",
+    "armour": "0",
+    "base": "25mm"
+   },
+   "battlekit": "The Bled may take one of the following: a Knife, a Trench Club, or a Polearm (the pitchfork). It may take no other Battlekit.",
+   "abilities": [
+    {
+     "name": "Cattle",
+     "text": "When a Bled is taken Out of Action by an enemy, a friendly vampire within 3\" may immediately gain 1 Sated."
+    },
+    {
+     "name": "Offer the Vein",
+     "text": "Once per Activation, a friendly VAMPIRE with the FEED keyword within 1\" of a friendly Bled may take a Feed ACTION targeting it without taking a Success Roll: the Bled is offering. Place the BLOOD MARKER on the Bled and the vampire gains its Sated as normal; then make an Injury Roll against the Bled, which may take it Out of Action."
+    }
+   ],
+   "keywords": [
+    "DRAGON COURT"
+   ],
+   "tier": "troops"
+  }
+ ],
+ "mercenaries": {
+  "rule": {
+   "title": "Neither Shepherd Nor Wolf",
+   "text": "For Mercenary recruitment, a Court of the Dragon Warband is neither Faithful nor Fallen. It may not recruit the Mercenaries in Warbands of Trench Crusade — including those available to any Warband — and may instead recruit the Court Mercenaries. Each is 0-1."
+  },
+  "units": [
+   {
+    "id": "vein-wife",
+    "name": "The Vein-Wife",
+    "cost": "3☼",
+    "limit": "0–1 per Warband",
+    "flavor": "She knows exactly how much a body can give and still stand at the plough.",
+    "stats": {
+     "movement": "6\"/Infantry",
+     "ranged": "—",
+     "melee": "+0 DICE",
+     "armour": "0",
+     "base": "25mm"
+    },
+    "battlekit": "The Vein-Wife has Standard Armour, a Gas Mask, a Medi-kit and a Culling Knife.",
+    "abilities": [
+     {
+      "name": "Stanch the Vein",
+      "text": "Once per Turn, when a friendly VAMPIRE resolves a Feed ACTION or Offer the Vein against a friendly Bled within 3\", the Bled suffers no Injury Roll and gains no BLOOD MARKER."
+     },
+     {
+      "name": "An Exact Science",
+      "text": "+1 DICE to the Risky Success Roll for a Treat ACTION carried out by the Vein-Wife."
+     },
+     {
+      "name": "Limited Potential",
+      "text": "This model cannot have more than 7 Experience Points."
+     }
+    ],
+    "keywords": [
+     "NEGATE X"
+    ],
+    "tier": "mercenary"
+   },
+   {
+    "id": "calusar",
+    "name": "The Călușar",
+    "cost": "2☼",
+    "limit": "0–1 per Warband",
+    "flavor": "He does not consider himself a mercenary. He is a physician.",
+    "stats": {
+     "movement": "6\"/Infantry",
+     "ranged": "—",
+     "melee": "+1 DICE",
+     "armour": "0",
+     "base": "32mm"
+    },
+    "battlekit": "The Călușar has a Trench Club (the ritual staff) and a Sword/Axe (the wooden sword, iron-shod).",
+    "abilities": [
+     {
+      "name": "The Circle",
+      "text": "While not Down, a Călușar counts as 3 models for the purposes of controlling Objectives."
+     },
+     {
+      "name": "Unmoved",
+      "text": "A Călușar cannot be moved by any rule other than its own Activation."
+     },
+     {
+      "name": "The Dance (ACTION)",
+      "text": "Take a Risky Success Roll. On a Failure the Călușar's Activation ends. On a Success or Critical Success, remove 2 Sated from a friendly VAMPIRE within 3\"."
+     },
+     {
+      "name": "Limited Potential",
+      "text": "This model cannot have more than 7 Experience Points."
+     }
+    ],
+    "keywords": [
+     "NEGATE X",
+     "TOUGH"
+    ],
+    "tier": "mercenary"
+   },
+   {
+    "id": "priculici",
+    "name": "The Priculici",
+    "cost": "4☼",
+    "limit": "0–1 per Warband",
+    "flavor": "Some the blood took further down, until the man was gone and only the appetite and the wings remained.",
+    "stats": {
+     "movement": "10\"/Flying",
+     "ranged": "—",
+     "melee": "+2 DICE",
+     "armour": "0",
+     "base": "40mm"
+    },
+    "battlekit": "A Priculici cannot have any Battlekit.",
+    "abilities": [
+     {
+      "name": "Rending Claws",
+      "text": "A Priculici can make a Melee Attack with IGNORE ARMOUR even though it has no Melee Weapon."
+     },
+     {
+      "name": "Prise the Shell",
+      "text": "+1 INJURY DICE to Melee Attacks made by a Priculici if the target has the ARTIFICIAL keyword or has a piece of Armour Battlekit."
+     },
+     {
+      "name": "Sworn to the Blood",
+      "text": "When you recruit a Priculici, before adding it to your roster, you can say it will form a FIRETEAM with 1 other model in your Warband. Both models gain the FIRETEAM keyword. This Fireteam is in addition to any other Fireteams your Warband can have."
+     },
+     {
+      "name": "The Master's Debt",
+      "text": "When the Priculici's Fireteam partner is taken Out of Action, the Priculici becomes Blood-Crazed for the rest of the game. While Blood-Crazed its Melee Attacks gain +1 INJURY DICE, it may take no ACTION other than Move, Dash, Charge or Fight, and it must Charge the model that took its partner Out of Action if able, or the nearest enemy model if it cannot."
+     },
+     {
+      "name": "Limited Potential",
+      "text": "This model cannot have more than 7 Experience Points."
+     }
+    ],
+    "keywords": [
+     "FEAR",
+     "FLYING",
+     "FIRETEAM",
+     "REGENERATE (1)"
+    ],
+    "tier": "mercenary"
+   }
+  ]
+ },
+ "gloryItems": {
+  "rule": "A Court of the Dragon Warband may purchase the Court Glory Items. It may also purchase Glory Items available to any Warband, with two exceptions: it may not purchase a Trench Dog (see The Grey Brothers) or a Sniper Scope (see Nightglass Sight).",
+  "items": [
+   {
+    "name": "The Grey Brothers",
+    "stipulation": "Limit 1",
+    "cost": "1☼",
+    "text": "Uses the Trench Dog rules in full — 25mm base, 8\"/Infantry, Melee +0 DICE, Armour 0 — including Four Paws, Pack Loyalty (it gains DRAGON COURT), Teeth and Claws, The Dogs of War, and Loyal Hound (+1☼ for FIRETEAM). Not of the Herd: a vampire that takes a Feed ACTION against a Grey Brother must make an Injury Roll against it, as Offer the Vein. Special Training (+1☼) — Sentinel of the Tree Line: enemy models may not use INFILTRATOR to deploy within 12\" of the Grey Brother."
+   },
+   {
+    "name": "Hailstone Phial",
+    "stipulation": "Limit 2",
+    "cost": "2☼",
+    "text": "8\", ASSAULT, BLAST 3\", -1 INJURY DICE, IGNORE COVER, SCATTER. A finger of ice hewn from the frozen lake above the clouds, sealed in lead and wax; it does not melt. Hewn from the Frozen Lake: after the attack has been resolved, the area within 3\" of the target point is treated as Difficult terrain until the end of the following Turn. This affects all models, friend and foe."
+   },
+   {
+    "name": "Nightglass Sight",
+    "stipulation": "VAMPIRE only, Limit 2",
+    "cost": "2☼",
+    "text": "Smoked crystal ground in the cellars of the Scholomance; the lens does nothing a mortal could measure, it simply stops the dark from being far away. Cold Sight: when this Glory Item is given to a model, choose 1 Ranged Weapon that the model has and which does not have the AUTOMATIC or BLAST keyword. That Weapon gains the IGNORE LONG RANGE keyword, and Ranged Attacks made with it add +1 DICE against a target that has 1 or more BLOOD MARKERS. A Nightglass Sight cannot be reallocated during the Quartermaster Step."
+   },
+   {
+    "name": "Thirsting Rounds",
+    "stipulation": "VAMPIRE only, Limit 1",
+    "cost": "2☼",
+    "text": "AMMUNITION. A chipped fang set in the mould and the lead poured around it; the tooth does the work wherever the ball lands. Drink at Distance: the first time in each Activation that a Ranged Attack made with the chosen Weapon wounds a model, the firing model gains 1 Sated. This does not happen if the target has 1 or more BLESSING MARKERS or has the ARTIFICIAL keyword."
+   },
+   {
+    "name": "Draconist Collar",
+    "stipulation": "ELITE only, Limit 3",
+    "cost": "3☼",
+    "text": "The red cross that lay across their backs has been ground off with a file — not prised away, not lost, filed. The Oath Half-Kept: a model with a Draconist Collar may take a Feed ACTION against a model that has 1 or more BLESSING MARKERS, despite The Sanctified. If the Feed ACTION is a Success or Critical Success, remove 1 BLESSING MARKER from the target and place it next to the feeding model. Grace Does Not Keep: at the end of each Turn, remove all BLESSING MARKERS from models with the DRAGON COURT keyword."
+   },
+   {
+    "name": "The Cask Cart",
+    "stipulation": "Limit 1",
+    "cost": "3☼",
+    "text": "A herd drunk dry yields one night's strength; a herd kept yields a cellar. The Tithe, Not the Slaughter: a Cask Cart is not allocated to a model; add it to your Arsenal. At the end of each game, for each friendly Bled that is on the battlefield and has 1 or more BLOOD MARKERS, your Warband gains 1 Vintage, to a maximum of 3 Vintage per game. See Campaign Play: The Long Hunger."
+   },
+   {
+    "name": "The Cup of Târgoviște",
+    "stipulation": "VAMPIRE only, Limit 1",
+    "cost": "3☼",
+    "text": "Represented by a model or marker on a 25mm base. What is in it is not water. Set Out at the Fountain: after you deploy the model that has the Cup, you may also deploy the Cup anywhere on the battlefield more than 6\" from any enemy model; that model is then no longer carrying it, and the Cup cannot be moved, attacked or removed for the rest of the game. Drink ACTION: any model, friend or foe, within 1\" of the Cup may take a Drink ACTION, removing 1 BLOOD MARKER from it, or 2 BLOOD MARKERS if it is an enemy model; once per game per model. The Debt of Hospitality: if the model taking the Drink ACTION is an enemy model, the closest friendly model with the VAMPIRE keyword gains 1 Sated."
+   },
+   {
+    "name": "The Grave-Nail",
+    "stipulation": "Limit 2",
+    "cost": "3☼",
+    "text": "1-Handed Melee, ARMOUR PIERCING. Gravediggers hammer a square iron nail through the skull before the lid goes down, so that what is in the box stays in the box. Drawn out and set into a haft, it keeps the only trick it ever knew."
+   },
+   {
+    "name": "The Rain-Book",
+    "stipulation": "Limit 1",
+    "cost": "3☼",
+    "text": "HELD, Limit 1. Ten scholars enter the Scholomance; nine walk out. The tenth left his book behind, and the weather in it still answers. Read the Weather ACTION: take a Risky Success Roll. On a Failure the model's Activation ends. On a Success pick one of the following; on a Critical Success pick one or both. Each lasts until the start of the bearer's next Activation. Hail: -1 DICE to all Ranged Attacks made by any model. Mountain Fog: no model may be targeted by a Ranged Attack made from more than 12\" away."
+   },
+   {
+    "name": "The Rookery",
+    "stipulation": "Limit 1",
+    "cost": "3☼",
+    "text": "A wicker loft strapped to the baggage wagon; what lives in it is not tame and is not fed enough to leave. The Loft Is Never Empty: not allocated to a model; add it to your Arsenal. In each game you may deploy 1 Strix in addition to the models in your Warband. It does not count towards your Warband's model count, Threshold Value or Field Strength, and is not counted as part of your Warband for Morale Checks. If it is taken Out of Action, do not roll for its survival — it is replaced free of charge before your next game."
+   },
+   {
+    "name": "The Vesper Bell",
+    "stipulation": "VAMPIRE only, Limit 1",
+    "cost": "4☼",
+    "text": "Cast to call a congregation in at dusk; filed of its cross, it still does — the Order only changed which one. Ring for Evensong ACTION: take a Risky Success Roll and add +1 DICE. On a Failure nothing happens and the model's Activation ends. On a Success or Critical Success, choose 1 enemy model within 12\" in Line of Sight; for the rest of the game, attacks made against that model by friendly models have the IGNORE ARMOUR keyword. Once successfully used, it may not be used again in the same game."
+   },
+   {
+    "name": "The Bucium of the Pass",
+    "stipulation": "DOMINION only, Limit 1",
+    "cost": "5☼",
+    "text": "HELD. Four feet of fir wound in cherry bark, made to call a flock down off the mountain before weather; it still does that, but the flock is different. Sound the Recall ACTION: take a Risky Success Roll and add +1 DICE. On a Failure nothing happens and the model's Activation ends. On a Success or Critical Success, until the end of the Turn, friendly Blood-Crazed models within 18\" of the bearer are not compelled to take a Charge ACTION and may take any ACTION."
+   },
+   {
+    "name": "The Forest of the Impaled",
+    "stipulation": "Limit 1",
+    "cost": "6☼",
+    "text": "The Order learned in 1462 that an army can be turned without being fought. The Practice: not allocated to a model; add it to your Arsenal. After both sides have deployed, place 2 Impaled Markers anywhere on the battlefield more than 12\" from any enemy model. What the Sultan Saw: an enemy model within 3\" of an Impaled Marker must treat all of its Success Rolls as Risky Success Rolls. This does not apply to Morale Checks."
+   }
+  ]
+ },
+ "warbandCreation": [
+  "A starting Warband has 700 ducats (👑).",
+  "It must include exactly one Voivode, who is its Leader.",
+  "It may include no more than 6 models with the ELITE keyword.",
+  "Each ELITE vampire pledges to one Elder Bloodline (Mara, Negru Vodă, or Cazimir) when it is recruited, and may buy 1 Elder Blood gift from that Elder. A model that becomes an ELITE vampire during a campaign pledges, and may buy its gift, then.",
+  "Limited Potential: the Shrike and the Leech cannot exceed 7 Experience Points, even if Promoted to ELITE.",
+  "Mercenaries are hired with Glory (☼) and follow Neither Shepherd Nor Wolf.",
+  "Glory Items are purchased with Glory (☼); see Glory Items.",
+  "All other limits follow the standard rules of Trench Crusade."
+ ],
+ "campaign": {
+  "title": "The Long Hunger",
+  "intro": "These rules apply when a Court of the Dragon Warband plays in a campaign. They replace the Trauma Step for ELITE vampires, change how Court ELITE vampires advance, and add rulings for the Exploration Step. Every other Campaign Phase step is unchanged. The herd — the Bled and the Strix — are mortal and follow the standard rules.",
+  "rules": [
+   {
+    "id": "patron",
+    "title": "Patron",
+    "paragraphs": [
+     "Each ELITE vampire's Patron is the Elder it pledged to. The Warband's Patron, used for Patron's Visit, is the Voivode's Elder; it does not change if the Voivode is Lost and replaced. A model that is not a VAMPIRE re-rolls any Patron Skill result."
+    ]
+   },
+   {
+    "id": "advancement",
+    "title": "Advancement",
+    "paragraphs": [
+     "Court ELITE vampires advance on the standard Skill Tables and on the Bloodline Skill Tables, and may learn their Elder's ★ skill from their 4th Advancement onward. See The Bloodlines."
+    ]
+   },
+   {
+    "id": "the-grave-soil-table",
+    "title": "The Grave-Soil Table",
+    "paragraphs": [
+     "An ELITE vampire never rolls on the Trauma Table and never gains Battle Scars. In the Trauma Step, make a D66 roll on the Grave-Soil Table for each ELITE vampire taken Out of Action during the game. Results 13-35 give the model 1 Thirst Marker as well as their effect. Injuries are recorded on the Warband Roster and follow the standard rules: a model suffers each injury only once, and a repeat is re-rolled. 'Tis But a Scratch re-rolls a Grave-Soil result, and War-Luck lets a model take 4 Thirst Markers before it is Lost."
+    ]
+   },
+   {
+    "id": "the-thirst",
+    "title": "The Thirst",
+    "paragraphs": [
+     "Thirst Markers stay on the model until Quenched. 1 Thirst — Fraying: it becomes Blood-Crazed at 4+ Sated instead of 5+. 2 Thirst — Slipping: halve its Leash ranges, both projected and received. 3 Thirst — Lost: replace its entry on your Warband Roster with a Shrike; its Experience and Skills are gone and its Battlekit moves to your Arsenal. A Promoted Shrike that becomes Lost loses ELITE, its Experience and its Skills, and returns to a standard Shrike."
+    ]
+   },
+   {
+    "id": "the-hunger-gives",
+    "title": "The Hunger Gives",
+    "paragraphs": [
+     "A vampire deploys with 1 SATED MARKER for each Thirst Marker it has, to a maximum of 2. This does not apply to the Voivode.",
+     "If the Voivode is Lost, promote one Boyar to Voivode — keeping its Experience, Skills and any Battlekit it can legally carry — or recruit a new Voivode at the Quartermaster Step."
+    ]
+   },
+   {
+    "id": "torpor",
+    "title": "Torpor",
+    "paragraphs": [
+     "The Shrike and the Leech make Survival Rolls as normal Troops, but on a 1-2 they are not removed from your roster — they enter Torpor and miss the next battle."
+    ]
+   },
+   {
+    "id": "the-vintage",
+    "title": "The Vintage",
+    "paragraphs": [
+     "When your Warband collects Loot in the Exploration Step, you may take any portion of it as Vintage instead of ducats, at 10 ducats = 1 Vintage. Vintage cannot be spent on Battlekit, Glory Items or recruits. Quench: in the Quartermaster Step you may spend 10 Vintage to remove 1 Thirst Marker from one vampire, no more than once per Campaign Phase. Quenching does not remove the injury that came with the Thirst."
+    ]
+   },
+   {
+    "id": "grave-robbers",
+    "title": "Grave-Robbers",
+    "paragraphs": [
+     "When your Warband discovers an Exploration Location it has already discovered, it gains 2 Vintage instead of nothing."
+    ]
+   },
+   {
+    "id": "promotions",
+    "title": "Promotions",
+    "paragraphs": [
+     "The Strix cannot be Promoted. A Shrike or Leech that is Promoted pledges to one Elder when it is Promoted; Limited Potential still applies. Any model that pledges after Warband creation may buy its Elder's Elder Blood gift in the Quartermaster Step that follows."
+    ]
+   },
+   {
+    "id": "the-embrace",
+    "title": "The Embrace",
+    "paragraphs": [
+     "A Bled may be Promoted, but does not remain a mortal ELITE. In the next Quartermaster Step, choose one. Embrace it: pay 50 ducats plus the cost of an Order, and replace its entry with a Boyar. It keeps its Experience, pledges to one Elder, may buy that Elder's Elder Blood gift, and begins with 1 Thirst Marker. Cast it back: it loses ELITE and remains a Bled."
+    ]
+   },
+   {
+    "id": "hunted-by-both-sides",
+    "title": "Hunted by Both Sides",
+    "paragraphs": [
+     "When an enemy Warband takes a Court ELITE vampire Out of Action in a campaign game, that Warband gains +1☼. Heaven pays for apostates, and Hell collects on the debt."
+    ]
+   },
+   {
+    "id": "exploration",
+    "title": "Exploration",
+    "paragraphs": [
+     "The Court of the Dragon is not The Court named on the Exploration Location Tables, which is the Court of the Seven-Headed Serpent. Use the Court of the Dragon rulings and Court options below. The Court may always take an option open to any Warband instead."
+    ]
+   }
+  ],
+  "graveSoil": {
+   "title": "The Grave-Soil Table",
+   "intro": "Roll D66 for each ELITE vampire taken Out of Action (see Campaign Play: The Long Hunger). Slots 11, 12, 14, 26, 31, 32, 34 and 64 carry rules of their own; every other result has the same effect as the standard Trauma Table result in the same slot, renamed for the dead.",
+   "rows": [
+    {
+     "roll": "11",
+     "name": "Lost to the Hunger",
+     "effect": "It gains Thirst Markers until it is Lost.",
+     "thirst": "To Lost",
+     "ownRule": true
+    },
+    {
+     "roll": "12",
+     "name": "Staked",
+     "effect": "The enemy has the head and the heart. Resolve as Captured: your opponent may ransom it back, and if the ransom is paid, treat this result as Grave-Sleep. If no ransom is paid, it misses the next game and the captor gains 2☼.",
+     "thirst": "2 if not ransomed",
+     "ownRule": true
+    },
+    {
+     "roll": "13",
+     "name": "Grave-Palsy",
+     "effect": "All Success Rolls for this model are Risky Success Rolls.",
+     "thirst": "1",
+     "ownRule": false
+    },
+    {
+     "roll": "14",
+     "name": "Consecrated Wound",
+     "effect": "A blessed blade's cut that will not close. Its REGENERATE is reduced by 1 (minimum 0).",
+     "thirst": "1",
+     "ownRule": true
+    },
+    {
+     "roll": "15",
+     "name": "Sun-Blind",
+     "effect": "−1 DICE to its Ranged Attacks; what the sun burns does not regrow. If it suffers this a second time, it is Lost.",
+     "thirst": "1",
+     "ownRule": false
+    },
+    {
+     "roll": "16",
+     "name": "The Stake Is Still In",
+     "effect": "+1 INJURY DICE to Injury Rolls for attacks that target it.",
+     "thirst": "1",
+     "ownRule": false
+    },
+    {
+     "roll": "21",
+     "name": "Restless in the Coffin",
+     "effect": "It must be the first model you deploy in any game it takes part in, and loses INFILTRATOR.",
+     "thirst": "1",
+     "ownRule": false
+    },
+    {
+     "roll": "22",
+     "name": "A Century Forgotten",
+     "effect": "It can no longer gain Experience. It may be assigned Promotion Dice as if it were a Troop; if one rolls a 6, it regains the ability to gain Experience.",
+     "thirst": "1",
+     "ownRule": false
+    },
+    {
+     "roll": "23",
+     "name": "Sun-Sick",
+     "effect": "The first time it is deployed in a game, roll a D6. On a 1-2, −1 DICE to its rolls for the rest of the game.",
+     "thirst": "1",
+     "ownRule": false
+    },
+    {
+     "roll": "24",
+     "name": "Fear of the Slayer",
+     "effect": "Write down the enemy Warband. −1 DICE to its Melee Attacks against models from that Warband.",
+     "thirst": "1",
+     "ownRule": false
+    },
+    {
+     "roll": "25",
+     "name": "Solitary Hunger",
+     "effect": "It cannot be deployed within 8\" of a friendly model.",
+     "thirst": "1",
+     "ownRule": false
+    },
+    {
+     "roll": "26",
+     "name": "The Counting",
+     "effect": "The strigoi's curse: it must count every spilled seed. At the start of each of its Activations, roll a D6. On a 1 it takes no ACTIONS that Activation.",
+     "thirst": "1",
+     "ownRule": true
+    },
+    {
+     "roll": "31",
+     "name": "Sluggish Blood",
+     "effect": "While it is in its Base state (0-2 Sated), −2\" Movement and −1 DICE to the Risky Success Roll for its Dash ACTIONS.",
+     "thirst": "1",
+     "ownRule": true
+    },
+    {
+     "roll": "32",
+     "name": "Blood-Price",
+     "effect": "Before you deploy it, spend 1 Vintage or 10 ducats from your Strongbox. This does not count towards your Threshold Value.",
+     "thirst": "1",
+     "ownRule": true
+    },
+    {
+     "roll": "33",
+     "name": "The Elder's Voice",
+     "effect": "When it is Activated more than 1\" from any enemy model, its first ACTION must be a Dash, and the first 3\" of that move must be in a straight line away from where it started. If it is Down, it stands and moves 3\" in a straight line away.",
+     "thirst": "1",
+     "ownRule": false
+    },
+    {
+     "roll": "34",
+     "name": "Thin Blood",
+     "effect": "−1 DICE to the Risky Success Roll for its Feed ACTION.",
+     "thirst": "1",
+     "ownRule": true
+    },
+    {
+     "roll": "35",
+     "name": "Torpor",
+     "effect": "It cannot be used in the next game.",
+     "thirst": "1",
+     "ownRule": false
+    },
+    {
+     "roll": "36",
+     "name": "Grave-Robbed",
+     "effect": "All of its Battlekit is lost, unless it cannot be removed.",
+     "thirst": "0",
+     "ownRule": false
+    },
+    {
+     "roll": "41–63",
+     "name": "Grave-Sleep",
+     "effect": "No effect.",
+     "thirst": "0",
+     "ownRule": false
+    },
+    {
+     "roll": "64",
+     "name": "Fattened",
+     "effect": "Remove 1 Thirst Marker from it.",
+     "thirst": "−1",
+     "ownRule": true
+    },
+    {
+     "roll": "65",
+     "name": "Bitter Vintage",
+     "effect": "It gains D3 Experience.",
+     "thirst": "0",
+     "ownRule": false
+    },
+    {
+     "roll": "66",
+     "name": "Grudge of the Blood",
+     "effect": "Write down the enemy Warband. +1 DICE to its Melee Attacks against models from that Warband.",
+     "thirst": "0",
+     "ownRule": false
+    }
+   ]
+  },
+  "exploration": {
+   "title": "Exploration Rulings",
+   "intro": "Rulings for Locations that name a Faction or assume Battle Scars, and the Court's own options. A Court option is taken instead of the Location's other options. Where the app's Location takes options, these also appear there.",
+   "rows": [
+    {
+     "table": "Common",
+     "roll": "4",
+     "location": "Moonshine Stash",
+     "ruling": "Sell, or Cellar It: gain 3 Vintage."
+    },
+    {
+     "table": "Common",
+     "roll": "9",
+     "location": "Survivor",
+     "ruling": "Add a Bled with no Battlekit, or Drain Them: gain 2 Vintage."
+    },
+    {
+     "table": "Common",
+     "roll": "16",
+     "location": "Sniper's Lair",
+     "ruling": "A Vein-Seeker Rifle. If you cannot take it, gain its Cost in ducats instead."
+    },
+    {
+     "table": "Rare",
+     "roll": "12",
+     "location": "Ransacked Alchemist Workshop",
+     "ruling": "Curative Fluids remove 1 Thirst Marker from a vampire, but not the injury that came with it. This does not count towards the once-per-Campaign-Phase Quench."
+    },
+    {
+     "table": "Rare",
+     "roll": "32",
+     "location": "Abandoned Resurrection Machines",
+     "ruling": "The Salvaged Resurrection Machine removes 1 Thirst Marker and the injury that came with it from one vampire."
+    },
+    {
+     "table": "Legendary",
+     "roll": "8",
+     "location": "Esoteric Library",
+     "ruling": "The Court may choose Study, or The Scholomance Hand: in the next Quartermaster Step, one ELITE vampire may buy another Elder's Elder Blood gift at its normal Cost. It gains 1 Thirst Marker."
+    },
+    {
+     "table": "Legendary",
+     "roll": "10",
+     "location": "Hidden Passages",
+     "ruling": "Duplicate, or The Crypt Road: choose one model. In every game, it may use the Coffin of Grave-Soil's Buried Advance."
+    },
+    {
+     "table": "Legendary",
+     "roll": "16",
+     "location": "Treasure of the Holies",
+     "ruling": "Score the D3 Campaign Victory Points as normal. Instead of the Glory Item, you may take Laid Before the Elders: gain 10 Vintage."
+    },
+    {
+     "table": "Legendary",
+     "roll": "18",
+     "location": "Skull of a Saint",
+     "ruling": "The Screaming Skull option, or Ground into the Grave-Soil: one vampire's REGENERATE rises by 1 (maximum 3), and it loses Consecrated Wound if it has it."
+    },
+    {
+     "table": "Legendary",
+     "roll": "23",
+     "location": "Patron's Visit",
+     "ruling": "Exchange Glory for Campaign Victory Points as normal, or The Elder Dreams: one vampire pledged to the Voivode's Elder learns that Elder's ★ skill now, without waiting for its 4th Advancement."
+    },
+    {
+     "table": "Legendary",
+     "roll": "26",
+     "location": "Sample of Holy DNA",
+     "ruling": "It cannot be given to a VAMPIRE; a Bled or a Mercenary may be treated with it. Or Grace Drunk Down: one vampire drinks it, and The Betrayed Church no longer applies to attacks against it."
+    },
+    {
+     "table": "Legendary",
+     "roll": "28",
+     "location": "A Sealed Crypt (Court only)",
+     "ruling": "A lesser tomb of the Order. Choose one. Wake the sleeper: add a Boyar to your Warband at no Cost; you pay for its Order as normal, and it has no Battlekit. Drain it: gain 15 Vintage."
+    }
+   ]
+  }
+ },
+ "changelog": [
+  {
+   "version": "v0.12.2",
+   "title": "Fifth Playtest",
+   "summary": "From a tester's game (Vein-Wife, Priculici, and a Voivode lost in one round). The game stacked the Court's worst case: a Blessed opponent, a scenario that switched off healing inside the ichor pools, and very hot dice. Changes are limited to what the game showed independently of that.",
+   "groups": [
+    {
+     "label": "Fixed",
+     "items": [
+      "The Vein-Wife played at Armour −2: her profile had −1 and her fixed Standard Armour added another −1. Her profile Armour is now 0, so she sits at −1 as intended."
+     ]
+    },
+    {
+     "label": "Changed",
+     "items": [
+      "The Solomonar is retired. His Rain-Book is now a Court Glory Item (3☼, HELD, Limit 1), with the same Hail and Mountain Fog effects on a Risky ACTION. A Blood-Crazed carrier cannot take the ACTION. Court Mercenaries are now three: the Vein-Wife, the Călușar and the Priculici.",
+      "Offer the Vein no longer takes a Success Roll. Drinking from your own Bled simply happens: place the BLOOD MARKER, gain the Sated, then make the Injury Roll against the Bled. Feeding on any other model is still a Risky ACTION, and the Feed rule now says so."
+     ]
+    },
+    {
+     "label": "Feedback recorded, not acted on",
+     "items": [
+      "Voivode: −1 DICE to Melee, or Movement 6\" (Ascended 8\"). Not changed: he has been nerfed twice already, and one game where he died in a round is not evidence he is overtuned. If a nerf is ever needed, take the Movement option.",
+      "An enemy that would place BLOOD MARKERS may remove SATED MARKERS instead. Rejected: it lets the opponent spend the faction's own fuel, the failure that sank the Order of St. Lazarus's infection markers, and it erases the line between Blood Markers (weakness) and Sated (strength).",
+      "The Betrayed Church as +1 DICE to hit instead of +1 INJURY DICE. Held: the Faithful matchup is meant to be the hardest, and Unhallowed Flesh (which cancels this exact bonus) and the Draconist Collar are its answers. Revisit with Unhallowed Flesh if more Faithful games end in wipes."
+     ]
+    },
+    {
+     "label": "Tooling",
+     "items": [
+      "gen_codex.py now also writes dist/site/court-of-the-dragon.json, the rules structured for the Well Done Minis website, so the site is generated from the same source as the codex and the app.",
+      "Fixed the rules version string, which read v0.12.2.2 after the v0.12.2 patch was run twice; the patch now sets the version instead of replacing text.",
+      "tools/patch_v0122.py applies the changes."
+     ]
+    }
+   ]
+  },
+  {
+   "version": "v0.12.1",
+   "title": "Campaign Rules in Trench Companion",
+   "summary": "No rules change. The v0.12 campaign rules now use Trench Companion's own campaign data, so they appear in the app's campaign section instead of only as faction-rule text.",
+   "changes": [
+    "Bloodline Skill Tables: three app skill tables (Mara, Negru Vodă, Cazimir), rollable by any vampire like the standard tables, with Elder's Choice on 2 and 12. Each Skill notes its 2D6 band and the 1 Thirst cost for a vampire pledged to another Elder; the three Elder's Gifts are listed but carry no roll. The app cannot limit a skill table to one faction, so the tables are named \"(Court of the Dragon)\". Seat of Command and Unquiet Body add their keywords in the app.",
+    "Patrons: Mara, Negru Vodă and Cazimir are app Patrons for the Court of the Dragon. Each offers one Patron Skill, Blood of the Elder, which points to its Bloodline Skill Table, so the table is not listed twice.",
+    "Exploration: Court-only options on Moonshine Stash, Survivor (a free Bled, or Drain Them), Sniper's Lair (Vein-Seeker Rifle), Esoteric Library (Study, The Scholomance Hand) and Skull of a Saint (Screaming Skull, Ground into the Grave-Soil), and A Sealed Crypt on Legendary 28, a roll the official table leaves empty. Like the official faction options, they are listed for every Warband and the app refuses them at the point of choosing for any faction but the Court.",
+    "Rule text in the app, not app mechanics: the Grave-Soil Table (the app's injury table is shared by every faction), Thirst, Vintage and the Quench, and the Court rulings for Ransacked Alchemist Workshop, Abandoned Resurrection Machines, Hidden Passages, Treasure of the Holies, Patron's Visit and Sample of Holy DNA, whose app entries take no options.",
+    "The Embrace in the app: four Bled upgrades, The Embrace: Feeder / Anchor / Huntsman / Butcher (campaign, Promoted Bled only), at 50👑 plus that Order's cost, each swapping the Bled for a Boyar using the same mechanism as the official Martyr Penitent resurrection. The app fixes a swapped model's price, so the Order's cost is folded into the Embrace; Knight-Captain or an Elder Blood gift bought after the swap must be paid from the Strongbox by hand. The app can't check that the Bled was Promoted or that the game is a campaign; the upgrade text says so.",
+    "Bled fixes: the Bled could take no melee weapon in the app; it now has an explicit Knife / Trench Club / Polearm list. It was also flagged as unable to be Promoted, which would have blocked the Embrace.",
+    "The Grave-Soil Table and the Exploration rulings are now faction rules in the JSON (Campaign: The Grave-Soil Table, Campaign: Exploration Rulings), so the app shows them in full. The codex and Campaign PDF build their tables from these rules instead of from a copy in the generator.",
+    "tools/patch_app_campaign.py applies the changes."
+   ]
+  },
+  {
+   "version": "v0.12",
+   "title": "The Long Hunger, Campaign v0.6",
+   "summary": "A full pass on campaign play, prompted by a player asking to run the Court over several games. Compared against the official campaign rules, v0.5 had rules holes, a nine-skill advancement ceiling, and a Trauma Step with no roll in it. Nothing in this release changes a one-off game except the Bled's Battlekit.",
+   "groups": [
+    {
+     "label": "Changed — Advancement: the Bloodlines become Skill Tables",
+     "items": [
+      "The Elders are Patrons. Each ELITE vampire's Patron is the Elder it pledged to; the Warband's Patron (for Patron's Visit) is the Voivode's Elder. Non-vampire ELITE re-roll Patron Skill results.",
+      "Court ELITE vampires roll on the standard Skill Tables again, and their pledged Elder's Bloodline Skill Table is an additional table they may pick. The tables are 2D6 with banded results: five skills per Elder, Elder's Choice on 2 and 12. This replaces choose, don't roll and the three-rung ladders.",
+      "The Elder's Gift. The ★ is no longer a roll result: from its 4th Advancement onward, a vampire may learn its own Elder's ★ instead of rolling.",
+      "Foreign blood. A vampire may roll another Elder's table; learning a skill from it costs 1 Thirst Marker.",
+      "Skills. All nine former rungs are kept. Shared Feast and The Driven Hunt no longer need another rung first. Knit the Wound caps at REGENERATE (3). Returning from the pre-v0.7 lists: Bloodscent, Voice of the Voivode, Withering Gaze, Greater Dread, Unquiet Body, Grave-Chill. New: Blood in the Water, Bottomless (the Sated-cap half of the old Red Famine), Buried Deep.",
+      "Elder Blood may now be bought whenever a model pledges, not only at Warband creation, so Promoted and Embraced models can take it."
+     ]
+    },
+    {
+     "label": "Changed — Trauma: the Grave-Soil Table",
+     "items": [
+      "ELITE vampires roll D66 on the Grave-Soil Table, which mirrors the official Trauma Table slot for slot. Results 13–35 give 1 Thirst Marker where others take a Battle Scar. v0.5's automatic 1 Thirst per Out of Action is gone.",
+      "New results: Lost to the Hunger (11, in place of Dead), Staked (12, a ransomable Captured), Blood-Price (32), Fattened (64). The injuries that took a limb or a body part are replaced with ones a vampire cannot regrow: Consecrated Wound (14), The Counting (26), Sluggish Blood (31), Thin Blood (34); Lost an Eye becomes Sun-Blind.",
+      "Quenching removes Thirst but not its injury. 'Tis But a Scratch, War-Luck and Buried Deep interact with the table.",
+      "The Hunger Gives: a vampire deploys with 1 Sated per Thirst Marker, to a maximum of 2 (not the Voivode)."
+     ]
+    },
+    {
+     "label": "Added",
+     "items": [
+      "The Embrace. A Promoted Bled may be turned into a Boyar for 50👑 plus an Order. It keeps its Experience and begins with 1 Thirst.",
+      "Bled Battlekit: one of Knife, Trench Club or Polearm.",
+      "Exploration rulings for every faction-keyed Location, and seven Court options on the Legendary table, including a new Court-only result on 28, A Sealed Crypt.",
+      "Grave-Robbers: a repeat Location yields 2 Vintage.",
+      "Hunted by Both Sides: an enemy that takes a Court ELITE vampire Out of Action gains +1☼.",
+      "Promotions: the Strix cannot be Promoted; a Promoted Shrike or Leech pledges when Promoted, and a Lost Promoted Shrike reverts to a standard Shrike."
+     ]
+    },
+    {
+     "label": "Tooling",
+     "items": [
+      "docs/Court-of-the-Dragon-Campaign.md is now generated by gen_codex.py from the same text as the codex's campaign section, so the two cannot disagree. CI commits it with the codex.",
+      "The Grave-Soil and Exploration tables are prose constants in the generator, as the Bloodlines already were.",
+      "tools/patch_v012.py applies the JSON changes."
+     ]
+    },
+    {
+     "label": "Planned for v0.13",
+     "items": [
+      "Wake the Elders: Vintage offered to an Elder until it Stirs, unlocking that Elder's Emissary as a Mercenary (Mara's Hunger-Hag, Negru Vodă's Thorn-Knight, Cazimir's Revenant). Until then, Laid Before the Elders (Legendary 16) gives 10 Vintage.",
+      "The Throne of Thorns redesign is still held."
+     ]
+    }
+   ]
+  },
+  {
+   "version": "v0.11",
+   "title": "Fourth Playtest: Glory Repricing & Rules Fixes",
+   "summary": "",
+   "groups": [
+    {
+     "label": "Changed — Glory Items and Mercenaries repriced",
+     "items": [
+      "A warband earns roughly 1–2☼ per game from Glorious Deeds (contested, first-come), plus lumpy Exploration windfalls that grow after game 5. One-off games get 6☼ in total. The v0.10 prices were set too high for both: the Solomonar and Priculici ate an entire one-off budget, and the Bucium and Forest could not be bought at all. Nothing now costs more than 6☼, so every item fits a one-off, while the late campaign's Exploration income (free items up to 9–10☼, shops up to 12☼) still makes the top tier a real save-up.",
+      "The Călușar: 5☼ → 2☼",
+      "Nightglass Sight: 4☼ → 2☼",
+      "Thirsting Rounds: 5☼ → 2☼",
+      "The Solomonar: 6☼ → 3☼",
+      "Draconist Collar: 5☼ → 3☼",
+      "The Cup of Târgoviște: 4☼ → 3☼",
+      "The Rookery: 4☼ → 3☼",
+      "The Priculici: 6☼ → 4☼",
+      "The Vesper Bell: 7☼ → 4☼",
+      "The Bucium of the Pass: 8☼ → 5☼",
+      "The Forest of the Impaled: 10☼ → 6☼",
+      "Unchanged: The Grey Brothers (1☼), Hailstone Phial (2☼), The Cask Cart (3☼), The Grave-Nail (3☼), The Vein-Wife (3☼).",
+      "Nightglass Sight also gains +1 DICE to Ranged Attacks with the chosen weapon against targets carrying 1 or more BLOOD MARKERS. IGNORE LONG RANGE alone duplicated the Huntsman's Ascended effect; the new clause ties the sight to the Court's blood-marker engine (Bleeding Shot, Deathshriek, Censer of Grave-Soil)."
+     ]
+    },
+    {
+     "label": "Changed — the Voivode",
+     "items": [
+      "Crimson Surge now costs 3 Sated (was 2). He must be Ascended to afford it, and spending it can drop him out of Ascended by his next Activation.",
+      "Unhallowed Flesh (Cazimir Elder Blood) is now −1 INJURY DICE on Injury Rolls against the bearer (was a −1 INJURY MODIFIER that stacked with worn armour). A Voivode in Reinforced Armour with Unhallowed Flesh could reach an effective −4, with REGENERATE (2), Knit the Flesh and the Pouch of Grave-Earth on top. As an INJURY DICE penalty it no longer stacks with armour, and by design it can cancel The Betrayed Church's +1 INJURY DICE — Cazimir's blood is the answer to Blessed attackers."
+     ]
+    },
+    {
+     "label": "Changed — Armoury",
+     "items": [
+      "Grave-Damp Sprayer gains IGNORE ARMOUR. Its −1 INJURY DICE remains the trade-off."
+     ]
+    },
+    {
+     "label": "Fixed",
+     "items": [
+      "DOMINION was missing from the keyword lines of the Voivode, the Strigoi Witch and the Iele, even though their rules (the Voivode's Leash radius, the Witch's Red Hour and the Iele's Maddening Dance) already referred to it.",
+      "Offer the Vein clarified: once per Activation; the Injury Roll against the Bled happens only on a successful Feed; a failure ends the vampire's Activation as normal and the Bled is unharmed."
+     ]
+    },
+    {
+     "label": "Held",
+     "items": [
+      "The Throne of Thorns (Negru Vodă ★) was flagged in playtesting as having little impact. Held for a redesign pass; unchanged in v0.11."
+     ]
+    }
+   ]
+  },
+  {
+   "version": "v0.10",
+   "title": "Glory Items, the Armoury Expansion & Reconciliation",
+   "summary": "",
+   "groups": [
+    {
+     "label": "Fixed — the codex was four releases stale",
+     "items": [
+      "The codex markdown was discovered to predate v0.6, having been rebuilt at some point from an older source. It was missing the entire v0.8 \"Arms of the Old Country\" armoury expansion and the v0.7 Bloodlines rewrite, and it contradicted the app on roughly ten data points — the Sanguine Reaver nerf, both Leash reductions, the Shrike's claws, Leech stats, Bled and Strix costs, and the Impaler's Stake price.",
+      "The codex is now generated from the JSON by gen_codex.py. Armoury tables, Court Battlekit, all Warband Entries, Mercenaries, Glory Items, Special Rules and the campaign section are derived from the data, so the two artifacts cannot drift again. Only the opening lore and the Bloodlines ladders — neither of which the app schema can represent — are held as prose in the generator.",
+      "Restored to the codex: the v0.8 armoury (Wheellock Culverin, The Arcan, Organ Gun, Bombard, Widow's Knives, Grave-Iron Halberd, Coffin-Lid Pavise, Grave-Soil Plate, Shroud of the Bled, A Copy of the Usages, Pouch of Grave-Earth) and the full v0.7 Bloodlines system — per-model pledge, one-pick Elder Blood, three three-rung ladders climbed bottom-up, choose-don't-roll advancement, and Limited Potential on the Shrike and the Leech."
+     ]
+    },
+    {
+     "label": "Added — Glory Items",
+     "items": [
+      "Twelve entries in one open table, not gated by Elder. The pledge is the faction's customization axis; the ☼ table covers what bloodlines cannot reach — ranged, armour bypass, objective play, body count, and the campaign layer.",
+      "The Grey Brothers: Limit 1 → 1☼",
+      "Hailstone Phial: Consumable, Limit 2 → 2☼",
+      "The Cask Cart: Limit 1 → 3☼",
+      "The Grave-Nail: Limit 2 → 3☼",
+      "The Cup of Târgoviște: VAMPIRE only, Limit 1 → 4☼",
+      "Nightglass Sight: VAMPIRE only, Limit 2 → 4☼",
+      "The Rookery: Limit 1 → 4☼",
+      "Draconist Collar: ELITE only, Limit 3 → 5☼",
+      "Thirsting Rounds: VAMPIRE only, Limit 1 → 5☼",
+      "The Vesper Bell: VAMPIRE only, Limit 1 → 7☼",
+      "The Bucium of the Pass: DOMINION only, Limit 1 → 8☼",
+      "The Forest of the Impaled: Limit 1 → 10☼",
+      "A Court Warband may also buy Glory Items available to any Warband, excepting the Trench Dog (replaced by The Grey Brothers) and the Sniper Scope (replaced by Nightglass Sight)."
+     ]
+    },
+    {
+     "label": "Added — Armoury",
+     "items": [
+      "Cârlig: 1-Handed Melee → 8👑",
+      "Grave-Sickle: 1-Handed Melee → 10👑",
+      "Herd-Bell: Reworked: Driven Together (was a Musical Instrument at 5👑) → 10👑",
+      "Buzdugan: 1-Handed Melee, BLOCK, +1 INJURY MODIFIER → 14👑",
+      "Censer of Grave-Soil: Equipment, Limit 2 → 20👑",
+      "Yoke of the Herd: Equipment, Leech only → 20👑",
+      "Grave-Damp Sprayer: 2-Handed, 8\", FLAMETHROWER, GAS → 30👑",
+      "Grave-Iron: Armour → 35👑",
+      "Three build axes now exist that did not before: blood-marker synergy (Censer → Cârlig → Grave-Sickle, feeding the Witch's spell costs), a REGENERATE axis (Grave-Iron), and a herd engine (Yoke + Herd-Bell + Sprayer, pulling against the Cask Cart's Vintage income)."
+     ]
+    },
+    {
+     "label": "Added — Mercenaries",
+     "items": [
+      "The Vein-Wife (3☼), the Călușar (5☼), the Solomonar (6☼) and the Priculici (6☼), governed by Neither Shepherd Nor Wolf: the Court is neither Faithful nor Fallen and may not hire the standard mercenaries. Each is 0-1."
+     ]
+    },
+    {
+     "label": "Added — Campaign Play",
+     "items": [
+      "The Long Hunger (v0.5, provisional) replaces the Trauma Step. ELITE vampires never gain Battle Scars and instead accumulate permanent Thirst Markers — Fraying at 1, Slipping at 2, Lost at 3. Shrikes and Leeches enter Torpor rather than dying. Vintage (10👑 = 1, converted from Loot) quenches Thirst at 10 per marker, once per Campaign Phase. Full design commentary in Court-of-the-Dragon-Campaign.md."
+     ]
+    },
+    {
+     "label": "Fixed — two rules that existed only in prose",
+     "items": [
+      "Both were in the old codex but had no representation in the app data, so the first generated codex dropped them. Now stated as faction rules in the JSON, which means they appear in both artifacts:",
+      "Blood-Crazed Behaviour — a Blood-Crazed model may take no ACTION other than Move, Dash, Charge or Fight, and must Charge if able; The Leash determines which model. The Bucium of the Pass lifts this restriction, so it needed to exist as a rule for the Glory Item to mean anything.",
+      "Undead Fortitude — a VAMPIRE relies on REGENERATE rather than medical treatment: no Medi-kit, no Treat ACTION. This matters more now that Medi-kit is in the armoury at 10👑 for the Vein-Wife's kit."
+     ]
+    },
+    {
+     "label": "Changed",
+     "items": [
+      "Knit the Flesh is now X Sated: remove X BLOOD MARKERS, to a maximum of 2, from 1 Sated for 2 markers. Playtest feedback was that regeneration plus blood-marker removal was too forgiving. Ascended sits at 3+ Sated, so a full heal usually drops the Voivode out of Ascended — the brake runs through the state ladder rather than a flat cap.",
+      "The Leech may now take any Battlekit from the Court Armoury (was Melee Weapons and Equipment only).",
+      "CLEAVE values do not stack — a model whose weapon would gain CLEAVE from more than one source uses the highest value. Without this, a Butcher Boyar carrying a Draconist Sabre read as CLEAVE 4, since both grant CLEAVE 2 on the same Ascended trigger.",
+      "Grave-Damp Sprayer carries no IGNORE ARMOUR, unlike the official Flamethrower it is priced against. The Court pays for armour bypass through the Grave-Nail and the Vesper Bell; the Sprayer trades that keyword for GAS and the friendly-targeting clause."
+     ]
+    },
+    {
+     "label": "Cut or tabled",
+     "items": [
+      "The Poterăș (mortal bounty-hunter marksman) — cut, preserving the all-vampire ELITE identity. Whether the Court needs a dedicated ranged unit is now a playtest question.",
+      "The Vătaf (herd overseer) — undecided, pending playtest.",
+      "The Tăblia — cut on discovery that the Coffin-Lid Pavise already occupied the same slot.",
+      "Scholomance Seal — cut. Would have let a vampire hold gifts from a second Elder outside its pledge.",
+      "Pens of the Bled — superseded by the Cask Cart, which pays in Vintage and rewards drinking from the herd without killing it.",
+      "Vârcolac's Tooth (weather version) — cut. Duplicated the Solomonar's Rain-Book.",
+      "The Eclipse-Tooth (warband-wide Sated burst) — tabled. The eclipse concept is worth keeping; handing out Sated is not the mechanic for it."
+     ]
+    },
+    {
+     "label": "Considered and rejected",
+     "items": [
+      "Recorded so they are not rediscovered: a DOMINION-relay Strix (a flying Leash would gut the faction's central tension), and Seasoned Stakes on the Forest of the Impaled (an unbreakable Impaler's Stake deletes the kill-or-keep decision the weapon is built on)."
+     ]
+    },
+    {
+     "label": "Watch list",
+     "items": [
+      "1. Thirsting Rounds — free Sated at no risk from across the table is a genuine change to an economy built on 1\" Risky actions.",
+      "2. Draconist Collar at Limit 3 — three collared lords convert the Faithful matchup from worst to best. Drop the Limit to 2 before touching the cost.",
+      "3. The Forest of the Impaled stacked with a Negru Vodă lord holding The Throne of Thorns — not unbalanced, potentially miserable to play against. Restrict the aura to the two pre-planted markers if so.",
+      "4. Grave-Iron on a Shrike — 105👑 for a REGENERATE (2), always-Blood-Crazed INFILTRATOR that enters from any board edge. The −1\" movement barely touches something that charges every Turn.",
+      "5. Censer of Grave-Soil — a guaranteed BLOOD MARKER every Activation with no roll. If it becomes an auto-include across the roster, cut the Limit to 1.",
+      "6. Coffin-Lid Pavise vs Grave-Iron vs Grave-Soil Plate — three overlapping defensive options at 12/35/20👑. Grave-Soil Plate is arguably the best value of the three."
+     ]
+    },
+    {
+     "label": "Tooling",
+     "items": [
+      "patch_court.py — additive merge of v0.10 content into the app JSON. Matches by id, supersedes stale relationship rows, and leaves everything else byte-identical.",
+      "gen_codex.py — generates the codex from the JSON.",
+      "mkpdf.py — WeasyPrint renderer, rebuilt this session.",
+      "The JSON is the source of truth. It is the only artifact carrying v0.6–v0.8.1 and must be kept outside the container."
+     ]
+    }
+   ]
+  }
+ ]
+}
