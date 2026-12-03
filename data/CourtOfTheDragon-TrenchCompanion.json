@@ -6478,7 +6478,7 @@
         },
         {
           "id": "el_snipersnest_hb470028_veinseeker",
-          "name": "Court of the Dragon",
+          "name": "Vein-Seeker Rifle (Court of the Dragon)",
           "source": "homebrew",
           "tags": {
             "location_option": "el_snipersnest",
@@ -6548,7 +6548,7 @@
         },
         {
           "id": "el_esotericlibrary_hb470028_scholomancehand",
-          "name": "The Scholomance Hand",
+          "name": "The Scholomance Hand (Court of the Dragon)",
           "source": "homebrew",
           "tags": {
             "location_option": "el_esotericlibrary",
@@ -6613,7 +6613,7 @@
         },
         {
           "id": "el_skullofasaint_hb470028_groundintogravesoil",
-          "name": "Ground into the Grave-Soil",
+          "name": "Ground into the Grave-Soil (Court of the Dragon)",
           "source": "homebrew",
           "tags": {
             "location_option": "el_skullofasaint",

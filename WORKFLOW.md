@@ -179,6 +179,14 @@ Painfully earned, all of them:
   `contextdata.validate_location`. Only Locations whose app entry carries
   `location_rule_option` show options. The app's injury table is shared by every
   faction, so the Grave-Soil Table stays as rule text.
+- **Court Exploration content follows one rule.** If it *modifies* an official
+  Location (an extra option, or the Court's own faction slot), it goes under
+  that Location alongside the official options, as an `explorationlocation`
+  option where the app's entry takes options, otherwise as rule text. If it
+  *replaces* an official result outright, it gets its own Location on a roll
+  the official table leaves empty (A Sealed Crypt, Legendary 28). Either way,
+  its name ends "(Court of the Dragon)". The app lists every faction's options
+  to everyone and only lets the right faction pick them.
 - **Exploration-only model rows** (the Survivor's Bled) are
   `factionmodelrelationship` rows with an empty `faction_id`; `gen_codex.py` and
   `check.py` skip them.

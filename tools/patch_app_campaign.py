@@ -213,7 +213,7 @@ LOCATIONS = [
            {"gain_new_model_from_list": {"count": 1, "id": [BLED_EXPLORE]}}),
     option("el_survivor", "drainthem", "Drain Them (Court of the Dragon)",
            "Gain 2 Vintage instead of adding a model."),
-    option("el_snipersnest", "veinseeker", "Court of the Dragon",
+    option("el_snipersnest", "veinseeker", "Vein-Seeker Rifle (Court of the Dragon)",
            "Add a Vein-Seeker Rifle to your Arsenal. If you cannot take it, gain "
            "its Cost in ducats instead.",
            {"gain_all_from_list": {"obey_faction": True, "obey_restriction": True,
@@ -223,7 +223,7 @@ LOCATIONS = [
            "At the start of each game, after deployment, you can pick 1 model "
            "(friend or foe). Place 1 BLOOD MARKER next to the model that you pick.",
            {"add_as_modifier": {}, "add_to_warband": {}}),
-    option("el_esotericlibrary", "scholomancehand", "The Scholomance Hand",
+    option("el_esotericlibrary", "scholomancehand", "The Scholomance Hand (Court of the Dragon)",
            "In the next Quartermaster Step, one ELITE vampire may buy another "
            "Elder's Elder Blood gift at its normal Cost. It gains 1 Thirst Marker."),
     option("el_skullofasaint", "hellskull", "Hell Skull (Court of the Dragon)",
@@ -231,7 +231,7 @@ LOCATIONS = [
            "with blasphemous names. Add a Screaming Skull to your Warband's "
            "Arsenal.",
            {"gain_all_from_list": {"id": ["rel_fc_eq_hellskull"]}}),
-    option("el_skullofasaint", "groundintogravesoil", "Ground into the Grave-Soil",
+    option("el_skullofasaint", "groundintogravesoil", "Ground into the Grave-Soil (Court of the Dragon)",
            "One vampire's REGENERATE rises by 1 (maximum 3), and it loses "
            "Consecrated Wound if it has it."),
 ]
