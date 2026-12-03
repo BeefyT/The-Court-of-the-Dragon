@@ -13,7 +13,7 @@
       "tags": {
         "desc_type": "paragraph"
       },
-      "content": "Rules v0.11. Free community content, requires the Trench Crusade rulebook. Original IP by Well Done Minis."
+      "content": "Rules v0.12. Free community content, requires the Trench Crusade rulebook. Original IP by Well Done Minis."
     }
   ],
   "files": [
@@ -609,13 +609,37 @@
               "tags": {
                 "desc_type": "paragraph"
               },
-              "content": "This replaces the Trauma Step for a Court Warband. All other Campaign Phase steps are unchanged. The herd - the Bled and the Strix - are mortal and live and die by the standard rules. All rates in this rule are provisional."
+              "content": "These rules apply when a Court of the Dragon Warband plays in a campaign. They replace the Trauma Step for ELITE vampires, change how Court ELITE vampires advance, and add rulings for the Exploration Step. Every other Campaign Phase step is unchanged. The herd - the Bled and the Strix - are mortal and follow the standard rules."
             },
             {
               "tags": {
                 "desc_type": "paragraph"
               },
-              "content": "The Thirst: an ELITE vampire never rolls on the Trauma Table and never gains Battle Scars. Instead, in the Trauma Step, if it was taken Out of Action during the game it gains 1 Thirst Marker. 1 Thirst - Fraying: it becomes Blood-Crazed at 4+ Sated instead of 5+. 2 Thirst - Slipping: halve its Leash ranges, both projected and received. 3 Thirst - Lost: replace its entry on your Warband Roster with a Shrike; its Experience and Skills are gone and its Battlekit moves to your Arsenal."
+              "content": "Patron: each ELITE vampire's Patron is the Elder it pledged to. The Warband's Patron, used for Patron's Visit, is the Voivode's Elder; it does not change if the Voivode is Lost and replaced. A model that is not a VAMPIRE re-rolls any Patron Skill result."
+            },
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "Advancement: Court ELITE vampires advance on the standard Skill Tables and on the Bloodline Skill Tables, and may learn their Elder's star skill from their 4th Advancement onward. See The Bloodlines."
+            },
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "The Grave-Soil Table: an ELITE vampire never rolls on the Trauma Table and never gains Battle Scars. In the Trauma Step, make a D66 roll on the Grave-Soil Table for each ELITE vampire taken Out of Action during the game. Results 13-35 give the model 1 Thirst Marker as well as their effect. Injuries are recorded on the Warband Roster and follow the standard rules: a model suffers each injury only once, and a repeat is re-rolled. 'Tis But a Scratch re-rolls a Grave-Soil result, and War-Luck lets a model take 4 Thirst Markers before it is Lost."
+            },
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "The Thirst: Thirst Markers stay on the model until Quenched. 1 Thirst - Fraying: it becomes Blood-Crazed at 4+ Sated instead of 5+. 2 Thirst - Slipping: halve its Leash ranges, both projected and received. 3 Thirst - Lost: replace its entry on your Warband Roster with a Shrike; its Experience and Skills are gone and its Battlekit moves to your Arsenal. A Promoted Shrike that becomes Lost loses ELITE, its Experience and its Skills, and returns to a standard Shrike."
+            },
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "The Hunger Gives: a vampire deploys with 1 SATED MARKER for each Thirst Marker it has, to a maximum of 2. This does not apply to the Voivode."
             },
             {
               "tags": {
@@ -633,7 +657,37 @@
               "tags": {
                 "desc_type": "paragraph"
               },
-              "content": "The Vintage: when your Warband collects Loot in the Exploration Step, you may take any portion of it as Vintage instead of ducats, at 10 ducats = 1 Vintage. Vintage cannot be spent on Battlekit, Glory Items or recruits. In the Quartermaster Step you may spend 10 Vintage to remove 1 Thirst Marker from one vampire, no more than once per Campaign Phase."
+              "content": "The Vintage: when your Warband collects Loot in the Exploration Step, you may take any portion of it as Vintage instead of ducats, at 10 ducats = 1 Vintage. Vintage cannot be spent on Battlekit, Glory Items or recruits. Quench: in the Quartermaster Step you may spend 10 Vintage to remove 1 Thirst Marker from one vampire, no more than once per Campaign Phase. Quenching does not remove the injury that came with the Thirst."
+            },
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "Grave-Robbers: when your Warband discovers an Exploration Location it has already discovered, it gains 2 Vintage instead of nothing."
+            },
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "Promotions: the Strix cannot be Promoted. A Shrike or Leech that is Promoted pledges to one Elder when it is Promoted; Limited Potential still applies. Any model that pledges after Warband creation may buy its Elder's Elder Blood gift in the Quartermaster Step that follows."
+            },
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "The Embrace: a Bled may be Promoted, but does not remain a mortal ELITE. In the next Quartermaster Step, choose one. Embrace it: pay 50 ducats plus the cost of an Order, and replace its entry with a Boyar. It keeps its Experience, pledges to one Elder, may buy that Elder's Elder Blood gift, and begins with 1 Thirst Marker. Cast it back: it loses ELITE and remains a Bled."
+            },
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "Hunted by Both Sides: when an enemy Warband takes a Court ELITE vampire Out of Action in a campaign game, that Warband gains +1 Glory. Heaven pays for apostates, and Hell collects on the debt."
+            },
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "Exploration: the Court of the Dragon is not The Court named on the Exploration Location Tables, which is the Court of the Seven-Headed Serpent. Use the Court of the Dragon rulings and Court options below. The Court may always take an option open to any Warband instead."
             }
           ],
           "source": "homebrew",
@@ -2050,8 +2104,45 @@
           "name": "The Bled",
           "source": "homebrew",
           "tags": [],
-          "contextdata": [],
-          "description": [],
+          "contextdata": {
+            "model_equipment_restriction": {
+              "removed": [
+                {
+                  "category": "equipment",
+                  "res_type": "all",
+                  "value": ""
+                },
+                {
+                  "category": "ranged",
+                  "res_type": "all",
+                  "value": ""
+                },
+                {
+                  "category": "grenade",
+                  "res_type": "all",
+                  "value": ""
+                },
+                {
+                  "category": "armour",
+                  "res_type": "all",
+                  "value": ""
+                },
+                {
+                  "category": "shield",
+                  "res_type": "all",
+                  "value": ""
+                }
+              ]
+            }
+          },
+          "description": [
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "The Bled may take one of the following: a Knife, a Trench Club, or a Polearm (the pitchfork). It may take no other Battlekit."
+            }
+          ],
           "lore": [
             {
               "tags": {

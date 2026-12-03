@@ -1,6 +1,6 @@
 name: Build codex and PDFs
 
-# Regenerates docs/Court-of-the-Dragon-Codex.md from the JSON, verifies the two
+# Regenerates the codex and campaign markdown from the JSON, verifies the two
 # still agree, renders the three PDFs, and commits anything that changed.
 # WeasyPrint's system libraries install cleanly on Linux, which is why this runs
 # here rather than on a Windows desktop.
@@ -62,7 +62,7 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/Court-of-the-Dragon-Codex.md dist/*.pdf
+          git add docs/Court-of-the-Dragon-Codex.md docs/Court-of-the-Dragon-Campaign.md dist/*.pdf
           if git diff --cached --quiet; then
             echo "nothing changed"
           else

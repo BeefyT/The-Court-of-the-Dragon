@@ -134,17 +134,26 @@ current ones. `codex` and `check` are pure Python and always work.
 
 ## Where each piece of the codex comes from
 
-Almost all of it is generated. Two sections are prose constants inside
+Almost all of it is generated. A few sections are prose constants inside
 `tools/gen_codex.py`, because the Trench Companion schema can't express them:
 
 - **THE DAMNED OF WALLACHIA** — the opening lore
-- **THE BLOODLINES** — the Elder ladders. The app can hold the three Elder Blood
-  purchases as upgrades, but not the three-rung skill ladders.
+- **THE BLOODLINES** — the Elder Bloodline Skill Tables. The app can hold the
+  three Elder Blood purchases as upgrades, but not the skill tables.
 
-To change either, edit the `LORE` or `BLOODLINES` constant in `gen_codex.py`,
-then rebuild. Everything else — armoury tables, Court Battlekit, all warband
-entries, mercenaries, glory items, special rules, the campaign section — comes
-from the JSON.
+- **The campaign tables** — the Grave-Soil Table and the Court of the Dragon
+  Exploration rulings (`GRAVE_SOIL`, `EXPLORATION`). They print under the
+  Long Hunger rule text, which itself comes from the JSON.
+
+To change any of these, edit the constant in `gen_codex.py`, then rebuild.
+Everything else — armoury tables, Court Battlekit, all warband entries,
+mercenaries, glory items, special rules, the campaign rule text — comes from the
+JSON.
+
+**The campaign supplement is generated too.** `gen_codex.py` also writes
+`docs/Court-of-the-Dragon-Campaign.md` from the same campaign text plus the
+Bloodlines, so it can never disagree with the codex. Its header and design notes
+are the `CAMPAIGN_HEAD` and `DESIGN_NOTES` constants; edit those, not the file.
 
 `WARBAND_CREATION` is also a constant there.
 
