@@ -5,8 +5,9 @@ Generates the Court of the Dragon codex from the Trench Companion JSON, which is
 the authoritative artifact. Mechanical sections (armoury, battlekit, warband
 entries, mercenaries, glory items, special rules, campaign) are derived from the
 data so codex and app cannot drift. Prose sections that have no representation in
-the app schema (the opening lore, the Bloodline Skill Tables, the Grave-Soil and
-Exploration tables) are held here as text.
+the app schema (the opening lore, the Bloodline Skill Tables) are held here as
+text. The Grave-Soil and Exploration tables come from the JSON, one faction-rule
+paragraph per row, and are rebuilt into tables here.
 
 Also writes docs/Court-of-the-Dragon-Campaign.md, the campaign supplement, from
 the same campaign text plus its own header and design notes."""
@@ -57,6 +58,7 @@ def polish(t):
     t = t.replace(" - ", " \u2014 ")
     t = t.replace("star skill", "\u2605 skill")
     t = re.sub(r"\+1 Glory\b", "+1\u263c", t)
+    t = re.sub(r"\b(\d+) Glory\b", "\\1\u263c", t)
     t = re.sub(r"\(\+1\u263c for", "(+1\u263c for", t)
     return t
 
@@ -261,56 +263,6 @@ The Court's power flows from three Elders sleeping in the crypts beneath Castle 
 
 \u2605 **The Hundred Graves** \u2014 the first time this model would be taken Out of Action each game, it is instead removed and reforms at a friendly board edge at the start of your next Turn with 2 Sated. This does not trigger if the wound was caused by a FIRE or BLESSED attack.""".replace("{DUC}", DUC)
 
-# The two campaign tables. Like the Bloodline tables, the app schema cannot
-# hold a table, so they live here and print under the Long Hunger rule text.
-GRAVE_SOIL = """### The Grave-Soil Table
-
-Bold results carry rules of their own. Every other result has the same effect as the standard Trauma Table result in the same slot, renamed for the dead.
-
-| D66 | Result | Effect | Thirst |
-|---|---|---|---|
-| 11 | **Lost to the Hunger** | It gains Thirst Markers until it is Lost. | To Lost |
-| 12 | **Staked** | The enemy has the head and the heart. Resolve as Captured: your opponent may ransom it back, and if the ransom is paid, treat this result as Grave-Sleep. If no ransom is paid, it misses the next game and the captor gains 2\u263c. | 2 if not ransomed |
-| 13 | Grave-Palsy | All Success Rolls for this model are Risky Success Rolls. | 1 |
-| 14 | **Consecrated Wound** | A blessed blade's cut that will not close. Its REGENERATE is reduced by 1 (minimum 0). | 1 |
-| 15 | Sun-Blind | \u22121 DICE to its Ranged Attacks; what the sun burns does not regrow. If it suffers this a second time, it is Lost. | 1 |
-| 16 | The Stake Is Still In | +1 INJURY DICE to Injury Rolls for attacks that target it. | 1 |
-| 21 | Restless in the Coffin | It must be the first model you deploy in any game it takes part in, and loses INFILTRATOR. | 1 |
-| 22 | A Century Forgotten | It can no longer gain Experience. It may be assigned Promotion Dice as if it were a Troop; if one rolls a 6, it regains the ability to gain Experience. | 1 |
-| 23 | Sun-Sick | The first time it is deployed in a game, roll a D6. On a 1\u20132, \u22121 DICE to its rolls for the rest of the game. | 1 |
-| 24 | Fear of the Slayer | Write down the enemy Warband. \u22121 DICE to its Melee Attacks against models from that Warband. | 1 |
-| 25 | Solitary Hunger | It cannot be deployed within 8" of a friendly model. | 1 |
-| 26 | **The Counting** | The strigoi's curse: it must count every spilled seed. At the start of each of its Activations, roll a D6. On a 1 it takes no ACTIONS that Activation. | 1 |
-| 31 | **Sluggish Blood** | While it is in its Base state (0\u20132 Sated), \u22122" Movement and \u22121 DICE to the Risky Success Roll for its Dash ACTIONS. | 1 |
-| 32 | **Blood-Price** | Before you deploy it, spend 1 Vintage or 10{DUC} from your Strongbox. This does not count towards your Threshold Value. | 1 |
-| 33 | The Elder's Voice | When it is Activated more than 1" from any enemy model, its first ACTION must be a Dash, and the first 3" of that move must be in a straight line away from where it started. If it is Down, it stands and moves 3" in a straight line away. | 1 |
-| 34 | **Thin Blood** | \u22121 DICE to the Risky Success Roll for its Feed ACTION. | 1 |
-| 35 | Torpor | It cannot be used in the next game. | 1 |
-| 36 | Grave-Robbed | All of its Battlekit is lost, unless it cannot be removed. | 0 |
-| 41\u201363 | Grave-Sleep | No effect. | 0 |
-| 64 | **Fattened** | Remove 1 Thirst Marker from it. | \u22121 |
-| 65 | Bitter Vintage | It gains D3 Experience. | 0 |
-| 66 | Grudge of the Blood | Write down the enemy Warband. +1 DICE to its Melee Attacks against models from that Warband. | 0 |""".replace("{DUC}", DUC)
-
-EXPLORATION = """### Exploration \u2014 Court of the Dragon
-
-Rulings for Locations that name a Faction or assume Battle Scars, and the Court's own options. A Court option is taken instead of the Location's other options.
-
-| Table \u00b7 Roll | Location | Court of the Dragon |
-|---|---|---|
-| Common \u00b7 4 | Moonshine Stash | Sell, or **Cellar It**: gain 3 Vintage. |
-| Common \u00b7 9 | Survivor | Add a Bled with no Battlekit, or **Drain Them**: gain 2 Vintage. |
-| Common \u00b7 16 | Sniper's Lair | A Vein-Seeker Rifle. If you cannot take it, gain its Cost in {DUC} instead. |
-| Rare \u00b7 12 | Ransacked Alchemist Workshop | Curative Fluids remove 1 Thirst Marker from a vampire, but not the injury that came with it. This does not count towards the once-per-Campaign-Phase Quench. |
-| Rare \u00b7 32 | Abandoned Resurrection Machines | The Salvaged Resurrection Machine removes 1 Thirst Marker and the injury that came with it from one vampire. |
-| Legendary \u00b7 8 | Esoteric Library | The Court may choose **Study**, or **The Scholomance Hand**: in the next Quartermaster Step, one ELITE vampire may buy another Elder's Elder Blood gift at its normal Cost. It gains 1 Thirst Marker. |
-| Legendary \u00b7 10 | Hidden Passages | Duplicate, or **The Crypt Road**: choose one model. In every game, it may use the Coffin of Grave-Soil's Buried Advance. |
-| Legendary \u00b7 16 | Treasure of the Holies | Score the D3 Campaign Victory Points as normal. Instead of the Glory Item, you may take **Laid Before the Elders**: gain 10 Vintage. |
-| Legendary \u00b7 18 | Skull of a Saint | The Screaming Skull option, or **Ground into the Grave-Soil**: one vampire's REGENERATE rises by 1 (maximum 3), and it loses Consecrated Wound if it has it. |
-| Legendary \u00b7 23 | Patron's Visit | Exchange \u263c for Campaign Victory Points as normal, or **The Elder Dreams**: one vampire pledged to the Voivode's Elder learns that Elder's \u2605 now, without waiting for its 4th Advancement. |
-| Legendary \u00b7 26 | Sample of Holy DNA | It cannot be given to a VAMPIRE; a Bled or a Mercenary may be treated with it. Or **Grace Drunk Down**: one vampire drinks it, and The Betrayed Church no longer applies to attacks against it. |
-| Legendary \u00b7 28 | **A Sealed Crypt** (Court only) | A lesser tomb of the Order. Choose one. Wake the sleeper: add a Boyar to your Warband at no Cost; you pay for its Order as normal, and it has no Battlekit. Drain it: gain 15 Vintage. |""".replace("{DUC}", DUC)
-
 # The campaign supplement (docs/Court-of-the-Dragon-Campaign.md) is generated
 # too: its rules text is the codex's, so the two cannot disagree. Only the
 # header and the design notes below are written for it alone.
@@ -356,7 +308,8 @@ WARBAND_CREATION = f"""## WARBAND CREATION
 out = [LORE, "\n---\n"]
 
 # --- special rules (core faction rules, in file order, minus the sectioned ones)
-SECTIONED = {"rl_dragoncourt_longhunger", "rl_dragoncourt_gloryitems",
+SECTIONED = {"rl_dragoncourt_longhunger", "rl_dragoncourt_gravesoil",
+             "rl_dragoncourt_exploration", "rl_dragoncourt_gloryitems",
              "rl_dragoncourt_neithershepherd"}
 out.append("## SPECIAL RULES\n")
 out.append("These rules apply to every Court of the Dragon Warband.\n")
@@ -480,7 +433,10 @@ def entry_block(mid, rel):
            if mid in r["model_id_set"]
            for u in [B["upgrade"][r["upgrade_id"]]]
            if not (isinstance(u.get("tags"), dict)
-                   and u["tags"].get("special_category") == "bloodline")]
+                   and u["tags"].get("special_category") == "bloodline")
+           # campaign model swaps (The Embrace) are campaign rules, not Orders
+           and not (isinstance(u.get("contextdata"), dict)
+                    and "replace_model" in u["contextdata"])]
     if ups:
         lines.append("**Orders** \u2014 chosen when recruited.\n")
         for u, r in sorted(ups, key=lambda x: x[1]["cost"]):
@@ -489,9 +445,13 @@ def entry_block(mid, rel):
 
 
 ELITE = [mid for mid in ORDER["model"] if "kw_elite" in B["model"][mid]["keywords"]]
-MERCS = [r["model_id"] for r in B["factionmodelrelationship"].values() if r["mercenary"]]
+# only the faction's own rows: rows with no faction_id exist for the app's
+# Exploration results (the Survivor's Bled) and are not roster entries
+FMR = [r for r in B["factionmodelrelationship"].values()
+       if "fc_dragoncourt" in r.get("faction_id", [])]
+MERCS = [r["model_id"] for r in FMR if r["mercenary"]]
 TROOPS = [mid for mid in ORDER["model"] if mid not in ELITE and mid not in MERCS]
-RELBY = {r["model_id"]: r for r in B["factionmodelrelationship"].values()}
+RELBY = {r["model_id"]: r for r in FMR}
 
 out.append("## ELITE WARBAND ENTRIES\n")
 for mid in ELITE:
@@ -554,8 +514,50 @@ for p in paras(lh):
         campaign.append(f"**{name}.** {rest[:1].upper()}{rest[1:]}\n")
     else:
         campaign.append(p + "\n")
-campaign.append(GRAVE_SOIL + "\n")
-campaign.append(EXPLORATION + "\n")
+
+
+def raw_paras(rid):
+    return [d.get("content", "") for d in B["factionrule"][rid]["description"]]
+
+
+def grave_soil_table():
+    """Campaign: The Grave-Soil Table, one JSON paragraph per row:
+    '<D66> - <Result>: <effect> Thirst: <n>.'"""
+    r = B["factionrule"]["rl_dragoncourt_gravesoil"]
+    intro, *rows = raw_paras(r["id"])
+    bold = set(re.findall(r"\b(\d{2})\b", intro.split(";")[0]))
+    out = [f"### {disp(r['name'])}\n", polish(intro) + "\n",
+           "| D66 | Result | Effect | Thirst |", "|---|---|---|---|"]
+    for row in rows:
+        m = re.match(r"^(\d{2}(?:-\d{2})?) - (.+?): (.*) Thirst: (.+?)\.$", row)
+        if not m:
+            sys.exit(f"Grave-Soil row not in the expected format: {row!r}")
+        d, name, eff, th = m.groups()
+        name = f"**{name}**" if d in bold else name
+        eff = re.sub(r"(?<![\w])-(\d)", "\u2212\\1", polish(eff))  # -1 DICE -> \u22121
+        out.append(f"| {d.replace('-', chr(8211))} | {name} | {eff} | "
+                   f"{(th[:1].upper() + th[1:]).replace('-', chr(8722))} |")
+    return "\n".join(out)
+
+
+def exploration_table():
+    """Campaign: Exploration Rulings, one JSON paragraph per row:
+    '<Table> <roll> - <Location>: <ruling>'"""
+    r = B["factionrule"]["rl_dragoncourt_exploration"]
+    intro, *rows = raw_paras(r["id"])
+    out = [f"### {disp(r['name'])}\n", polish(intro) + "\n",
+           "| Table \u00b7 Roll | Location | Court of the Dragon |", "|---|---|---|"]
+    for row in rows:
+        m = re.match(r"^(Common|Rare|Legendary) (\d+) - (.+?): (.*)$", row)
+        if not m:
+            sys.exit(f"Exploration row not in the expected format: {row!r}")
+        t, roll, loc, rule = m.groups()
+        out.append(f"| {t} \u00b7 {roll} | {disp(loc)} | {polish(rule)} |")
+    return "\n".join(out)
+
+
+campaign.append(grave_soil_table() + "\n")
+campaign.append(exploration_table() + "\n")
 out += campaign
 
 

@@ -5,6 +5,21 @@
 
 ---
 
+## v0.12.1 — Campaign Rules in Trench Companion
+
+No rules change. The v0.12 campaign rules now use Trench Companion's own campaign data, so they appear in the app's campaign section instead of only as faction-rule text.
+
+- **Bloodline Skill Tables:** three app skill tables (Mara, Negru Vodă, Cazimir), rollable by any vampire like the standard tables, with Elder's Choice on 2 and 12. Each Skill notes its 2D6 band and the 1 Thirst cost for a vampire pledged to another Elder; the three Elder's Gifts are listed but carry no roll. The app cannot limit a skill table to one faction, so the tables are named "(Court of the Dragon)". Seat of Command and Unquiet Body add their keywords in the app.
+- **Patrons:** Mara, Negru Vodă and Cazimir are app Patrons for the Court of the Dragon. Each offers one Patron Skill, Blood of the Elder, which points to its Bloodline Skill Table, so the table is not listed twice.
+- **Exploration:** Court-only options on Moonshine Stash, Survivor (a free Bled, or Drain Them), Sniper's Lair (Vein-Seeker Rifle), Esoteric Library (Study, The Scholomance Hand) and Skull of a Saint (Screaming Skull, Ground into the Grave-Soil), and A Sealed Crypt on Legendary 28, a roll the official table leaves empty. Like the official faction options, they are listed for every Warband and the app refuses them at the point of choosing for any faction but the Court.
+- **Rule text in the app, not app mechanics:** the Grave-Soil Table (the app's injury table is shared by every faction), Thirst, Vintage and the Quench, and the Court rulings for Ransacked Alchemist Workshop, Abandoned Resurrection Machines, Hidden Passages, Treasure of the Holies, Patron's Visit and Sample of Holy DNA, whose app entries take no options.
+- **The Embrace in the app:** four Bled upgrades, *The Embrace: Feeder / Anchor / Huntsman / Butcher (campaign, Promoted Bled only)*, at 50👑 plus that Order's cost, each swapping the Bled for a Boyar using the same mechanism as the official Martyr Penitent resurrection. The app fixes a swapped model's price, so the Order's cost is folded into the Embrace; Knight-Captain or an Elder Blood gift bought after the swap must be paid from the Strongbox by hand. The app can't check that the Bled was Promoted or that the game is a campaign; the upgrade text says so.
+- **Bled fixes:** the Bled could take no melee weapon in the app; it now has an explicit Knife / Trench Club / Polearm list. It was also flagged as unable to be Promoted, which would have blocked the Embrace.
+- **The Grave-Soil Table and the Exploration rulings** are now faction rules in the JSON (*Campaign: The Grave-Soil Table*, *Campaign: Exploration Rulings*), so the app shows them in full. The codex and Campaign PDF build their tables from these rules instead of from a copy in the generator.
+- `tools/patch_app_campaign.py` applies the changes.
+
+---
+
 ## v0.12 — The Long Hunger, Campaign v0.6
 
 A full pass on campaign play, prompted by a player asking to run the Court over several games. Compared against the official campaign rules, v0.5 had rules holes, a nine-skill advancement ceiling, and a Trauma Step with no roll in it. Nothing in this release changes a one-off game except the Bled's Battlekit.

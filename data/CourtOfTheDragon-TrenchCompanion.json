@@ -13,7 +13,7 @@
       "tags": {
         "desc_type": "paragraph"
       },
-      "content": "Rules v0.12. Free community content, requires the Trench Crusade rulebook. Original IP by Well Done Minis."
+      "content": "Rules v0.12.1. Free community content, requires the Trench Crusade rulebook. Original IP by Well Done Minis."
     }
   ],
   "files": [
@@ -59,7 +59,9 @@
             "rl_dragoncourt_armoury",
             "rl_dragoncourt_neithershepherd",
             "rl_dragoncourt_gloryitems",
-            "rl_dragoncourt_longhunger"
+            "rl_dragoncourt_longhunger",
+            "rl_dragoncourt_gravesoil",
+            "rl_dragoncourt_exploration"
           ],
           "options": []
         }
@@ -726,6 +728,242 @@
           "tags": [],
           "contextdata": [],
           "options": []
+        },
+        {
+          "id": "rl_dragoncourt_gravesoil",
+          "name": "Campaign: The Grave-Soil Table",
+          "source": "homebrew",
+          "tags": [],
+          "contextdata": [],
+          "options": [],
+          "description": [
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "Roll D66 for each ELITE vampire taken Out of Action (see Campaign Play: The Long Hunger). Slots 11, 12, 14, 26, 31, 32, 34 and 64 carry rules of their own; every other result has the same effect as the standard Trauma Table result in the same slot, renamed for the dead."
+            },
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "11 - Lost to the Hunger: It gains Thirst Markers until it is Lost. Thirst: to Lost."
+            },
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "12 - Staked: The enemy has the head and the heart. Resolve as Captured: your opponent may ransom it back, and if the ransom is paid, treat this result as Grave-Sleep. If no ransom is paid, it misses the next game and the captor gains 2 Glory. Thirst: 2 if not ransomed."
+            },
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "13 - Grave-Palsy: All Success Rolls for this model are Risky Success Rolls. Thirst: 1."
+            },
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "14 - Consecrated Wound: A blessed blade's cut that will not close. Its REGENERATE is reduced by 1 (minimum 0). Thirst: 1."
+            },
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "15 - Sun-Blind: -1 DICE to its Ranged Attacks; what the sun burns does not regrow. If it suffers this a second time, it is Lost. Thirst: 1."
+            },
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "16 - The Stake Is Still In: +1 INJURY DICE to Injury Rolls for attacks that target it. Thirst: 1."
+            },
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "21 - Restless in the Coffin: It must be the first model you deploy in any game it takes part in, and loses INFILTRATOR. Thirst: 1."
+            },
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "22 - A Century Forgotten: It can no longer gain Experience. It may be assigned Promotion Dice as if it were a Troop; if one rolls a 6, it regains the ability to gain Experience. Thirst: 1."
+            },
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "23 - Sun-Sick: The first time it is deployed in a game, roll a D6. On a 1-2, -1 DICE to its rolls for the rest of the game. Thirst: 1."
+            },
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "24 - Fear of the Slayer: Write down the enemy Warband. -1 DICE to its Melee Attacks against models from that Warband. Thirst: 1."
+            },
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "25 - Solitary Hunger: It cannot be deployed within 8\" of a friendly model. Thirst: 1."
+            },
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "26 - The Counting: The strigoi's curse: it must count every spilled seed. At the start of each of its Activations, roll a D6. On a 1 it takes no ACTIONS that Activation. Thirst: 1."
+            },
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "31 - Sluggish Blood: While it is in its Base state (0-2 Sated), -2\" Movement and -1 DICE to the Risky Success Roll for its Dash ACTIONS. Thirst: 1."
+            },
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "32 - Blood-Price: Before you deploy it, spend 1 Vintage or 10 ducats from your Strongbox. This does not count towards your Threshold Value. Thirst: 1."
+            },
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "33 - The Elder's Voice: When it is Activated more than 1\" from any enemy model, its first ACTION must be a Dash, and the first 3\" of that move must be in a straight line away from where it started. If it is Down, it stands and moves 3\" in a straight line away. Thirst: 1."
+            },
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "34 - Thin Blood: -1 DICE to the Risky Success Roll for its Feed ACTION. Thirst: 1."
+            },
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "35 - Torpor: It cannot be used in the next game. Thirst: 1."
+            },
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "36 - Grave-Robbed: All of its Battlekit is lost, unless it cannot be removed. Thirst: 0."
+            },
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "41-63 - Grave-Sleep: No effect. Thirst: 0."
+            },
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "64 - Fattened: Remove 1 Thirst Marker from it. Thirst: -1."
+            },
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "65 - Bitter Vintage: It gains D3 Experience. Thirst: 0."
+            },
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "66 - Grudge of the Blood: Write down the enemy Warband. +1 DICE to its Melee Attacks against models from that Warband. Thirst: 0."
+            }
+          ]
+        },
+        {
+          "id": "rl_dragoncourt_exploration",
+          "name": "Campaign: Exploration Rulings",
+          "source": "homebrew",
+          "tags": [],
+          "contextdata": [],
+          "options": [],
+          "description": [
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "Rulings for Locations that name a Faction or assume Battle Scars, and the Court's own options. A Court option is taken instead of the Location's other options. Where the app's Location takes options, these also appear there."
+            },
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "Common 4 - Moonshine Stash: Sell, or Cellar It: gain 3 Vintage."
+            },
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "Common 9 - Survivor: Add a Bled with no Battlekit, or Drain Them: gain 2 Vintage."
+            },
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "Common 16 - Sniper's Lair: A Vein-Seeker Rifle. If you cannot take it, gain its Cost in ducats instead."
+            },
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "Rare 12 - Ransacked Alchemist Workshop: Curative Fluids remove 1 Thirst Marker from a vampire, but not the injury that came with it. This does not count towards the once-per-Campaign-Phase Quench."
+            },
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "Rare 32 - Abandoned Resurrection Machines: The Salvaged Resurrection Machine removes 1 Thirst Marker and the injury that came with it from one vampire."
+            },
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "Legendary 8 - Esoteric Library: The Court may choose Study, or The Scholomance Hand: in the next Quartermaster Step, one ELITE vampire may buy another Elder's Elder Blood gift at its normal Cost. It gains 1 Thirst Marker."
+            },
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "Legendary 10 - Hidden Passages: Duplicate, or The Crypt Road: choose one model. In every game, it may use the Coffin of Grave-Soil's Buried Advance."
+            },
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "Legendary 16 - Treasure of the Holies: Score the D3 Campaign Victory Points as normal. Instead of the Glory Item, you may take Laid Before the Elders: gain 10 Vintage."
+            },
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "Legendary 18 - Skull of a Saint: The Screaming Skull option, or Ground into the Grave-Soil: one vampire's REGENERATE rises by 1 (maximum 3), and it loses Consecrated Wound if it has it."
+            },
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "Legendary 23 - Patron's Visit: Exchange Glory for Campaign Victory Points as normal, or The Elder Dreams: one vampire pledged to the Voivode's Elder learns that Elder's star skill now, without waiting for its 4th Advancement."
+            },
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "Legendary 26 - Sample of Holy DNA: It cannot be given to a VAMPIRE; a Bled or a Mercenary may be treated with it. Or Grace Drunk Down: one vampire drinks it, and The Betrayed Church no longer applies to attacks against it."
+            },
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "Legendary 28 - A Sealed Crypt (Court only): A lesser tomb of the Order. Choose one. Wake the sleeper: add a Boyar to your Warband at no Cost; you pay for its Order as normal, and it has no Battlekit. Drain it: gain 15 Vintage."
+            }
+          ]
         }
       ]
     },
@@ -2132,6 +2370,23 @@
                   "res_type": "all",
                   "value": ""
                 }
+              ],
+              "required": [
+                {
+                  "category": "melee",
+                  "res_type": "id",
+                  "value": "eq_knifedagger"
+                },
+                {
+                  "category": "melee",
+                  "res_type": "id",
+                  "value": "eq_trenchclub"
+                },
+                {
+                  "category": "melee",
+                  "res_type": "id",
+                  "value": "eq_trenchpolearm"
+                }
               ]
             }
           },
@@ -2161,7 +2416,7 @@
             ],
             "armour": 0,
             "movetype": 0,
-            "potential": 2
+            "potential": 0
           },
           "keywords": [
             "kw_dragoncourt"
@@ -2769,6 +3024,25 @@
           "restricted_models": [],
           "warband_minimum": 0,
           "warband_maximum": 1
+        },
+        {
+          "id": "rel_dragoncourt_fc_md_bled_explore",
+          "source": "homebrew",
+          "tags": [],
+          "name": "",
+          "contextdata": {
+            "option_search_viable": {}
+          },
+          "options": [],
+          "faction_id": [],
+          "model_id": "md_dragoncourt_bled",
+          "captain": false,
+          "mercenary": false,
+          "cost": 12,
+          "cost_type": 0,
+          "restricted_models": [],
+          "warband_minimum": 1,
+          "warband_maximum": 1
         }
       ]
     },
@@ -2951,6 +3225,138 @@
           "options": [],
           "keywords": [],
           "modifiers": []
+        },
+        {
+          "id": "up_hb470028_embrace_feeder",
+          "name": "The Embrace: Feeder (campaign, Promoted Bled only)",
+          "source": "homebrew",
+          "tags": {
+            "trait": true,
+            "homebrew_id": 470028
+          },
+          "contextdata": {
+            "replace_model": {
+              "new_id": "md_dragoncourt_boyar",
+              "new_price": 82,
+              "self_discount": true
+            }
+          },
+          "description": [
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "Campaign only. A Bled that has been Promoted may be Embraced in the next Quartermaster Step: it becomes a Boyar with the Order of the Feeder. The cost is 50 ducats plus the Order's 20. After the swap, give the Boyar the Feeder Order; it is already paid for."
+            },
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "It keeps its Experience, pledges to one Elder, and begins with 1 Thirst Marker. The app does not charge for upgrades bought after the swap: if you add Knight-Captain (20 ducats) or an Elder Blood gift (25 ducats), take their cost from your Strongbox by hand."
+            }
+          ],
+          "options": [],
+          "keywords": [],
+          "modifiers": []
+        },
+        {
+          "id": "up_hb470028_embrace_anchor",
+          "name": "The Embrace: Anchor (campaign, Promoted Bled only)",
+          "source": "homebrew",
+          "tags": {
+            "trait": true,
+            "homebrew_id": 470028
+          },
+          "contextdata": {
+            "replace_model": {
+              "new_id": "md_dragoncourt_boyar",
+              "new_price": 87,
+              "self_discount": true
+            }
+          },
+          "description": [
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "Campaign only. A Bled that has been Promoted may be Embraced in the next Quartermaster Step: it becomes a Boyar with the Order of the Anchor. The cost is 50 ducats plus the Order's 25. After the swap, give the Boyar the Anchor Order; it is already paid for."
+            },
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "It keeps its Experience, pledges to one Elder, and begins with 1 Thirst Marker. The app does not charge for upgrades bought after the swap: if you add Knight-Captain (20 ducats) or an Elder Blood gift (25 ducats), take their cost from your Strongbox by hand."
+            }
+          ],
+          "options": [],
+          "keywords": [],
+          "modifiers": []
+        },
+        {
+          "id": "up_hb470028_embrace_hunt",
+          "name": "The Embrace: Huntsman (campaign, Promoted Bled only)",
+          "source": "homebrew",
+          "tags": {
+            "trait": true,
+            "homebrew_id": 470028
+          },
+          "contextdata": {
+            "replace_model": {
+              "new_id": "md_dragoncourt_boyar",
+              "new_price": 92,
+              "self_discount": true
+            }
+          },
+          "description": [
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "Campaign only. A Bled that has been Promoted may be Embraced in the next Quartermaster Step: it becomes a Boyar with the Order of the Huntsman. The cost is 50 ducats plus the Order's 30. After the swap, give the Boyar the Huntsman Order; it is already paid for."
+            },
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "It keeps its Experience, pledges to one Elder, and begins with 1 Thirst Marker. The app does not charge for upgrades bought after the swap: if you add Knight-Captain (20 ducats) or an Elder Blood gift (25 ducats), take their cost from your Strongbox by hand."
+            }
+          ],
+          "options": [],
+          "keywords": [],
+          "modifiers": []
+        },
+        {
+          "id": "up_hb470028_embrace_butcher",
+          "name": "The Embrace: Butcher (campaign, Promoted Bled only)",
+          "source": "homebrew",
+          "tags": {
+            "trait": true,
+            "homebrew_id": 470028
+          },
+          "contextdata": {
+            "replace_model": {
+              "new_id": "md_dragoncourt_boyar",
+              "new_price": 102,
+              "self_discount": true
+            }
+          },
+          "description": [
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "Campaign only. A Bled that has been Promoted may be Embraced in the next Quartermaster Step: it becomes a Boyar with the Order of the Butcher. The cost is 50 ducats plus the Order's 40. After the swap, give the Boyar the Butcher Order; it is already paid for."
+            },
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "It keeps its Experience, pledges to one Elder, and begins with 1 Thirst Marker. The app does not charge for upgrades bought after the swap: if you add Knight-Captain (20 ducats) or an Elder Blood gift (25 ducats), take their cost from your Strongbox by hand."
+            }
+          ],
+          "options": [],
+          "keywords": [],
+          "modifiers": []
         }
       ]
     },
@@ -3100,6 +3506,74 @@
           ],
           "upgrade_id": "up_dc_eb_unhallowedflesh",
           "cost": 25,
+          "cost_type": 0,
+          "restricted_upgrades": [],
+          "warband_limit": 0,
+          "required_upgrades": []
+        },
+        {
+          "id": "rel_dragoncourt_md_up_hb470028_embrace_feeder",
+          "source": "homebrew",
+          "tags": [],
+          "name": "",
+          "contextdata": [],
+          "options": [],
+          "model_id_set": [
+            "md_dragoncourt_bled"
+          ],
+          "upgrade_id": "up_hb470028_embrace_feeder",
+          "cost": 70,
+          "cost_type": 0,
+          "restricted_upgrades": [],
+          "warband_limit": 0,
+          "required_upgrades": []
+        },
+        {
+          "id": "rel_dragoncourt_md_up_hb470028_embrace_anchor",
+          "source": "homebrew",
+          "tags": [],
+          "name": "",
+          "contextdata": [],
+          "options": [],
+          "model_id_set": [
+            "md_dragoncourt_bled"
+          ],
+          "upgrade_id": "up_hb470028_embrace_anchor",
+          "cost": 75,
+          "cost_type": 0,
+          "restricted_upgrades": [],
+          "warband_limit": 0,
+          "required_upgrades": []
+        },
+        {
+          "id": "rel_dragoncourt_md_up_hb470028_embrace_hunt",
+          "source": "homebrew",
+          "tags": [],
+          "name": "",
+          "contextdata": [],
+          "options": [],
+          "model_id_set": [
+            "md_dragoncourt_bled"
+          ],
+          "upgrade_id": "up_hb470028_embrace_hunt",
+          "cost": 80,
+          "cost_type": 0,
+          "restricted_upgrades": [],
+          "warband_limit": 0,
+          "required_upgrades": []
+        },
+        {
+          "id": "rel_dragoncourt_md_up_hb470028_embrace_butcher",
+          "source": "homebrew",
+          "tags": [],
+          "name": "",
+          "contextdata": [],
+          "options": [],
+          "model_id_set": [
+            "md_dragoncourt_bled"
+          ],
+          "upgrade_id": "up_hb470028_embrace_butcher",
+          "cost": 90,
           "cost_type": 0,
           "restricted_upgrades": [],
           "warband_limit": 0,
@@ -5569,6 +6043,1212 @@
             "eq_trenchpolearm"
           ],
           "removable": false
+        }
+      ]
+    },
+    {
+      "type": "patron",
+      "data": [
+        {
+          "id": "pt_hb470028_mara",
+          "name": "Mara, the Red Famine",
+          "source": "homebrew",
+          "tags": {
+            "url_custom": "mara-the-red-famine",
+            "homebrew_id": 470028
+          },
+          "contextdata": {},
+          "description": [
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "The eldest and hungriest of the three Elders sleeping beneath Castle Dracula. Her blood is appetite; it grows by killing and drinking, and it pays the whole Court back."
+            },
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "Court of the Dragon only. Each ELITE vampire's Patron is the Elder it pledged to; the Warband's Patron is the Voivode's Elder. A Patron Skill result lets a vampire choose any Skill of its pledged Elder except the Elder's Gift. From its 4th Advancement onward, a vampire may learn its own Elder's Gift instead of making an Advancement Roll."
+            }
+          ]
+        },
+        {
+          "id": "pt_hb470028_negruvoda",
+          "name": "Negru Voda, the Throne of Thorns",
+          "source": "homebrew",
+          "tags": {
+            "url_custom": "negru-voda-the-throne-of-thorns",
+            "homebrew_id": 470028
+          },
+          "contextdata": {},
+          "description": [
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "The Black Voivode who ruled these mountains first. His blood is rulership; it grows by holding the leash."
+            },
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "Court of the Dragon only. Each ELITE vampire's Patron is the Elder it pledged to; the Warband's Patron is the Voivode's Elder. A Patron Skill result lets a vampire choose any Skill of its pledged Elder except the Elder's Gift. From its 4th Advancement onward, a vampire may learn its own Elder's Gift instead of making an Advancement Roll."
+            }
+          ]
+        },
+        {
+          "id": "pt_hb470028_cazimir",
+          "name": "Cazimir, the Hundred-Graved",
+          "source": "homebrew",
+          "tags": {
+            "url_custom": "cazimir-the-hundred-graved",
+            "homebrew_id": 470028
+          },
+          "contextdata": {},
+          "description": [
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "Buried a hundred times, risen from every grave. His blood is the curse that will not let the body rest; it grows by refusing to die."
+            },
+            {
+              "tags": {
+                "desc_type": "paragraph"
+              },
+              "content": "Court of the Dragon only. Each ELITE vampire's Patron is the Elder it pledged to; the Warband's Patron is the Voivode's Elder. A Patron Skill result lets a vampire choose any Skill of its pledged Elder except the Elder's Gift. From its 4th Advancement onward, a vampire may learn its own Elder's Gift instead of making an Advancement Roll."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "patronrelationship",
+      "data": [
+        {
+          "id": "pt_hb470028_mara",
+          "tags": [],
+          "faction_id": [
+            "fc_dragoncourt"
+          ]
+        },
+        {
+          "id": "pt_hb470028_negruvoda",
+          "tags": [],
+          "faction_id": [
+            "fc_dragoncourt"
+          ]
+        },
+        {
+          "id": "pt_hb470028_cazimir",
+          "tags": [],
+          "faction_id": [
+            "fc_dragoncourt"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "skill",
+      "data": [
+        {
+          "id": "sk_hb470028_bloodinthewater",
+          "name": "Blood in the Water",
+          "source": "homebrew",
+          "tags": {
+            "trait": true,
+            "homebrew_id": 470028
+          },
+          "contextdata": {},
+          "description": [
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "Mara Bloodline Skill Table: 3-4. A vampire pledged to another Elder may learn this Skill, but gains 1 Thirst Marker when it does."
+            },
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "Add 2\" to this model's Movement when it takes a Charge ACTION against a model with 1 or more BLOOD MARKERS."
+            }
+          ],
+          "options": [],
+          "skill_group": [
+            "sg_hb470028_mara"
+          ],
+          "table_val": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "sk_hb470028_satethekill",
+          "name": "Sate the Kill",
+          "source": "homebrew",
+          "tags": {
+            "trait": true,
+            "homebrew_id": 470028
+          },
+          "contextdata": {},
+          "description": [
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "Mara Bloodline Skill Table: 5-6. A vampire pledged to another Elder may learn this Skill, but gains 1 Thirst Marker when it does."
+            },
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "When this model takes an enemy Out of Action with a Melee Attack, it gains 1 Sated (no action, no roll)."
+            }
+          ],
+          "options": [],
+          "skill_group": [
+            "sg_hb470028_mara"
+          ],
+          "table_val": [
+            5,
+            6
+          ]
+        },
+        {
+          "id": "sk_hb470028_bloodscent",
+          "name": "Bloodscent",
+          "source": "homebrew",
+          "tags": {
+            "trait": true,
+            "homebrew_id": 470028
+          },
+          "contextdata": {},
+          "description": [
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "Mara Bloodline Skill Table: 7. A vampire pledged to another Elder may learn this Skill, but gains 1 Thirst Marker when it does."
+            },
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "This model's Feed ACTION may target a model within 2\" instead of 1\"."
+            }
+          ],
+          "options": [],
+          "skill_group": [
+            "sg_hb470028_mara"
+          ],
+          "table_val": 7
+        },
+        {
+          "id": "sk_hb470028_sharedfeast",
+          "name": "Shared Feast",
+          "source": "homebrew",
+          "tags": {
+            "trait": true,
+            "homebrew_id": 470028
+          },
+          "contextdata": {},
+          "description": [
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "Mara Bloodline Skill Table: 8-9. A vampire pledged to another Elder may learn this Skill, but gains 1 Thirst Marker when it does."
+            },
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "Whenever this model gains Sated from a Feed ACTION or from Sate the Kill, one friendly VAMPIRE within 6\" also gains 1 Sated. Once per Activation."
+            }
+          ],
+          "options": [],
+          "skill_group": [
+            "sg_hb470028_mara"
+          ],
+          "table_val": [
+            8,
+            9
+          ]
+        },
+        {
+          "id": "sk_hb470028_bottomless",
+          "name": "Bottomless",
+          "source": "homebrew",
+          "tags": {
+            "trait": true,
+            "homebrew_id": 470028
+          },
+          "contextdata": {},
+          "description": [
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "Mara Bloodline Skill Table: 10-11. A vampire pledged to another Elder may learn this Skill, but gains 1 Thirst Marker when it does."
+            },
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "This model can hold up to 8 Sated instead of 6. At 7-8 Sated it is Blood-Crazed."
+            }
+          ],
+          "options": [],
+          "skill_group": [
+            "sg_hb470028_mara"
+          ],
+          "table_val": [
+            10,
+            11
+          ]
+        },
+        {
+          "id": "sk_hb470028_theredfamine",
+          "name": "The Red Famine (Elder's Gift)",
+          "source": "homebrew",
+          "tags": {
+            "trait": true,
+            "homebrew_id": 470028
+          },
+          "contextdata": {},
+          "description": [
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "Elder's Gift of Mara: a vampire pledged to Mara may learn this Skill instead of making an Advancement Roll, from its 4th Advancement onward. It cannot be rolled, chosen with Elder's Choice or a Patron Skill result, or learned by a vampire pledged to another Elder."
+            },
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "While Ascended, this model's Melee Attacks gain +1 INJURY DICE against any model carrying 1 or more BLOOD MARKERS."
+            }
+          ],
+          "options": [],
+          "skill_group": [
+            "sg_hb470028_mara"
+          ]
+        },
+        {
+          "id": "sk_hb470028_witheringgaze",
+          "name": "Withering Gaze",
+          "source": "homebrew",
+          "tags": {
+            "trait": true,
+            "homebrew_id": 470028
+          },
+          "contextdata": {},
+          "description": [
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "Negru Voda Bloodline Skill Table: 3-4. A vampire pledged to another Elder may learn this Skill, but gains 1 Thirst Marker when it does."
+            },
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "At the end of this model's Activation, choose 1 enemy model within 8\" and in Line of Sight. That model adds -1 DICE to its next Success Roll."
+            }
+          ],
+          "options": [],
+          "skill_group": [
+            "sg_hb470028_negruvoda"
+          ],
+          "table_val": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "sk_hb470028_seatofcommand",
+          "name": "Seat of Command",
+          "source": "homebrew",
+          "tags": {
+            "trait": true,
+            "homebrew_id": 470028
+          },
+          "contextdata": {
+            "keyword_add": {
+              "value": [
+                "kw_dominion"
+              ]
+            }
+          },
+          "description": [
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "Negru Voda Bloodline Skill Table: 5-6. A vampire pledged to another Elder may learn this Skill, but gains 1 Thirst Marker when it does."
+            },
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "This model gains the DOMINION keyword."
+            }
+          ],
+          "options": [],
+          "skill_group": [
+            "sg_hb470028_negruvoda"
+          ],
+          "table_val": [
+            5,
+            6
+          ]
+        },
+        {
+          "id": "sk_hb470028_voiceofthevoivode",
+          "name": "Voice of the Voivode",
+          "source": "homebrew",
+          "tags": {
+            "trait": true,
+            "homebrew_id": 470028
+          },
+          "contextdata": {},
+          "description": [
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "Negru Voda Bloodline Skill Table: 7. A vampire pledged to another Elder may learn this Skill, but gains 1 Thirst Marker when it does."
+            },
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "While this model is on the battlefield and not Down, add +1 DICE to your Warband's Morale Checks."
+            }
+          ],
+          "options": [],
+          "skill_group": [
+            "sg_hb470028_negruvoda"
+          ],
+          "table_val": 7
+        },
+        {
+          "id": "sk_hb470028_thedrivenhunt",
+          "name": "The Driven Hunt",
+          "source": "homebrew",
+          "tags": {
+            "trait": true,
+            "homebrew_id": 470028
+          },
+          "contextdata": {},
+          "description": [
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "Negru Voda Bloodline Skill Table: 8-9. A vampire pledged to another Elder may learn this Skill, but gains 1 Thirst Marker when it does."
+            },
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "Friendly Blood-Crazed models within 6\" of this model add +1 DICE to their Melee Attacks."
+            }
+          ],
+          "options": [],
+          "skill_group": [
+            "sg_hb470028_negruvoda"
+          ],
+          "table_val": [
+            8,
+            9
+          ]
+        },
+        {
+          "id": "sk_hb470028_greaterdread",
+          "name": "Greater Dread",
+          "source": "homebrew",
+          "tags": {
+            "trait": true,
+            "homebrew_id": 470028
+          },
+          "contextdata": {},
+          "description": [
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "Negru Voda Bloodline Skill Table: 10-11. A vampire pledged to another Elder may learn this Skill, but gains 1 Thirst Marker when it does."
+            },
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "Enemy models within 3\" of this model treat all their Success Rolls as Risky Success Rolls. This does not apply to Morale Checks."
+            }
+          ],
+          "options": [],
+          "skill_group": [
+            "sg_hb470028_negruvoda"
+          ],
+          "table_val": [
+            10,
+            11
+          ]
+        },
+        {
+          "id": "sk_hb470028_thethroneofthorns",
+          "name": "The Throne of Thorns (Elder's Gift)",
+          "source": "homebrew",
+          "tags": {
+            "trait": true,
+            "homebrew_id": 470028
+          },
+          "contextdata": {},
+          "description": [
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "Elder's Gift of Negru Voda: a vampire pledged to Negru Voda may learn this Skill instead of making an Advancement Roll, from its 4th Advancement onward. It cannot be rolled, chosen with Elder's Choice or a Patron Skill result, or learned by a vampire pledged to another Elder."
+            },
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "Enemies treat the area within 6\" of this model as Difficult terrain, and while this model is on the battlefield and not Down, your Warband ignores the Shaken rule."
+            }
+          ],
+          "options": [],
+          "skill_group": [
+            "sg_hb470028_negruvoda"
+          ]
+        },
+        {
+          "id": "sk_hb470028_burieddeep",
+          "name": "Buried Deep",
+          "source": "homebrew",
+          "tags": {
+            "trait": true,
+            "homebrew_id": 470028
+          },
+          "contextdata": {},
+          "description": [
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "Cazimir Bloodline Skill Table: 3-4. A vampire pledged to another Elder may learn this Skill, but gains 1 Thirst Marker when it does."
+            },
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "In the Trauma Step, make two D66 rolls on the Grave-Soil Table for this model and choose which result to use."
+            }
+          ],
+          "options": [],
+          "skill_group": [
+            "sg_hb470028_cazimir"
+          ],
+          "table_val": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "sk_hb470028_knitthewound",
+          "name": "Knit the Wound",
+          "source": "homebrew",
+          "tags": {
+            "trait": true,
+            "homebrew_id": 470028
+          },
+          "contextdata": {},
+          "description": [
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "Cazimir Bloodline Skill Table: 5-6. A vampire pledged to another Elder may learn this Skill, but gains 1 Thirst Marker when it does."
+            },
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "This model's REGENERATE value rises by 1, to a maximum of REGENERATE (3)."
+            }
+          ],
+          "options": [],
+          "skill_group": [
+            "sg_hb470028_cazimir"
+          ],
+          "table_val": [
+            5,
+            6
+          ]
+        },
+        {
+          "id": "sk_hb470028_risefromthemire",
+          "name": "Rise from the Mire",
+          "source": "homebrew",
+          "tags": {
+            "trait": true,
+            "homebrew_id": 470028
+          },
+          "contextdata": {},
+          "description": [
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "Cazimir Bloodline Skill Table: 7. A vampire pledged to another Elder may learn this Skill, but gains 1 Thirst Marker when it does."
+            },
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "The first time this model is taken Down each game, it immediately stands and may move 3\". This does not trigger on a Grave-Law reform."
+            }
+          ],
+          "options": [],
+          "skill_group": [
+            "sg_hb470028_cazimir"
+          ],
+          "table_val": 7
+        },
+        {
+          "id": "sk_hb470028_unquietbody",
+          "name": "Unquiet Body",
+          "source": "homebrew",
+          "tags": {
+            "trait": true,
+            "homebrew_id": 470028
+          },
+          "contextdata": {
+            "keyword_add": {
+              "value": [
+                "kw_tough"
+              ]
+            }
+          },
+          "description": [
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "Cazimir Bloodline Skill Table: 8-9. A vampire pledged to another Elder may learn this Skill, but gains 1 Thirst Marker when it does."
+            },
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "This model gains TOUGH. A model that already has TOUGH re-rolls this result."
+            }
+          ],
+          "options": [],
+          "skill_group": [
+            "sg_hb470028_cazimir"
+          ],
+          "table_val": [
+            8,
+            9
+          ]
+        },
+        {
+          "id": "sk_hb470028_gravechill",
+          "name": "Grave-Chill",
+          "source": "homebrew",
+          "tags": {
+            "trait": true,
+            "homebrew_id": 470028
+          },
+          "contextdata": {},
+          "description": [
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "Cazimir Bloodline Skill Table: 10-11. A vampire pledged to another Elder may learn this Skill, but gains 1 Thirst Marker when it does."
+            },
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "The first BLOOD MARKER that would be placed on this model each Turn is not placed."
+            }
+          ],
+          "options": [],
+          "skill_group": [
+            "sg_hb470028_cazimir"
+          ],
+          "table_val": [
+            10,
+            11
+          ]
+        },
+        {
+          "id": "sk_hb470028_thehundredgraves",
+          "name": "The Hundred Graves (Elder's Gift)",
+          "source": "homebrew",
+          "tags": {
+            "trait": true,
+            "homebrew_id": 470028
+          },
+          "contextdata": {},
+          "description": [
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "Elder's Gift of Cazimir: a vampire pledged to Cazimir may learn this Skill instead of making an Advancement Roll, from its 4th Advancement onward. It cannot be rolled, chosen with Elder's Choice or a Patron Skill result, or learned by a vampire pledged to another Elder."
+            },
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "The first time this model would be taken Out of Action each game, it is instead removed and reforms at a friendly board edge at the start of your next Turn with 2 Sated. This does not trigger if the wound was caused by a FIRE or BLESSED attack."
+            }
+          ],
+          "options": [],
+          "skill_group": [
+            "sg_hb470028_cazimir"
+          ]
+        },
+        {
+          "id": "sk_hb470028_elderschoice",
+          "name": "Elder's Choice",
+          "source": "homebrew",
+          "tags": {
+            "homebrew_id": 470028
+          },
+          "contextdata": {},
+          "description": [
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "Choose any Skill on this Bloodline Skill Table except the Elder's Gift. A vampire pledged to another Elder may learn this Skill, but gains 1 Thirst Marker when it does."
+            }
+          ],
+          "options": [],
+          "table_val": 2,
+          "skill_group": [
+            "sg_hb470028_mara",
+            "sg_hb470028_negruvoda",
+            "sg_hb470028_cazimir"
+          ]
+        },
+        {
+          "id": "sk_hb470028_elderschoice_end",
+          "name": "Elder's Choice",
+          "source": "homebrew",
+          "tags": {
+            "homebrew_id": 470028
+          },
+          "contextdata": {},
+          "description": [
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "Choose any Skill on this Bloodline Skill Table except the Elder's Gift. A vampire pledged to another Elder may learn this Skill, but gains 1 Thirst Marker when it does."
+            }
+          ],
+          "options": [],
+          "table_val": 12,
+          "skill_group": [
+            "sg_hb470028_mara",
+            "sg_hb470028_negruvoda",
+            "sg_hb470028_cazimir"
+          ]
+        },
+        {
+          "id": "sk_hb470028_bloodofmara",
+          "name": "Blood of Mara",
+          "source": "homebrew",
+          "tags": {
+            "homebrew_id": 470028
+          },
+          "contextdata": {},
+          "description": [
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "Patron Skill: choose any Skill on the Mara Bloodline Skill Table except the Elder's Gift. A vampire pledged to another Elder gains 1 Thirst Marker if it does."
+            }
+          ],
+          "options": [],
+          "skill_group": [
+            "pt_hb470028_mara"
+          ]
+        },
+        {
+          "id": "sk_hb470028_bloodofnegruvoda",
+          "name": "Blood of Negru Voda",
+          "source": "homebrew",
+          "tags": {
+            "homebrew_id": 470028
+          },
+          "contextdata": {},
+          "description": [
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "Patron Skill: choose any Skill on the Negru Voda Bloodline Skill Table except the Elder's Gift. A vampire pledged to another Elder gains 1 Thirst Marker if it does."
+            }
+          ],
+          "options": [],
+          "skill_group": [
+            "pt_hb470028_negruvoda"
+          ]
+        },
+        {
+          "id": "sk_hb470028_bloodofcazimir",
+          "name": "Blood of Cazimir",
+          "source": "homebrew",
+          "tags": {
+            "homebrew_id": 470028
+          },
+          "contextdata": {},
+          "description": [
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "Patron Skill: choose any Skill on the Cazimir Bloodline Skill Table except the Elder's Gift. A vampire pledged to another Elder gains 1 Thirst Marker if it does."
+            }
+          ],
+          "options": [],
+          "skill_group": [
+            "pt_hb470028_cazimir"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "explorationlocation",
+      "data": [
+        {
+          "id": "el_moonshinestash_hb470028_cellarit",
+          "name": "Cellar It (Court of the Dragon)",
+          "source": "homebrew",
+          "tags": {
+            "location_option": "el_moonshinestash",
+            "homebrew_id": 470028
+          },
+          "contextdata": {
+            "validate_location": {
+              "allowed": [
+                {
+                  "type": "faction",
+                  "value": [
+                    "fc_dragoncourt"
+                  ]
+                }
+              ]
+            }
+          },
+          "description": [
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "Gain 3 Vintage."
+            }
+          ],
+          "options": []
+        },
+        {
+          "id": "el_survivor_hb470028_bled",
+          "name": "Bled (Court of the Dragon)",
+          "source": "homebrew",
+          "tags": {
+            "location_option": "el_survivor",
+            "homebrew_id": 470028
+          },
+          "contextdata": {
+            "validate_location": {
+              "allowed": [
+                {
+                  "type": "faction",
+                  "value": [
+                    "fc_dragoncourt"
+                  ]
+                }
+              ]
+            },
+            "gain_new_model_from_list": {
+              "count": 1,
+              "id": [
+                "rel_dragoncourt_fc_md_bled_explore"
+              ]
+            }
+          },
+          "description": [
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "Add a Bled with no Battlekit to your Warband."
+            }
+          ],
+          "options": []
+        },
+        {
+          "id": "el_survivor_hb470028_drainthem",
+          "name": "Drain Them (Court of the Dragon)",
+          "source": "homebrew",
+          "tags": {
+            "location_option": "el_survivor",
+            "homebrew_id": 470028
+          },
+          "contextdata": {
+            "validate_location": {
+              "allowed": [
+                {
+                  "type": "faction",
+                  "value": [
+                    "fc_dragoncourt"
+                  ]
+                }
+              ]
+            }
+          },
+          "description": [
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "Gain 2 Vintage instead of adding a model."
+            }
+          ],
+          "options": []
+        },
+        {
+          "id": "el_snipersnest_hb470028_veinseeker",
+          "name": "Vein-Seeker Rifle (Court of the Dragon)",
+          "source": "homebrew",
+          "tags": {
+            "location_option": "el_snipersnest",
+            "homebrew_id": 470028
+          },
+          "contextdata": {
+            "validate_location": {
+              "allowed": [
+                {
+                  "type": "faction",
+                  "value": [
+                    "fc_dragoncourt"
+                  ]
+                }
+              ]
+            },
+            "gain_all_from_list": {
+              "obey_faction": true,
+              "obey_restriction": true,
+              "alternate_value": true,
+              "id": [
+                "rel_dragoncourt_fc_eq_dc_veinseekerrifle"
+              ]
+            }
+          },
+          "description": [
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "Add a Vein-Seeker Rifle to your Arsenal. If you cannot take it, gain its Cost in ducats instead."
+            }
+          ],
+          "options": []
+        },
+        {
+          "id": "el_esotericlibrary_hb470028_study",
+          "name": "Study Esoteric Library (Court of the Dragon)",
+          "source": "homebrew",
+          "tags": {
+            "location_option": "el_esotericlibrary",
+            "homebrew_id": 470028
+          },
+          "contextdata": {
+            "validate_location": {
+              "allowed": [
+                {
+                  "type": "faction",
+                  "value": [
+                    "fc_dragoncourt"
+                  ]
+                }
+              ]
+            },
+            "add_as_modifier": {},
+            "add_to_warband": {}
+          },
+          "description": [
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "At the start of each game, after deployment, you can pick 1 model (friend or foe). Place 1 BLOOD MARKER next to the model that you pick."
+            }
+          ],
+          "options": []
+        },
+        {
+          "id": "el_esotericlibrary_hb470028_scholomancehand",
+          "name": "The Scholomance Hand (Court of the Dragon)",
+          "source": "homebrew",
+          "tags": {
+            "location_option": "el_esotericlibrary",
+            "homebrew_id": 470028
+          },
+          "contextdata": {
+            "validate_location": {
+              "allowed": [
+                {
+                  "type": "faction",
+                  "value": [
+                    "fc_dragoncourt"
+                  ]
+                }
+              ]
+            }
+          },
+          "description": [
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "In the next Quartermaster Step, one ELITE vampire may buy another Elder's Elder Blood gift at its normal Cost. It gains 1 Thirst Marker."
+            }
+          ],
+          "options": []
+        },
+        {
+          "id": "el_skullofasaint_hb470028_hellskull",
+          "name": "Hell Skull (Court of the Dragon)",
+          "source": "homebrew",
+          "tags": {
+            "location_option": "el_skullofasaint",
+            "homebrew_id": 470028
+          },
+          "contextdata": {
+            "validate_location": {
+              "allowed": [
+                {
+                  "type": "faction",
+                  "value": [
+                    "fc_dragoncourt"
+                  ]
+                }
+              ]
+            },
+            "gain_all_from_list": {
+              "id": [
+                "rel_fc_eq_hellskull"
+              ]
+            }
+          },
+          "description": [
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "The skull screams as you mount it on a pole to mock God and paint it with blasphemous names. Add a Screaming Skull to your Warband's Arsenal."
+            }
+          ],
+          "options": []
+        },
+        {
+          "id": "el_skullofasaint_hb470028_groundintogravesoil",
+          "name": "Ground into the Grave-Soil (Court of the Dragon)",
+          "source": "homebrew",
+          "tags": {
+            "location_option": "el_skullofasaint",
+            "homebrew_id": 470028
+          },
+          "contextdata": {
+            "validate_location": {
+              "allowed": [
+                {
+                  "type": "faction",
+                  "value": [
+                    "fc_dragoncourt"
+                  ]
+                }
+              ]
+            }
+          },
+          "description": [
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "One vampire's REGENERATE rises by 1 (maximum 3), and it loses Consecrated Wound if it has it."
+            }
+          ],
+          "options": []
+        },
+        {
+          "id": "el_hb470028_sealedcrypt",
+          "name": "A Sealed Crypt (Court of the Dragon)",
+          "source": "homebrew",
+          "tags": {
+            "exploration_table": "et_legendarylocations",
+            "homebrew_id": 470028
+          },
+          "contextdata": {
+            "location_rule_option": {}
+          },
+          "description": [
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "Court of the Dragon only. A lesser tomb of the Order, its sleeper still waiting. Choose one of the following options. Any other Warband discovers nothing on this roll, as the official table has no Location on 28."
+            }
+          ],
+          "location_value": 28,
+          "options": [
+            {
+              "ref_id": "ot_hb470028_sealedcrypt",
+              "name": "",
+              "tags": {
+                "base_loc": true
+              },
+              "description": [],
+              "category": "type",
+              "type": "text",
+              "single": true,
+              "strictness": "strict",
+              "predefined_options": [],
+              "option_context": {
+                "basic_option_default": {}
+              },
+              "data_search": {
+                "searchtype": "complex",
+                "searchparam": {
+                  "type": "explorationlocation",
+                  "request": {
+                    "operator": "and",
+                    "terms": [
+                      {
+                        "item": "tags",
+                        "value": "location_option",
+                        "equals": true,
+                        "strict": true,
+                        "istag": true,
+                        "tagvalue": "el_hb470028_sealedcrypt"
+                      }
+                    ],
+                    "subparams": []
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "el_hb470028_sealedcrypt_hb470028_wake",
+          "name": "Wake the Sleeper",
+          "source": "homebrew",
+          "tags": {
+            "location_option": "el_hb470028_sealedcrypt",
+            "homebrew_id": 470028
+          },
+          "contextdata": {
+            "validate_location": {
+              "allowed": [
+                {
+                  "type": "faction",
+                  "value": [
+                    "fc_dragoncourt"
+                  ]
+                }
+              ]
+            }
+          },
+          "description": [
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "Add a Boyar to your Warband at no Cost. You pay for its Order as normal, and it has no Battlekit."
+            }
+          ],
+          "options": []
+        },
+        {
+          "id": "el_hb470028_sealedcrypt_hb470028_drain",
+          "name": "Drain It",
+          "source": "homebrew",
+          "tags": {
+            "location_option": "el_hb470028_sealedcrypt",
+            "homebrew_id": 470028
+          },
+          "contextdata": {
+            "validate_location": {
+              "allowed": [
+                {
+                  "type": "faction",
+                  "value": [
+                    "fc_dragoncourt"
+                  ]
+                }
+              ]
+            }
+          },
+          "description": [
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "Gain 15 Vintage."
+            }
+          ],
+          "options": []
+        }
+      ]
+    },
+    {
+      "type": "skillgroup",
+      "data": [
+        {
+          "id": "sg_hb470028_mara",
+          "name": "Mara Bloodline Skills (Court of the Dragon)",
+          "source": "homebrew",
+          "tags": {
+            "category": "model",
+            "homebrew_id": 470028
+          },
+          "contextdata": {}
+        },
+        {
+          "id": "sg_hb470028_negruvoda",
+          "name": "Negru Voda Bloodline Skills (Court of the Dragon)",
+          "source": "homebrew",
+          "tags": {
+            "category": "model",
+            "homebrew_id": 470028
+          },
+          "contextdata": {}
+        },
+        {
+          "id": "sg_hb470028_cazimir",
+          "name": "Cazimir Bloodline Skills (Court of the Dragon)",
+          "source": "homebrew",
+          "tags": {
+            "category": "model",
+            "homebrew_id": 470028
+          },
+          "contextdata": {}
         }
       ]
     }

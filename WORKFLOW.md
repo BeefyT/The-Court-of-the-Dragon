@@ -141,14 +141,17 @@ Almost all of it is generated. A few sections are prose constants inside
 - **THE BLOODLINES** — the Elder Bloodline Skill Tables. The app can hold the
   three Elder Blood purchases as upgrades, but not the skill tables.
 
-- **The campaign tables** — the Grave-Soil Table and the Court of the Dragon
-  Exploration rulings (`GRAVE_SOIL`, `EXPLORATION`). They print under the
-  Long Hunger rule text, which itself comes from the JSON.
-
 To change any of these, edit the constant in `gen_codex.py`, then rebuild.
 Everything else — armoury tables, Court Battlekit, all warband entries,
 mercenaries, glory items, special rules, the campaign rule text — comes from the
 JSON.
+
+**The Grave-Soil and Exploration tables live in the JSON**, as the faction rules
+"Campaign: The Grave-Soil Table" and "Campaign: Exploration Rulings", one
+paragraph per row, so the app shows them. `gen_codex.py` rebuilds them into
+tables and stops with an error if a row is not in the expected format
+(`<D66> - <Result>: <effect> Thirst: <n>.` and `<Table> <roll> - <Location>:
+<ruling>`).
 
 **The campaign supplement is generated too.** `gen_codex.py` also writes
 `docs/Court-of-the-Dragon-Campaign.md` from the same campaign text plus the
@@ -170,6 +173,26 @@ Painfully earned, all of them:
   thing.
 - **Homebrew objects** use `"source": "homebrew"`, with `tags` and `contextdata`
   as `[]` when empty, and carry `"homebrew_id": 470028`.
+- **Campaign types** (shapes from the app's data snapshot,
+  github.com/Bob-The-Seagull-King/trenchcompaniondatasnapshot): `patron` +
+  `patronrelationship` (id = the patron's id, `faction_id` = who may pick it),
+  `skill` (a patron's Skills have `skill_group: [<patron id>]`), and
+  `explorationlocation`. An option on an existing Location is its own entry
+  tagged `location_option: <location id>`, limited to a faction with
+  `contextdata.validate_location`. Only Locations whose app entry carries
+  `location_rule_option` show options. The app's injury table is shared by every
+  faction, so the Grave-Soil Table stays as rule text.
+- **Court Exploration content follows one rule.** If it *modifies* an official
+  Location (an extra option, or the Court's own faction slot), it goes under
+  that Location alongside the official options, as an `explorationlocation`
+  option where the app's entry takes options, otherwise as rule text. If it
+  *replaces* an official result outright, it gets its own Location on a roll
+  the official table leaves empty (A Sealed Crypt, Legendary 28). Either way,
+  its name ends "(Court of the Dragon)". The app lists every faction's options
+  to everyone and only lets the right faction pick them.
+- **Exploration-only model rows** (the Survivor's Bled) are
+  `factionmodelrelationship` rows with an empty `faction_id`; `gen_codex.py` and
+  `check.py` skip them.
 - **Numeric keywords are bound through `contextdata`**, not keyword strings:
   `blast_mod`, `injury_dice_mod`, `cleave_mod`, `automatic_mod`, `plus_dice`,
   `injury_flat_mod`, `regenerate_mod`, `upgrade_stat`. Text-only rules become a
