@@ -520,23 +520,46 @@ def raw_paras(rid):
     return [d.get("content", "") for d in B["factionrule"][rid]["description"]]
 
 
-def grave_soil_table():
-    """Campaign: The Grave-Soil Table, one JSON paragraph per row:
-    '<D66> - <Result>: <effect> Thirst: <n>.'"""
-    r = B["factionrule"]["rl_dragoncourt_gravesoil"]
-    intro, *rows = raw_paras(r["id"])
-    bold = set(re.findall(r"\b(\d{2})\b", intro.split(";")[0]))
-    out = [f"### {disp(r['name'])}\n", polish(intro) + "\n",
-           "| D66 | Result | Effect | Thirst |", "|---|---|---|---|"]
+def grave_soil_rows():
+    """'<D66> - <Result>: <effect> Thirst: <n>.' -> (intro, [(d66, name, effect,
+    thirst, has_own_rules)])"""
+    intro, *rows = raw_paras("rl_dragoncourt_gravesoil")
+    own = set(re.findall(r"\b(\d{2})\b", intro.split(";")[0]))
+    out = []
     for row in rows:
         m = re.match(r"^(\d{2}(?:-\d{2})?) - (.+?): (.*) Thirst: (.+?)\.$", row)
         if not m:
             sys.exit(f"Grave-Soil row not in the expected format: {row!r}")
         d, name, eff, th = m.groups()
-        name = f"**{name}**" if d in bold else name
         eff = re.sub(r"(?<![\w])-(\d)", "\u2212\\1", polish(eff))  # -1 DICE -> \u22121
-        out.append(f"| {d.replace('-', chr(8211))} | {name} | {eff} | "
-                   f"{(th[:1].upper() + th[1:]).replace('-', chr(8722))} |")
+        th = (th[:1].upper() + th[1:]).replace("-", chr(8722))
+        out.append((d.replace("-", chr(8211)), name, eff, th, d in own))
+    return intro, out
+
+
+def exploration_rows():
+    """'<Table> <roll> - <Location>: <ruling>' -> (intro, [(table, roll, loc, rule)])"""
+    intro, *rows = raw_paras("rl_dragoncourt_exploration")
+    out = []
+    for row in rows:
+        m = re.match(r"^(Common|Rare|Legendary) (\d+) - (.+?): (.*)$", row)
+        if not m:
+            sys.exit(f"Exploration row not in the expected format: {row!r}")
+        t, roll, loc, rule = m.groups()
+        out.append((t, roll, disp(loc), polish(rule)))
+    return intro, out
+
+
+def grave_soil_table():
+    """Campaign: The Grave-Soil Table, one JSON paragraph per row:
+    '<D66> - <Result>: <effect> Thirst: <n>.'"""
+    r = B["factionrule"]["rl_dragoncourt_gravesoil"]
+    intro, rows = grave_soil_rows()
+    out = [f"### {disp(r['name'])}\n", polish(intro) + "\n",
+           "| D66 | Result | Effect | Thirst |", "|---|---|---|---|"]
+    for d, name, eff, th, own in rows:
+        name = f"**{name}**" if own else name
+        out.append(f"| {d} | {name} | {eff} | {th} |")
     return "\n".join(out)
 
 
@@ -544,15 +567,11 @@ def exploration_table():
     """Campaign: Exploration Rulings, one JSON paragraph per row:
     '<Table> <roll> - <Location>: <ruling>'"""
     r = B["factionrule"]["rl_dragoncourt_exploration"]
-    intro, *rows = raw_paras(r["id"])
+    intro, rows = exploration_rows()
     out = [f"### {disp(r['name'])}\n", polish(intro) + "\n",
            "| Table \u00b7 Roll | Location | Court of the Dragon |", "|---|---|---|"]
-    for row in rows:
-        m = re.match(r"^(Common|Rare|Legendary) (\d+) - (.+?): (.*)$", row)
-        if not m:
-            sys.exit(f"Exploration row not in the expected format: {row!r}")
-        t, roll, loc, rule = m.groups()
-        out.append(f"| {t} \u00b7 {roll} | {disp(loc)} | {polish(rule)} |")
+    for t, roll, loc, rule in rows:
+        out.append(f"| {t} \u00b7 {roll} | {loc} | {rule} |")
     return "\n".join(out)
 
 
@@ -581,3 +600,269 @@ supp = [CAMPAIGN_HEAD.replace("{VER}", ver.group(1) if ver else "?"),
 supp = tidy("\n".join(supp))
 open(CAMPAIGN_OUT, "w", encoding="utf-8", newline="\n").write(supp + "\n")
 print("wrote", CAMPAIGN_OUT, "|", len(supp.split("\n")), "lines")
+
+
+# ================================================================ site export
+# dist/site/court-of-the-dragon.json: the same rules, structured for the Well
+# Done Minis website (src/content/homebrew in that repo). Everything here is
+# derived from the JSON, the prose constants above, or docs/CHANGELOG.md, so
+# the site cannot drift from the codex. The site keeps only its own lore,
+# images and page copy.
+SITE_OUT = os.path.join(ROOT, "dist", "site", "court-of-the-dragon.json")
+
+
+def plain(t):
+    """markdown inline -> plain text for the site"""
+    t = re.sub(r"\*\*(.+?)\*\*", r"\1", t)
+    t = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"\1", t)
+    t = t.replace("`", "")
+    return t.strip()
+
+
+def slug(t):
+    import unicodedata
+    t = unicodedata.normalize("NFKD", plain(t)).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
+
+
+def limit_label(rel):
+    mx = rel["warband_maximum"]
+    if rel["warband_minimum"] == 1 and mx == 1:
+        return "1 per Warband"
+    if mx == 1:
+        return "0–1 per Warband"
+    return f"0–{mx} per Warband" if mx and mx > 0 else ""
+
+
+def stat_dict(m):
+    cells = [c.strip() for c in statline(m).strip("|").split("|")]
+    return dict(zip(["movement", "ranged", "melee", "armour", "base"], cells))
+
+
+def site_unit(mid, rel, tier):
+    m = B["model"][mid]
+    unit = {
+        "id": slug(disp(m["name"]).replace("The ", "", 1)),
+        "name": disp(m["name"]),
+        "cost": f"{rel['cost']}{DUC if rel['cost_type'] == 0 else GLR}",
+        "limit": limit_label(rel),
+        "flavor": polish(" ".join(d.get("content", "") for d in m.get("lore", []))),
+        "stats": stat_dict(m),
+        "battlekit": text(m) or None,
+        "abilities": [],
+        "keywords": kwline(m).split(", "),
+        "tier": tier,
+    }
+    for aid in m["abilities"]:
+        a = B["ability"].get(aid)
+        if a:
+            ps = paras(a)
+            ab = {"name": disp(a["name"]), "text": ps[0]}
+            if ps[1:]:
+                ab["bullets"] = ps[1:]
+            unit["abilities"].append(ab)
+    ups = [(u, r) for r in B.get("modelupgraderelationship", {}).values()
+           if mid in r["model_id_set"]
+           for u in [B["upgrade"][r["upgrade_id"]]]
+           if not (isinstance(u.get("tags"), dict)
+                   and u["tags"].get("special_category") == "bloodline")
+           and not (isinstance(u.get("contextdata"), dict)
+                    and "replace_model" in u["contextdata"])]
+    if ups:
+        unit["orders"] = {"label": "Orders — chosen when recruited", "options": [
+            {"name": disp(u["name"]), "cost": f"+{r['cost']}{DUC}", "text": text(u)}
+            for u, r in sorted(ups, key=lambda x: x[1]["cost"])]}
+    return unit
+
+
+def site_bloodlines():
+    """Parse the BLOODLINES prose constant (fixed format, written above)."""
+    intro_md, _, elders_md = BLOODLINES.partition("\n---\n")
+    intro = {"paragraphs": [], "bullets": []}
+    for line in intro_md.split("\n")[1:]:
+        if line.startswith("- "):
+            intro["bullets"].append(plain(line[2:]))
+        elif line.strip():
+            intro["paragraphs"].append(plain(line))
+    names = {"MARA": ("mara", "Mara, the Red Famine"),
+             "NEGRU": ("negru", "Negru Vodă, the Throne of Thorns"),
+             "CAZIMIR": ("cazimir", "Cazimir, the Hundred-Graved")}
+    elders = []
+    for block in elders_md.split("\n### ")[1:]:
+        head, *lines = block.split("\n")
+        bid, name = names[head.split(",")[0].split()[0]]
+        e = {"id": bid, "name": name, "flavor": "", "gifts": [], "table": [], "gift": None}
+        for line in lines:
+            if line.startswith("*") and line.endswith("*") and not line.startswith("**"):
+                e["flavor"] = line.strip("*")
+            elif line.startswith("- **"):
+                mm = re.match(r"- \*\*(.+?)\*\* \*\((\d+)" + DUC + r"\)\* — (.*)", line)
+                if not mm:
+                    sys.exit(f"Elder Blood line not in the expected format: {line!r}")
+                e["gifts"].append({"name": mm[1], "cost": int(mm[2]), "text": mm[3]})
+            elif line.startswith("| ") and not line.startswith("| 2D6"):
+                roll, skill, effect = [c.strip() for c in line.strip("|").split("|")]
+                e["table"].append({"roll": roll, "name": skill, "text": effect})
+            elif line.startswith("★ **"):
+                mm = re.match(r"★ \*\*(.+?)\*\* — (.*)", line)
+                e["gift"] = {"name": mm[1], "text": mm[2]}
+        if not (e["gifts"] and len(e["table"]) == 7 and e["gift"]):
+            sys.exit(f"Bloodline block for {name} did not parse cleanly")
+        elders.append(e)
+    return intro, elders
+
+
+def site_changelog():
+    """docs/CHANGELOG.md -> [{version, title, summary, groups:[{label, items}]}]"""
+    src = open(os.path.join(ROOT, "docs", "CHANGELOG.md"), encoding="utf-8").read()
+    entries = []
+    for sec in src.split("\n## ")[1:]:
+        head, *body = sec.split("\n")
+        version, _, title = head.partition(" — ")
+        entry = {"version": version.strip(), "title": title.strip(), "summary": "",
+                 "changes": [], "groups": []}
+        cur = None
+        summary = []
+        for line in body:
+            line = line.rstrip()
+            if not line or line == "---" or re.match(r"^\|[-| ]+\|$", line):
+                continue
+            if line.startswith("### "):
+                cur = {"label": plain(line[4:]), "items": []}
+                entry["groups"].append(cur)
+            elif line.startswith("|"):
+                cells = [plain(c) for c in line.strip("|").split("|")]
+                if cur is not None and cells[0].lower() not in ("item", "change", "table · roll"):
+                    cur["items"].append(f"{cells[0]}: " + " → ".join(cells[1:]))
+            elif cur is None and line.startswith("- "):
+                entry["changes"].append(plain(line[2:]))
+            elif cur is None:
+                summary.append(plain(line))
+            else:
+                cur["items"].append(plain(line[2:] if line.startswith("- ") else line))
+        entry["summary"] = " ".join(summary)
+        for k in ("changes", "groups"):
+            if not entry[k]:
+                del entry[k]
+        entries.append(entry)
+    return entries
+
+
+def site_export():
+    sp = []
+    for rid in B["faction"]["fc_dragoncourt"]["rules"]:
+        if rid in SECTIONED:
+            continue
+        r = B["factionrule"][rid]
+        sp.append({"id": slug(r["name"]), "title": disp(r["name"]), "paragraphs": paras(r)})
+    kws = [{"keyword": disp(k["name"]), "tag": "Tag", "description": text(k)}
+           for k in (B["keyword"][i] for i in ORDER["keyword"])
+           if isinstance(k.get("tags"), dict) and k["tags"].get("type") == "tag"]
+
+    tables = []
+    for cat, label in CATS:
+        rows = [r for r in B["factionequipmentrelationship"].values()
+                if r["costtype"] == 0 and r["equipment_id"] not in INNATE
+                and B["equipment"].get(r["equipment_id"], {}).get("category") == cat]
+        if rows:
+            rows.sort(key=lambda r: (r["cost"], rowlabel(r)))
+            tables.append({"title": label, "items": [site_item(r) for r in rows]})
+    if misc:
+        tables.append({"title": "From the Standard Armoury", "items": [site_item(r) for r in misc]})
+
+    kit = []
+    for eid in ORDER["equipment"]:
+        eq = B["equipment"][eid]
+        rel = eqcost(eid)
+        if rel is None or rel["costtype"] == 1 or eid in INNATE:
+            continue
+        kit.append({"name": disp(eq["name"]), "stats": kit_head(eq), "text": text(eq)})
+
+    gl = []
+    for r in glory:
+        eq = B["equipment"].get(r["equipment_id"])
+        bits = [b for b in [restriction_note(r), f"Limit {r['limit']}" if r.get("limit") else ""] if b]
+        body = ""
+        if eq:
+            body = re.sub(r"^GLORY ITEM\.\s*", "", text(eq))
+            body = re.sub(r"^(VAMPIRE only|ELITE only|DOMINION only|Consumable|Limit \d+)"
+                          r"(, [^.]*)?\.\s*", "", body)
+        gl.append({"name": disp(eq["name"] if eq else r["name"]),
+                   "stipulation": ", ".join(bits), "cost": f"{r['cost']}{GLR}", "text": body})
+
+    lh_intro, *lh_rest = paras(lh)
+    rules = []
+    for p in lh_rest:
+        name, sep, rest = p.partition(": ")
+        if sep and len(name) <= 24 and name[:1].isupper():
+            rules.append({"id": slug(name), "title": name,
+                          "paragraphs": [rest[:1].upper() + rest[1:]]})
+        elif rules:
+            rules[-1]["paragraphs"].append(p)
+    gs_intro, gs_rows = grave_soil_rows()
+    ex_intro, ex_rows = exploration_rows()
+    bl_intro, elders = site_bloodlines()
+    nsw = B["factionrule"]["rl_dragoncourt_neithershepherd"]
+
+    return {
+        "rulesVersion": ver.group(1) if ver else "?",
+        "generatedFrom": "BeefyT/The-Court-of-the-Dragon — tools/gen_codex.py",
+        "specialRules": sp,
+        "newKeywords": kws,
+        "bloodlines": {"intro": bl_intro, "elders": elders},
+        "armoury": {
+            "note": "Items marked ❖ are unique to the Court; their rules follow in Court Battlekit.",
+            "restrictions": text(B["factionrule"]["rl_dragoncourt_armoury"]),
+            "tables": tables, "battleKit": kit},
+        "units": [site_unit(m, RELBY[m], "elite") for m in ELITE]
+               + [site_unit(m, RELBY[m], "troops") for m in TROOPS],
+        "mercenaries": {"rule": {"title": nsw["name"], "text": text(nsw)},
+                        "units": [site_unit(m, RELBY[m], "mercenary") for m in MERCS]},
+        "gloryItems": {"rule": text(gr), "items": gl},
+        "warbandCreation": [plain(l[2:]).replace("Negru Vodă", "Negru Vodă")
+                            for l in WARBAND_CREATION.split("\n") if l.startswith("- ")],
+        "campaign": {
+            "title": "The Long Hunger", "intro": lh_intro, "rules": rules,
+            "graveSoil": {"title": "The Grave-Soil Table", "intro": polish(gs_intro),
+                          "rows": [{"roll": d, "name": n, "effect": e, "thirst": t, "ownRule": o}
+                                   for d, n, e, t, o in gs_rows]},
+            "exploration": {"title": "Exploration Rulings", "intro": polish(ex_intro),
+                            "rows": [{"table": t, "roll": ro, "location": lo, "ruling": ru}
+                                     for t, ro, lo, ru in ex_rows]}},
+        "changelog": site_changelog(),
+    }
+
+
+def site_item(rel):
+    eq = B["equipment"].get(rel["equipment_id"])
+    bits = [b for b in [restriction_note(rel), f"Limit {rel['limit']}" if rel.get("limit") else ""] if b]
+    return {"name": disp(eq["name"] if eq else rel["name"]), "notes": ", ".join(bits),
+            "cost": f"{rel['cost']}{DUC}", "unique": rel["equipment_id"].startswith("eq_dc_")}
+
+
+def kit_head(eq):
+    s = eq.get("stats") or {}
+    bits = []
+    if s.get("hands_melee"):
+        bits.append(f"{s['hands_melee']}-Handed Melee")
+    elif s.get("melee"):
+        bits.append("Melee")
+    if s.get("hands_ranged"):
+        bits.append(f"{s['hands_ranged']}-Handed")
+    if eq.get("distance"):
+        bits.append(f"{eq['distance']}\"")
+    cat = eq.get("category")
+    if cat in ("shield", "armour", "equipment", "grenade") and not bits:
+        bits.append(cat.capitalize())
+    kws = [kwname(k) for k in eq.get("keywords", []) if not k.startswith("kw_hb")]
+    return " · ".join(bits + kws) if (bits or kws) else (cat or "").capitalize()
+
+
+os.makedirs(os.path.dirname(SITE_OUT), exist_ok=True)
+site = site_export()
+json.dump(site, open(SITE_OUT, "w", encoding="utf-8", newline="\n"),
+          indent=1, ensure_ascii=False)
+open(SITE_OUT, "a", encoding="utf-8", newline="\n").write("\n")
+print("wrote", SITE_OUT, "|", len(site["units"]), "units,",
+      len(site["mercenaries"]["units"]), "mercs,", len(site["gloryItems"]["items"]),
+      "glory items,", len(site["changelog"]), "changelog entries")

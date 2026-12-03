@@ -24,6 +24,11 @@ From a tester's game (Vein-Wife, Priculici, and a Voivode lost in one round). Th
 - **An enemy that would place BLOOD MARKERS may remove SATED MARKERS instead.** Rejected: it lets the opponent spend the faction's own fuel, the failure that sank the Order of St. Lazarus's infection markers, and it erases the line between Blood Markers (weakness) and Sated (strength).
 - **The Betrayed Church as +1 DICE to hit instead of +1 INJURY DICE.** Held: the Faithful matchup is meant to be the hardest, and Unhallowed Flesh (which cancels this exact bonus) and the Draconist Collar are its answers. Revisit with Unhallowed Flesh if more Faithful games end in wipes.
 
+### Tooling
+
+- `gen_codex.py` now also writes `dist/site/court-of-the-dragon.json`, the rules structured for the Well Done Minis website, so the site is generated from the same source as the codex and the app.
+- Fixed the rules version string, which read v0.12.2.2 after the v0.12.2 patch was run twice; the patch now sets the version instead of replacing text.
+
 `tools/patch_v0122.py` applies the changes.
 
 ---
