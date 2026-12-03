@@ -8,8 +8,9 @@ text. Shapes follow the app's data snapshot
 
   patron + patronrelationship   the three Elders, available to the Court only
   skill (skill_group = patron)  each Elder's Bloodline Skill Table + its star
-  explorationlocation           Court-only options on existing Locations, and
-                                A Sealed Crypt (Legendary 28)
+  skillgroup                    the three Bloodline Skill Tables, rollable by
+                                any vampire like the standard tables
+  explorationlocation           Court-only options on existing Locations
   factionmodelrelationship      the Bled the Survivor Location adds
 
 Rules that have no app type stay as text in the Long Hunger faction rule: the
@@ -66,16 +67,51 @@ PATRON_RELS = [{"id": p["id"], "tags": [], "faction_id": [FC]} for p in PATRONS]
 
 
 # ---------------------------------------------------------------- skills
+ELDER_NAME = {"mara": "Mara", "negruvoda": "Negru Voda", "cazimir": "Cazimir"}
+FOREIGN = ("A vampire pledged to another Elder may learn this Skill, but gains "
+           "1 Thirst Marker when it does.")
+
+
+def sg(elder):
+    return f"sg_hb{HB}_{elder}"
+
+
+# The three Bloodline Skill Tables, rolled like the standard tables. The app has
+# no way to limit a skill table to one faction, so the name says whose it is.
+SKILLGROUPS = [{"id": sg(e), "name": f"{n} Bloodline Skills (Court of the Dragon)",
+                "source": SRC, "tags": {"category": "model", "homebrew_id": HB},
+                "contextdata": {}} for e, n in ELDER_NAME.items()]
+
+
+def roll_val(roll):
+    lo, _, hi = roll.partition("-")
+    return [int(lo), int(hi)] if hi else int(lo)
+
+
 def skill(slug, elder, name, roll, text, ctx=None, gift=False):
     pid = f"pt_hb{HB}_{elder}"
-    desc = [f"Bloodline Skill Table: {roll}." if roll else
-            "Elder's Gift: may be learned instead of an Advancement Roll from "
-            "the model's 4th Advancement onward. Not available from a Patron "
-            "Skill result.", text]
-    return {"id": f"sk_hb{HB}_{slug}", "name": name + (" (Elder's Gift)" if gift else ""),
-            "source": SRC, "tags": {"trait": True, "homebrew_id": HB},
-            "contextdata": ctx or {}, "description": D(*desc), "options": [],
-            "skill_group": [pid]}
+    head = (f"{ELDER_NAME[elder]} Bloodline Skill Table: {roll}. {FOREIGN}" if roll else
+            f"Elder's Gift of {ELDER_NAME[elder]}: a vampire pledged to "
+            f"{ELDER_NAME[elder]} may learn this Skill instead of making an "
+            "Advancement Roll, from its 4th Advancement onward. It cannot be "
+            "rolled, chosen with Elder's Choice or a Patron Skill result, or "
+            "learned by a vampire pledged to another Elder.")
+    out = {"id": f"sk_hb{HB}_{slug}", "name": name + (" (Elder's Gift)" if gift else ""),
+           "source": SRC, "tags": {"trait": True, "homebrew_id": HB},
+           "contextdata": ctx or {}, "description": D(head, text), "options": [],
+           "skill_group": [sg(elder), pid]}
+    if roll:
+        out["table_val"] = roll_val(roll)
+    return out
+
+
+def elders_choice(slug, val):
+    return {"id": f"sk_hb{HB}_{slug}", "name": "Elder's Choice", "source": SRC,
+            "tags": {"homebrew_id": HB}, "contextdata": {},
+            "description": D("Choose any Skill on this Bloodline Skill Table "
+                             "except the Elder's Gift. " + FOREIGN),
+            "options": [], "table_val": val,
+            "skill_group": [sg(e) for e in ELDER_NAME]}
 
 
 SKILLS = [
@@ -138,6 +174,8 @@ SKILLS = [
           "instead removed and reforms at a friendly board edge at the start of "
           "your next Turn with 2 Sated. This does not trigger if the wound was "
           "caused by a FIRE or BLESSED attack.", gift=True),
+    elders_choice("elderschoice", 2),
+    elders_choice("elderschoice_end", 12),
 ]
 
 
@@ -151,7 +189,6 @@ def option(base, slug, name, text, ctx=None):
 
 
 BLED_EXPLORE = "rel_dragoncourt_fc_md_bled_explore"
-SEALED = f"el_hb{HB}_sealedcrypt"
 
 LOCATIONS = [
     option("el_moonshinestash", "cellarit", "Cellar It (Court of the Dragon)",
@@ -182,26 +219,6 @@ LOCATIONS = [
     option("el_skullofasaint", "groundintogravesoil", "Ground into the Grave-Soil",
            "One vampire's REGENERATE rises by 1 (maximum 3), and it loses "
            "Consecrated Wound if it has it."),
-    {"id": SEALED, "name": "A Sealed Crypt", "source": SRC,
-     "tags": {"exploration_table": "et_legendarylocations", "homebrew_id": HB},
-     "contextdata": {"location_rule_option": {}, **COURT_ONLY},
-     "description": D("Court of the Dragon only. A lesser tomb of the Order, its "
-                      "sleeper still waiting. Choose one of the following options:"),
-     "location_value": 28,
-     "options": [{"ref_id": f"ot_hb{HB}_sealedcrypt", "name": "", "tags": {"base_loc": True},
-                  "description": [], "category": "type", "type": "text", "single": True,
-                  "strictness": "strict", "predefined_options": [],
-                  "option_context": {"basic_option_default": {}},
-                  "data_search": {"searchtype": "complex", "searchparam": {
-                      "type": "explorationlocation", "request": {
-                          "operator": "and", "terms": [{
-                              "item": "tags", "value": "location_option",
-                              "equals": True, "strict": True, "istag": True,
-                              "tagvalue": SEALED}], "subparams": []}}}}]},
-    option(SEALED, "wake", "Wake the Sleeper",
-           "Add a Boyar to your Warband at no Cost. You pay for its Order as "
-           "normal, and it has no Battlekit."),
-    option(SEALED, "drain", "Drain It", "Gain 15 Vintage."),
 ]
 
 FMR = [{"id": BLED_EXPLORE, "source": SRC, "tags": [], "name": "",
@@ -210,7 +227,15 @@ FMR = [{"id": BLED_EXPLORE, "source": SRC, "tags": [], "name": "",
         "mercenary": False, "cost": 12, "cost_type": 0, "restricted_models": [],
         "warband_minimum": 1, "warband_maximum": 1}]
 
+# Retired ids: removed from the file if an earlier run of this patch added them.
+# A Sealed Crypt showed on every faction's Legendary table; the app does not
+# honour a faction lock on a whole Location. It stays in the rule text.
+RETIRED = {"explorationlocation": {f"el_hb{HB}_sealedcrypt",
+                                   f"el_hb{HB}_sealedcrypt_hb{HB}_wake",
+                                   f"el_hb{HB}_sealedcrypt_hb{HB}_drain"}}
+
 ADDITIONS = {
+    "skillgroup": SKILLGROUPS,
     "patron": PATRONS,
     "patronrelationship": PATRON_RELS,
     "skill": SKILLS,
@@ -222,6 +247,11 @@ ADDITIONS = {
 def main():
     doc = json.load(open(BASE, encoding="utf-8"))
     blocks = {b["type"]: b for b in doc["files"]}
+    for btype, ids in RETIRED.items():
+        if btype in blocks:
+            before = len(blocks[btype]["data"])
+            blocks[btype]["data"] = [o for o in blocks[btype]["data"] if o["id"] not in ids]
+            print(f"  {btype:26} -{before - len(blocks[btype]['data'])} retired")
     for btype, items in ADDITIONS.items():
         if btype not in blocks:
             blocks[btype] = {"type": btype, "data": []}

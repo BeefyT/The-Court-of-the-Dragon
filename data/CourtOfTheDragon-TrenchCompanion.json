@@ -5711,7 +5711,7 @@
               "tags": {
                 "desc_type": "default"
               },
-              "content": "Bloodline Skill Table: 3-4."
+              "content": "Mara Bloodline Skill Table: 3-4. A vampire pledged to another Elder may learn this Skill, but gains 1 Thirst Marker when it does."
             },
             {
               "tags": {
@@ -5722,7 +5722,12 @@
           ],
           "options": [],
           "skill_group": [
+            "sg_hb470028_mara",
             "pt_hb470028_mara"
+          ],
+          "table_val": [
+            3,
+            4
           ]
         },
         {
@@ -5739,7 +5744,7 @@
               "tags": {
                 "desc_type": "default"
               },
-              "content": "Bloodline Skill Table: 5-6."
+              "content": "Mara Bloodline Skill Table: 5-6. A vampire pledged to another Elder may learn this Skill, but gains 1 Thirst Marker when it does."
             },
             {
               "tags": {
@@ -5750,7 +5755,12 @@
           ],
           "options": [],
           "skill_group": [
+            "sg_hb470028_mara",
             "pt_hb470028_mara"
+          ],
+          "table_val": [
+            5,
+            6
           ]
         },
         {
@@ -5767,7 +5777,7 @@
               "tags": {
                 "desc_type": "default"
               },
-              "content": "Bloodline Skill Table: 7."
+              "content": "Mara Bloodline Skill Table: 7. A vampire pledged to another Elder may learn this Skill, but gains 1 Thirst Marker when it does."
             },
             {
               "tags": {
@@ -5778,8 +5788,10 @@
           ],
           "options": [],
           "skill_group": [
+            "sg_hb470028_mara",
             "pt_hb470028_mara"
-          ]
+          ],
+          "table_val": 7
         },
         {
           "id": "sk_hb470028_sharedfeast",
@@ -5795,7 +5807,7 @@
               "tags": {
                 "desc_type": "default"
               },
-              "content": "Bloodline Skill Table: 8-9."
+              "content": "Mara Bloodline Skill Table: 8-9. A vampire pledged to another Elder may learn this Skill, but gains 1 Thirst Marker when it does."
             },
             {
               "tags": {
@@ -5806,7 +5818,12 @@
           ],
           "options": [],
           "skill_group": [
+            "sg_hb470028_mara",
             "pt_hb470028_mara"
+          ],
+          "table_val": [
+            8,
+            9
           ]
         },
         {
@@ -5823,7 +5840,7 @@
               "tags": {
                 "desc_type": "default"
               },
-              "content": "Bloodline Skill Table: 10-11."
+              "content": "Mara Bloodline Skill Table: 10-11. A vampire pledged to another Elder may learn this Skill, but gains 1 Thirst Marker when it does."
             },
             {
               "tags": {
@@ -5834,7 +5851,12 @@
           ],
           "options": [],
           "skill_group": [
+            "sg_hb470028_mara",
             "pt_hb470028_mara"
+          ],
+          "table_val": [
+            10,
+            11
           ]
         },
         {
@@ -5851,7 +5873,7 @@
               "tags": {
                 "desc_type": "default"
               },
-              "content": "Elder's Gift: may be learned instead of an Advancement Roll from the model's 4th Advancement onward. Not available from a Patron Skill result."
+              "content": "Elder's Gift of Mara: a vampire pledged to Mara may learn this Skill instead of making an Advancement Roll, from its 4th Advancement onward. It cannot be rolled, chosen with Elder's Choice or a Patron Skill result, or learned by a vampire pledged to another Elder."
             },
             {
               "tags": {
@@ -5862,6 +5884,7 @@
           ],
           "options": [],
           "skill_group": [
+            "sg_hb470028_mara",
             "pt_hb470028_mara"
           ]
         },
@@ -5879,7 +5902,7 @@
               "tags": {
                 "desc_type": "default"
               },
-              "content": "Bloodline Skill Table: 3-4."
+              "content": "Negru Voda Bloodline Skill Table: 3-4. A vampire pledged to another Elder may learn this Skill, but gains 1 Thirst Marker when it does."
             },
             {
               "tags": {
@@ -5890,7 +5913,12 @@
           ],
           "options": [],
           "skill_group": [
+            "sg_hb470028_negruvoda",
             "pt_hb470028_negruvoda"
+          ],
+          "table_val": [
+            3,
+            4
           ]
         },
         {
@@ -5913,7 +5941,7 @@
               "tags": {
                 "desc_type": "default"
               },
-              "content": "Bloodline Skill Table: 5-6."
+              "content": "Negru Voda Bloodline Skill Table: 5-6. A vampire pledged to another Elder may learn this Skill, but gains 1 Thirst Marker when it does."
             },
             {
               "tags": {
@@ -5924,7 +5952,12 @@
           ],
           "options": [],
           "skill_group": [
+            "sg_hb470028_negruvoda",
             "pt_hb470028_negruvoda"
+          ],
+          "table_val": [
+            5,
+            6
           ]
         },
         {
@@ -5941,7 +5974,7 @@
               "tags": {
                 "desc_type": "default"
               },
-              "content": "Bloodline Skill Table: 7."
+              "content": "Negru Voda Bloodline Skill Table: 7. A vampire pledged to another Elder may learn this Skill, but gains 1 Thirst Marker when it does."
             },
             {
               "tags": {
@@ -5952,8 +5985,10 @@
           ],
           "options": [],
           "skill_group": [
+            "sg_hb470028_negruvoda",
             "pt_hb470028_negruvoda"
-          ]
+          ],
+          "table_val": 7
         },
         {
           "id": "sk_hb470028_thedrivenhunt",
@@ -5969,7 +6004,7 @@
               "tags": {
                 "desc_type": "default"
               },
-              "content": "Bloodline Skill Table: 8-9."
+              "content": "Negru Voda Bloodline Skill Table: 8-9. A vampire pledged to another Elder may learn this Skill, but gains 1 Thirst Marker when it does."
             },
             {
               "tags": {
@@ -5980,7 +6015,12 @@
           ],
           "options": [],
           "skill_group": [
+            "sg_hb470028_negruvoda",
             "pt_hb470028_negruvoda"
+          ],
+          "table_val": [
+            8,
+            9
           ]
         },
         {
@@ -5997,7 +6037,7 @@
               "tags": {
                 "desc_type": "default"
               },
-              "content": "Bloodline Skill Table: 10-11."
+              "content": "Negru Voda Bloodline Skill Table: 10-11. A vampire pledged to another Elder may learn this Skill, but gains 1 Thirst Marker when it does."
             },
             {
               "tags": {
@@ -6008,7 +6048,12 @@
           ],
           "options": [],
           "skill_group": [
+            "sg_hb470028_negruvoda",
             "pt_hb470028_negruvoda"
+          ],
+          "table_val": [
+            10,
+            11
           ]
         },
         {
@@ -6025,7 +6070,7 @@
               "tags": {
                 "desc_type": "default"
               },
-              "content": "Elder's Gift: may be learned instead of an Advancement Roll from the model's 4th Advancement onward. Not available from a Patron Skill result."
+              "content": "Elder's Gift of Negru Voda: a vampire pledged to Negru Voda may learn this Skill instead of making an Advancement Roll, from its 4th Advancement onward. It cannot be rolled, chosen with Elder's Choice or a Patron Skill result, or learned by a vampire pledged to another Elder."
             },
             {
               "tags": {
@@ -6036,6 +6081,7 @@
           ],
           "options": [],
           "skill_group": [
+            "sg_hb470028_negruvoda",
             "pt_hb470028_negruvoda"
           ]
         },
@@ -6053,7 +6099,7 @@
               "tags": {
                 "desc_type": "default"
               },
-              "content": "Bloodline Skill Table: 3-4."
+              "content": "Cazimir Bloodline Skill Table: 3-4. A vampire pledged to another Elder may learn this Skill, but gains 1 Thirst Marker when it does."
             },
             {
               "tags": {
@@ -6064,7 +6110,12 @@
           ],
           "options": [],
           "skill_group": [
+            "sg_hb470028_cazimir",
             "pt_hb470028_cazimir"
+          ],
+          "table_val": [
+            3,
+            4
           ]
         },
         {
@@ -6081,7 +6132,7 @@
               "tags": {
                 "desc_type": "default"
               },
-              "content": "Bloodline Skill Table: 5-6."
+              "content": "Cazimir Bloodline Skill Table: 5-6. A vampire pledged to another Elder may learn this Skill, but gains 1 Thirst Marker when it does."
             },
             {
               "tags": {
@@ -6092,7 +6143,12 @@
           ],
           "options": [],
           "skill_group": [
+            "sg_hb470028_cazimir",
             "pt_hb470028_cazimir"
+          ],
+          "table_val": [
+            5,
+            6
           ]
         },
         {
@@ -6109,7 +6165,7 @@
               "tags": {
                 "desc_type": "default"
               },
-              "content": "Bloodline Skill Table: 7."
+              "content": "Cazimir Bloodline Skill Table: 7. A vampire pledged to another Elder may learn this Skill, but gains 1 Thirst Marker when it does."
             },
             {
               "tags": {
@@ -6120,8 +6176,10 @@
           ],
           "options": [],
           "skill_group": [
+            "sg_hb470028_cazimir",
             "pt_hb470028_cazimir"
-          ]
+          ],
+          "table_val": 7
         },
         {
           "id": "sk_hb470028_unquietbody",
@@ -6143,7 +6201,7 @@
               "tags": {
                 "desc_type": "default"
               },
-              "content": "Bloodline Skill Table: 8-9."
+              "content": "Cazimir Bloodline Skill Table: 8-9. A vampire pledged to another Elder may learn this Skill, but gains 1 Thirst Marker when it does."
             },
             {
               "tags": {
@@ -6154,7 +6212,12 @@
           ],
           "options": [],
           "skill_group": [
+            "sg_hb470028_cazimir",
             "pt_hb470028_cazimir"
+          ],
+          "table_val": [
+            8,
+            9
           ]
         },
         {
@@ -6171,7 +6234,7 @@
               "tags": {
                 "desc_type": "default"
               },
-              "content": "Bloodline Skill Table: 10-11."
+              "content": "Cazimir Bloodline Skill Table: 10-11. A vampire pledged to another Elder may learn this Skill, but gains 1 Thirst Marker when it does."
             },
             {
               "tags": {
@@ -6182,7 +6245,12 @@
           ],
           "options": [],
           "skill_group": [
+            "sg_hb470028_cazimir",
             "pt_hb470028_cazimir"
+          ],
+          "table_val": [
+            10,
+            11
           ]
         },
         {
@@ -6199,7 +6267,7 @@
               "tags": {
                 "desc_type": "default"
               },
-              "content": "Elder's Gift: may be learned instead of an Advancement Roll from the model's 4th Advancement onward. Not available from a Patron Skill result."
+              "content": "Elder's Gift of Cazimir: a vampire pledged to Cazimir may learn this Skill instead of making an Advancement Roll, from its 4th Advancement onward. It cannot be rolled, chosen with Elder's Choice or a Patron Skill result, or learned by a vampire pledged to another Elder."
             },
             {
               "tags": {
@@ -6210,7 +6278,56 @@
           ],
           "options": [],
           "skill_group": [
+            "sg_hb470028_cazimir",
             "pt_hb470028_cazimir"
+          ]
+        },
+        {
+          "id": "sk_hb470028_elderschoice",
+          "name": "Elder's Choice",
+          "source": "homebrew",
+          "tags": {
+            "homebrew_id": 470028
+          },
+          "contextdata": {},
+          "description": [
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "Choose any Skill on this Bloodline Skill Table except the Elder's Gift. A vampire pledged to another Elder may learn this Skill, but gains 1 Thirst Marker when it does."
+            }
+          ],
+          "options": [],
+          "table_val": 2,
+          "skill_group": [
+            "sg_hb470028_mara",
+            "sg_hb470028_negruvoda",
+            "sg_hb470028_cazimir"
+          ]
+        },
+        {
+          "id": "sk_hb470028_elderschoice_end",
+          "name": "Elder's Choice",
+          "source": "homebrew",
+          "tags": {
+            "homebrew_id": 470028
+          },
+          "contextdata": {},
+          "description": [
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "Choose any Skill on this Bloodline Skill Table except the Elder's Gift. A vampire pledged to another Elder may learn this Skill, but gains 1 Thirst Marker when it does."
+            }
+          ],
+          "options": [],
+          "table_val": 12,
+          "skill_group": [
+            "sg_hb470028_mara",
+            "sg_hb470028_negruvoda",
+            "sg_hb470028_cazimir"
           ]
         }
       ]
@@ -6478,135 +6595,41 @@
             }
           ],
           "options": []
-        },
+        }
+      ]
+    },
+    {
+      "type": "skillgroup",
+      "data": [
         {
-          "id": "el_hb470028_sealedcrypt",
-          "name": "A Sealed Crypt",
+          "id": "sg_hb470028_mara",
+          "name": "Mara Bloodline Skills (Court of the Dragon)",
           "source": "homebrew",
           "tags": {
-            "exploration_table": "et_legendarylocations",
+            "category": "model",
             "homebrew_id": 470028
           },
-          "contextdata": {
-            "location_rule_option": {},
-            "validate_location": {
-              "allowed": [
-                {
-                  "type": "faction",
-                  "value": [
-                    "fc_dragoncourt"
-                  ]
-                }
-              ]
-            }
-          },
-          "description": [
-            {
-              "tags": {
-                "desc_type": "default"
-              },
-              "content": "Court of the Dragon only. A lesser tomb of the Order, its sleeper still waiting. Choose one of the following options:"
-            }
-          ],
-          "location_value": 28,
-          "options": [
-            {
-              "ref_id": "ot_hb470028_sealedcrypt",
-              "name": "",
-              "tags": {
-                "base_loc": true
-              },
-              "description": [],
-              "category": "type",
-              "type": "text",
-              "single": true,
-              "strictness": "strict",
-              "predefined_options": [],
-              "option_context": {
-                "basic_option_default": {}
-              },
-              "data_search": {
-                "searchtype": "complex",
-                "searchparam": {
-                  "type": "explorationlocation",
-                  "request": {
-                    "operator": "and",
-                    "terms": [
-                      {
-                        "item": "tags",
-                        "value": "location_option",
-                        "equals": true,
-                        "strict": true,
-                        "istag": true,
-                        "tagvalue": "el_hb470028_sealedcrypt"
-                      }
-                    ],
-                    "subparams": []
-                  }
-                }
-              }
-            }
-          ]
+          "contextdata": {}
         },
         {
-          "id": "el_hb470028_sealedcrypt_hb470028_wake",
-          "name": "Wake the Sleeper",
+          "id": "sg_hb470028_negruvoda",
+          "name": "Negru Voda Bloodline Skills (Court of the Dragon)",
           "source": "homebrew",
           "tags": {
-            "location_option": "el_hb470028_sealedcrypt",
+            "category": "model",
             "homebrew_id": 470028
           },
-          "contextdata": {
-            "validate_location": {
-              "allowed": [
-                {
-                  "type": "faction",
-                  "value": [
-                    "fc_dragoncourt"
-                  ]
-                }
-              ]
-            }
-          },
-          "description": [
-            {
-              "tags": {
-                "desc_type": "default"
-              },
-              "content": "Add a Boyar to your Warband at no Cost. You pay for its Order as normal, and it has no Battlekit."
-            }
-          ],
-          "options": []
+          "contextdata": {}
         },
         {
-          "id": "el_hb470028_sealedcrypt_hb470028_drain",
-          "name": "Drain It",
+          "id": "sg_hb470028_cazimir",
+          "name": "Cazimir Bloodline Skills (Court of the Dragon)",
           "source": "homebrew",
           "tags": {
-            "location_option": "el_hb470028_sealedcrypt",
+            "category": "model",
             "homebrew_id": 470028
           },
-          "contextdata": {
-            "validate_location": {
-              "allowed": [
-                {
-                  "type": "faction",
-                  "value": [
-                    "fc_dragoncourt"
-                  ]
-                }
-              ]
-            }
-          },
-          "description": [
-            {
-              "tags": {
-                "desc_type": "default"
-              },
-              "content": "Gain 15 Vintage."
-            }
-          ],
-          "options": []
+          "contextdata": {}
         }
       ]
     }

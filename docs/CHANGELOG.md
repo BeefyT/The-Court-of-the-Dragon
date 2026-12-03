@@ -9,9 +9,10 @@
 
 No rules change. The v0.12 campaign rules now use Trench Companion's own campaign data, so they appear in the app's campaign section instead of only as faction-rule text.
 
-- **Patrons:** Mara, Negru Vodă and Cazimir are app Patrons, available to the Court of the Dragon only. Each carries its Bloodline Skill Table as Patron Skills, with the 2D6 band and the Elder's Gift noted on each Skill. Seat of Command and Unquiet Body add their keywords in the app.
-- **Exploration:** Court-only options on Moonshine Stash, Survivor (a free Bled, or Drain Them), Sniper's Lair (Vein-Seeker Rifle), Esoteric Library (Study, The Scholomance Hand) and Skull of a Saint (Screaming Skull, Ground into the Grave-Soil), and A Sealed Crypt on Legendary 28.
-- **Still rule text only:** the Grave-Soil Table (the app's injury table is shared by every faction), Thirst, Vintage and the Quench, the Embrace, and the Court rulings for Ransacked Alchemist Workshop, Abandoned Resurrection Machines, Hidden Passages, Treasure of the Holies, Patron's Visit and Sample of Holy DNA, whose app entries take no options.
+- **Bloodline Skill Tables:** three app skill tables (Mara, Negru Vodă, Cazimir), rollable by any vampire like the standard tables, with Elder's Choice on 2 and 12. Each Skill notes its 2D6 band and the 1 Thirst cost for a vampire pledged to another Elder; the three Elder's Gifts are listed but carry no roll. The app cannot limit a skill table to one faction, so the tables are named "(Court of the Dragon)". Seat of Command and Unquiet Body add their keywords in the app.
+- **Patrons:** Mara, Negru Vodă and Cazimir are app Patrons for the Court of the Dragon, carrying the same Skills for Patron Skill results.
+- **Exploration:** Court-only options on Moonshine Stash, Survivor (a free Bled, or Drain Them), Sniper's Lair (Vein-Seeker Rifle), Esoteric Library (Study, The Scholomance Hand) and Skull of a Saint (Screaming Skull, Ground into the Grave-Soil). Testing showed the app does not hide these from other factions; see the PR.
+- **Still rule text only:** A Sealed Crypt (the app showed it on every faction's Legendary table), the Grave-Soil Table (the app's injury table is shared by every faction), Thirst, Vintage and the Quench, the Embrace, and the Court rulings for Ransacked Alchemist Workshop, Abandoned Resurrection Machines, Hidden Passages, Treasure of the Holies, Patron's Visit and Sample of Holy DNA, whose app entries take no options.
 - `tools/patch_app_campaign.py` applies the changes.
 
 ---
