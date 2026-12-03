@@ -279,26 +279,48 @@ FMR = [{"id": BLED_EXPLORE, "source": SRC, "tags": [], "name": "",
 # the official Martyr Penitent resurrection (up_resurrection), which uses the
 # app's replace_model hook. The app cannot check that the Bled was Promoted or
 # that this is a campaign, so the text says so.
-EMBRACE = {"id": f"up_hb{HB}_embrace", "name": "The Embrace (campaign, Promoted Bled only)",
-           "source": SRC, "tags": {"trait": True, "homebrew_id": HB},
-           "contextdata": {"replace_model": {"new_id": "md_dragoncourt_boyar",
-                                             "new_price": 50, "self_discount": True}},
-           "description": D("Campaign only. A Bled that has been Promoted may be "
-                            "Embraced in the next Quartermaster Step: pay 50 ducats "
-                            "plus the cost of an Order, and it becomes a Boyar. It "
-                            "keeps its Experience, pledges to one Elder (and may buy "
-                            "that Elder's Elder Blood gift), and begins with 1 Thirst "
-                            "Marker. Choose its Order after the swap."),
-           "options": [], "keywords": [], "modifiers": []}
-EMBRACE_REL = {"id": f"rel_dragoncourt_md_up_hb{HB}_embrace", "source": SRC, "tags": [],
-               "name": "", "contextdata": [], "options": [],
-               "model_id_set": ["md_dragoncourt_bled"], "upgrade_id": EMBRACE["id"],
-               "cost": 50, "cost_type": 0, "restricted_upgrades": [],
-               "warband_limit": 0, "required_upgrades": []}
+# After a replace_model swap the app fixes the new model's price, so an Order
+# bought afterwards adds nothing to the Warband total (tested: Bled 12 + Embrace
+# 50 + Feeder stayed at 62). The Order's cost is therefore folded into one
+# Embrace per Order. Optional extras bought after the swap (Knight-Captain,
+# Elder Blood) are also uncharged by the app; the text says to pay them by hand.
+ORDERS = [("feeder", "Feeder", 20), ("anchor", "Anchor", 25),
+          ("hunt", "Huntsman", 30), ("butcher", "Butcher", 40)]
+
+
+def embrace(slug, order, cost):
+    up = {"id": f"up_hb{HB}_embrace_{slug}",
+          "name": f"The Embrace: {order} (campaign, Promoted Bled only)",
+          "source": SRC, "tags": {"trait": True, "homebrew_id": HB},
+          "contextdata": {"replace_model": {"new_id": "md_dragoncourt_boyar",
+                                            "new_price": 50 + cost, "self_discount": True}},
+          "description": D(
+              "Campaign only. A Bled that has been Promoted may be Embraced in the "
+              f"next Quartermaster Step: it becomes a Boyar with the Order of the "
+              f"{order}. The cost is 50 ducats plus the Order's {cost}. After the "
+              f"swap, give the Boyar the {order} Order; it is already paid for.",
+              "It keeps its Experience, pledges to one Elder, and begins with 1 "
+              "Thirst Marker. The app does not charge for upgrades bought after the "
+              "swap: if you add Knight-Captain (20 ducats) or an Elder Blood gift "
+              "(25 ducats), take their cost from your Strongbox by hand."),
+          "options": [], "keywords": [], "modifiers": []}
+    rel = {"id": f"rel_dragoncourt_md_up_hb{HB}_embrace_{slug}", "source": SRC,
+           "tags": [], "name": "", "contextdata": [], "options": [],
+           "model_id_set": ["md_dragoncourt_bled"], "upgrade_id": up["id"],
+           "cost": 50 + cost, "cost_type": 0, "restricted_upgrades": [],
+           "warband_limit": 0, "required_upgrades": []}
+    return up, rel
+
+
+EMBRACES = [embrace(*o) for o in ORDERS]
+
+# ids from earlier runs of this patch that are no longer used
+RETIRED = {"upgrade": {f"up_hb{HB}_embrace"},
+           "modelupgraderelationship": {f"rel_dragoncourt_md_up_hb{HB}_embrace"}}
 
 ADDITIONS = {
-    "upgrade": [EMBRACE],
-    "modelupgraderelationship": [EMBRACE_REL],
+    "upgrade": [u for u, _ in EMBRACES],
+    "modelupgraderelationship": [r for _, r in EMBRACES],
     "skillgroup": SKILLGROUPS,
     "patron": PATRONS,
     "patronrelationship": PATRON_RELS,
@@ -311,6 +333,12 @@ ADDITIONS = {
 def main():
     doc = json.load(open(BASE, encoding="utf-8"))
     blocks = {b["type"]: b for b in doc["files"]}
+    for btype, ids in RETIRED.items():
+        if btype in blocks:
+            n = len(blocks[btype]["data"])
+            blocks[btype]["data"] = [o for o in blocks[btype]["data"] if o["id"] not in ids]
+            if n - len(blocks[btype]["data"]):
+                print(f"  {btype:26} -{n - len(blocks[btype]['data'])} retired")
     for btype, items in ADDITIONS.items():
         if btype not in blocks:
             blocks[btype] = {"type": btype, "data": []}
