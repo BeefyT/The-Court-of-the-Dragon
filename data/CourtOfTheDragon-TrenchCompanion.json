@@ -6640,6 +6640,135 @@
             }
           ],
           "options": []
+        },
+        {
+          "id": "el_hb470028_sealedcrypt",
+          "name": "A Sealed Crypt (Court of the Dragon)",
+          "source": "homebrew",
+          "tags": {
+            "exploration_table": "et_legendarylocations",
+            "homebrew_id": 470028
+          },
+          "contextdata": {
+            "location_rule_option": {},
+            "validate_location": {
+              "allowed": [
+                {
+                  "type": "faction",
+                  "value": [
+                    "fc_dragoncourt"
+                  ]
+                }
+              ]
+            }
+          },
+          "description": [
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "Court of the Dragon only. A lesser tomb of the Order, its sleeper still waiting. Choose one of the following options. Any other Warband discovers nothing on this roll, as the official table has no Location on 28."
+            }
+          ],
+          "location_value": 28,
+          "options": [
+            {
+              "ref_id": "ot_hb470028_sealedcrypt",
+              "name": "",
+              "tags": {
+                "base_loc": true
+              },
+              "description": [],
+              "category": "type",
+              "type": "text",
+              "single": true,
+              "strictness": "strict",
+              "predefined_options": [],
+              "option_context": {
+                "basic_option_default": {}
+              },
+              "data_search": {
+                "searchtype": "complex",
+                "searchparam": {
+                  "type": "explorationlocation",
+                  "request": {
+                    "operator": "and",
+                    "terms": [
+                      {
+                        "item": "tags",
+                        "value": "location_option",
+                        "equals": true,
+                        "strict": true,
+                        "istag": true,
+                        "tagvalue": "el_hb470028_sealedcrypt"
+                      }
+                    ],
+                    "subparams": []
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "el_hb470028_sealedcrypt_hb470028_wake",
+          "name": "Wake the Sleeper",
+          "source": "homebrew",
+          "tags": {
+            "location_option": "el_hb470028_sealedcrypt",
+            "homebrew_id": 470028
+          },
+          "contextdata": {
+            "validate_location": {
+              "allowed": [
+                {
+                  "type": "faction",
+                  "value": [
+                    "fc_dragoncourt"
+                  ]
+                }
+              ]
+            }
+          },
+          "description": [
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "Add a Boyar to your Warband at no Cost. You pay for its Order as normal, and it has no Battlekit."
+            }
+          ],
+          "options": []
+        },
+        {
+          "id": "el_hb470028_sealedcrypt_hb470028_drain",
+          "name": "Drain It",
+          "source": "homebrew",
+          "tags": {
+            "location_option": "el_hb470028_sealedcrypt",
+            "homebrew_id": 470028
+          },
+          "contextdata": {
+            "validate_location": {
+              "allowed": [
+                {
+                  "type": "faction",
+                  "value": [
+                    "fc_dragoncourt"
+                  ]
+                }
+              ]
+            }
+          },
+          "description": [
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "Gain 15 Vintage."
+            }
+          ],
+          "options": []
         }
       ]
     },

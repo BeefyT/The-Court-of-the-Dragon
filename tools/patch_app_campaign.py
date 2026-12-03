@@ -11,7 +11,8 @@ text. Shapes follow the app's data snapshot
                                 one Patron Skill per Elder pointing at its table
   skillgroup                    the three Bloodline Skill Tables, rollable by
                                 any vampire like the standard tables
-  explorationlocation           Court-only options on existing Locations
+  explorationlocation           Court-only options on existing Locations, and
+                                A Sealed Crypt on Legendary 28 (an empty roll)
   factionmodelrelationship      the Bled the Survivor Location adds
 
 Rules that have no app type stay as text in the Long Hunger faction rule: the
@@ -235,18 +236,40 @@ LOCATIONS = [
            "Consecrated Wound if it has it."),
 ]
 
+# A Sealed Crypt sits on Legendary 28, a roll the official table leaves empty.
+# The app lists it for every Warband (as it lists every faction's options) but
+# only the Court can take its options, so other factions still find nothing.
+SEALED = f"el_hb{HB}_sealedcrypt"
+LOCATIONS += [
+    {"id": SEALED, "name": "A Sealed Crypt (Court of the Dragon)", "source": SRC,
+     "tags": {"exploration_table": "et_legendarylocations", "homebrew_id": HB},
+     "contextdata": {"location_rule_option": {}, **COURT_ONLY},
+     "description": D("Court of the Dragon only. A lesser tomb of the Order, its "
+                      "sleeper still waiting. Choose one of the following options. "
+                      "Any other Warband discovers nothing on this roll, as the "
+                      "official table has no Location on 28."),
+     "location_value": 28,
+     "options": [{"ref_id": f"ot_hb{HB}_sealedcrypt", "name": "", "tags": {"base_loc": True},
+                  "description": [], "category": "type", "type": "text", "single": True,
+                  "strictness": "strict", "predefined_options": [],
+                  "option_context": {"basic_option_default": {}},
+                  "data_search": {"searchtype": "complex", "searchparam": {
+                      "type": "explorationlocation", "request": {
+                          "operator": "and", "terms": [{
+                              "item": "tags", "value": "location_option",
+                              "equals": True, "strict": True, "istag": True,
+                              "tagvalue": SEALED}], "subparams": []}}}}]},
+    option(SEALED, "wake", "Wake the Sleeper",
+           "Add a Boyar to your Warband at no Cost. You pay for its Order as "
+           "normal, and it has no Battlekit."),
+    option(SEALED, "drain", "Drain It", "Gain 15 Vintage."),
+]
+
 FMR = [{"id": BLED_EXPLORE, "source": SRC, "tags": [], "name": "",
         "contextdata": {"option_search_viable": {}}, "options": [],
         "faction_id": [], "model_id": "md_dragoncourt_bled", "captain": False,
         "mercenary": False, "cost": 12, "cost_type": 0, "restricted_models": [],
         "warband_minimum": 1, "warband_maximum": 1}]
-
-# Retired ids: removed from the file if an earlier run of this patch added them.
-# A Sealed Crypt showed on every faction's Legendary table; the app does not
-# honour a faction lock on a whole Location. It stays in the rule text.
-RETIRED = {"explorationlocation": {f"el_hb{HB}_sealedcrypt",
-                                   f"el_hb{HB}_sealedcrypt_hb{HB}_wake",
-                                   f"el_hb{HB}_sealedcrypt_hb{HB}_drain"}}
 
 ADDITIONS = {
     "skillgroup": SKILLGROUPS,
@@ -261,11 +284,6 @@ ADDITIONS = {
 def main():
     doc = json.load(open(BASE, encoding="utf-8"))
     blocks = {b["type"]: b for b in doc["files"]}
-    for btype, ids in RETIRED.items():
-        if btype in blocks:
-            before = len(blocks[btype]["data"])
-            blocks[btype]["data"] = [o for o in blocks[btype]["data"] if o["id"] not in ids]
-            print(f"  {btype:26} -{before - len(blocks[btype]['data'])} retired")
     for btype, items in ADDITIONS.items():
         if btype not in blocks:
             blocks[btype] = {"type": btype, "data": []}
