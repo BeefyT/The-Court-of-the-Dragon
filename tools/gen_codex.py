@@ -489,9 +489,13 @@ def entry_block(mid, rel):
 
 
 ELITE = [mid for mid in ORDER["model"] if "kw_elite" in B["model"][mid]["keywords"]]
-MERCS = [r["model_id"] for r in B["factionmodelrelationship"].values() if r["mercenary"]]
+# only the faction's own rows: rows with no faction_id exist for the app's
+# Exploration results (the Survivor's Bled) and are not roster entries
+FMR = [r for r in B["factionmodelrelationship"].values()
+       if "fc_dragoncourt" in r.get("faction_id", [])]
+MERCS = [r["model_id"] for r in FMR if r["mercenary"]]
 TROOPS = [mid for mid in ORDER["model"] if mid not in ELITE and mid not in MERCS]
-RELBY = {r["model_id"]: r for r in B["factionmodelrelationship"].values()}
+RELBY = {r["model_id"]: r for r in FMR}
 
 out.append("## ELITE WARBAND ENTRIES\n")
 for mid in ELITE:

@@ -51,6 +51,8 @@ def main():
 
     # every model appears with its cost
     for rel in B["factionmodelrelationship"]:
+        if "fc_dragoncourt" not in rel.get("faction_id", []):
+            continue  # Exploration-only rows (e.g. the Survivor's Bled)
         m = next(x for x in B["model"] if x["id"] == rel["model_id"])
         sym = DUC if rel["cost_type"] == 0 else GLR
         head = f"{disp(m['name']).upper()} \u2014 {rel['cost']}{sym}"

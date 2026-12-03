@@ -170,6 +170,18 @@ Painfully earned, all of them:
   thing.
 - **Homebrew objects** use `"source": "homebrew"`, with `tags` and `contextdata`
   as `[]` when empty, and carry `"homebrew_id": 470028`.
+- **Campaign types** (shapes from the app's data snapshot,
+  github.com/Bob-The-Seagull-King/trenchcompaniondatasnapshot): `patron` +
+  `patronrelationship` (id = the patron's id, `faction_id` = who may pick it),
+  `skill` (a patron's Skills have `skill_group: [<patron id>]`), and
+  `explorationlocation`. An option on an existing Location is its own entry
+  tagged `location_option: <location id>`, limited to a faction with
+  `contextdata.validate_location`. Only Locations whose app entry carries
+  `location_rule_option` show options. The app's injury table is shared by every
+  faction, so the Grave-Soil Table stays as rule text.
+- **Exploration-only model rows** (the Survivor's Bled) are
+  `factionmodelrelationship` rows with an empty `faction_id`; `gen_codex.py` and
+  `check.py` skip them.
 - **Numeric keywords are bound through `contextdata`**, not keyword strings:
   `blast_mod`, `injury_dice_mod`, `cleave_mod`, `automatic_mod`, `plus_dice`,
   `injury_flat_mod`, `regenerate_mod`, `upgrade_stat`. Text-only rules become a

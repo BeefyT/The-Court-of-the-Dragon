@@ -1,0 +1,246 @@
+#!/usr/bin/env python3
+"""patch_app_campaign.py [BASE.json] [OUT.json]
+
+Puts the v0.12 campaign rules into Trench Companion's own campaign data types,
+so they show in the app's campaign section rather than only as faction-rule
+text. Shapes follow the app's data snapshot
+(github.com/Bob-The-Seagull-King/trenchcompaniondatasnapshot):
+
+  patron + patronrelationship   the three Elders, available to the Court only
+  skill (skill_group = patron)  each Elder's Bloodline Skill Table + its star
+  explorationlocation           Court-only options on existing Locations, and
+                                A Sealed Crypt (Legendary 28)
+  factionmodelrelationship      the Bled the Survivor Location adds
+
+Rules that have no app type stay as text in the Long Hunger faction rule: the
+Grave-Soil Table (the app's injury table is shared by every faction), Thirst,
+Vintage, the Embrace, and Locations whose app entry has no options list.
+
+Re-running is safe: entries are matched by id and replaced."""
+import json, os, sys
+
+HB = 470028
+SRC = "homebrew"
+FC = "fc_dragoncourt"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DEF = os.path.join(ROOT, "data", "CourtOfTheDragon-TrenchCompanion.json")
+BASE = sys.argv[1] if len(sys.argv) > 1 else DEF
+OUT = sys.argv[2] if len(sys.argv) > 2 else DEF
+
+
+def D(*p, t="default"):
+    return [{"tags": {"desc_type": t}, "content": x} for x in p]
+
+
+COURT_ONLY = {"validate_location": {"allowed": [{"type": "faction", "value": [FC]}]}}
+
+
+# ---------------------------------------------------------------- patrons
+PATRON_NOTE = ("Court of the Dragon only. Each ELITE vampire's Patron is the "
+               "Elder it pledged to; the Warband's Patron is the Voivode's Elder. "
+               "A Patron Skill result lets a vampire choose any Skill of its "
+               "pledged Elder except the Elder's Gift. From its 4th Advancement "
+               "onward, a vampire may learn its own Elder's Gift instead of "
+               "making an Advancement Roll.")
+
+
+def patron(slug, name, url, lore):
+    return {"id": f"pt_hb{HB}_{slug}", "name": name, "source": SRC,
+            "tags": {"url_custom": url, "homebrew_id": HB}, "contextdata": {},
+            "description": D(lore, PATRON_NOTE, t="paragraph")}
+
+
+PATRONS = [
+    patron("mara", "Mara, the Red Famine", "mara-the-red-famine",
+           "The eldest and hungriest of the three Elders sleeping beneath "
+           "Castle Dracula. Her blood is appetite; it grows by killing and "
+           "drinking, and it pays the whole Court back."),
+    patron("negruvoda", "Negru Voda, the Throne of Thorns", "negru-voda-the-throne-of-thorns",
+           "The Black Voivode who ruled these mountains first. His blood is "
+           "rulership; it grows by holding the leash."),
+    patron("cazimir", "Cazimir, the Hundred-Graved", "cazimir-the-hundred-graved",
+           "Buried a hundred times, risen from every grave. His blood is the "
+           "curse that will not let the body rest; it grows by refusing to die."),
+]
+PATRON_RELS = [{"id": p["id"], "tags": [], "faction_id": [FC]} for p in PATRONS]
+
+
+# ---------------------------------------------------------------- skills
+def skill(slug, elder, name, roll, text, ctx=None, gift=False):
+    pid = f"pt_hb{HB}_{elder}"
+    desc = [f"Bloodline Skill Table: {roll}." if roll else
+            "Elder's Gift: may be learned instead of an Advancement Roll from "
+            "the model's 4th Advancement onward. Not available from a Patron "
+            "Skill result.", text]
+    return {"id": f"sk_hb{HB}_{slug}", "name": name + (" (Elder's Gift)" if gift else ""),
+            "source": SRC, "tags": {"trait": True, "homebrew_id": HB},
+            "contextdata": ctx or {}, "description": D(*desc), "options": [],
+            "skill_group": [pid]}
+
+
+SKILLS = [
+    # Mara
+    skill("bloodinthewater", "mara", "Blood in the Water", "3-4",
+          "Add 2\" to this model's Movement when it takes a Charge ACTION against "
+          "a model with 1 or more BLOOD MARKERS."),
+    skill("satethekill", "mara", "Sate the Kill", "5-6",
+          "When this model takes an enemy Out of Action with a Melee Attack, it "
+          "gains 1 Sated (no action, no roll)."),
+    skill("bloodscent", "mara", "Bloodscent", "7",
+          "This model's Feed ACTION may target a model within 2\" instead of 1\"."),
+    skill("sharedfeast", "mara", "Shared Feast", "8-9",
+          "Whenever this model gains Sated from a Feed ACTION or from Sate the "
+          "Kill, one friendly VAMPIRE within 6\" also gains 1 Sated. Once per "
+          "Activation."),
+    skill("bottomless", "mara", "Bottomless", "10-11",
+          "This model can hold up to 8 Sated instead of 6. At 7-8 Sated it is "
+          "Blood-Crazed."),
+    skill("theredfamine", "mara", "The Red Famine", None,
+          "While Ascended, this model's Melee Attacks gain +1 INJURY DICE "
+          "against any model carrying 1 or more BLOOD MARKERS.", gift=True),
+    # Negru Voda
+    skill("witheringgaze", "negruvoda", "Withering Gaze", "3-4",
+          "At the end of this model's Activation, choose 1 enemy model within 8\" "
+          "and in Line of Sight. That model adds -1 DICE to its next Success Roll."),
+    skill("seatofcommand", "negruvoda", "Seat of Command", "5-6",
+          "This model gains the DOMINION keyword.",
+          ctx={"keyword_add": {"value": ["kw_dominion"]}}),
+    skill("voiceofthevoivode", "negruvoda", "Voice of the Voivode", "7",
+          "While this model is on the battlefield and not Down, add +1 DICE to "
+          "your Warband's Morale Checks."),
+    skill("thedrivenhunt", "negruvoda", "The Driven Hunt", "8-9",
+          "Friendly Blood-Crazed models within 6\" of this model add +1 DICE to "
+          "their Melee Attacks."),
+    skill("greaterdread", "negruvoda", "Greater Dread", "10-11",
+          "Enemy models within 3\" of this model treat all their Success Rolls as "
+          "Risky Success Rolls. This does not apply to Morale Checks."),
+    skill("thethroneofthorns", "negruvoda", "The Throne of Thorns", None,
+          "Enemies treat the area within 6\" of this model as Difficult terrain, "
+          "and while this model is on the battlefield and not Down, your Warband "
+          "ignores the Shaken rule.", gift=True),
+    # Cazimir
+    skill("burieddeep", "cazimir", "Buried Deep", "3-4",
+          "In the Trauma Step, make two D66 rolls on the Grave-Soil Table for this "
+          "model and choose which result to use."),
+    skill("knitthewound", "cazimir", "Knit the Wound", "5-6",
+          "This model's REGENERATE value rises by 1, to a maximum of REGENERATE (3)."),
+    skill("risefromthemire", "cazimir", "Rise from the Mire", "7",
+          "The first time this model is taken Down each game, it immediately "
+          "stands and may move 3\". This does not trigger on a Grave-Law reform."),
+    skill("unquietbody", "cazimir", "Unquiet Body", "8-9",
+          "This model gains TOUGH. A model that already has TOUGH re-rolls this "
+          "result.", ctx={"keyword_add": {"value": ["kw_tough"]}}),
+    skill("gravechill", "cazimir", "Grave-Chill", "10-11",
+          "The first BLOOD MARKER that would be placed on this model each Turn is "
+          "not placed."),
+    skill("thehundredgraves", "cazimir", "The Hundred Graves", None,
+          "The first time this model would be taken Out of Action each game, it is "
+          "instead removed and reforms at a friendly board edge at the start of "
+          "your next Turn with 2 Sated. This does not trigger if the wound was "
+          "caused by a FIRE or BLESSED attack.", gift=True),
+]
+
+
+# ---------------------------------------------------------------- exploration
+def option(base, slug, name, text, ctx=None):
+    c = dict(COURT_ONLY)
+    c.update(ctx or {})
+    return {"id": f"{base}_hb{HB}_{slug}", "name": name, "source": SRC,
+            "tags": {"location_option": base, "homebrew_id": HB},
+            "contextdata": c, "description": D(text), "options": []}
+
+
+BLED_EXPLORE = "rel_dragoncourt_fc_md_bled_explore"
+SEALED = f"el_hb{HB}_sealedcrypt"
+
+LOCATIONS = [
+    option("el_moonshinestash", "cellarit", "Cellar It (Court of the Dragon)",
+           "Gain 3 Vintage."),
+    option("el_survivor", "bled", "Bled (Court of the Dragon)",
+           "Add a Bled with no Battlekit to your Warband.",
+           {"gain_new_model_from_list": {"count": 1, "id": [BLED_EXPLORE]}}),
+    option("el_survivor", "drainthem", "Drain Them (Court of the Dragon)",
+           "Gain 2 Vintage instead of adding a model."),
+    option("el_snipersnest", "veinseeker", "Court of the Dragon",
+           "Add a Vein-Seeker Rifle to your Arsenal. If you cannot take it, gain "
+           "its Cost in ducats instead.",
+           {"gain_all_from_list": {"obey_faction": True, "obey_restriction": True,
+                                   "alternate_value": True,
+                                   "id": ["rel_dragoncourt_fc_eq_dc_veinseekerrifle"]}}),
+    option("el_esotericlibrary", "study", "Study Esoteric Library (Court of the Dragon)",
+           "At the start of each game, after deployment, you can pick 1 model "
+           "(friend or foe). Place 1 BLOOD MARKER next to the model that you pick.",
+           {"add_as_modifier": {}, "add_to_warband": {}}),
+    option("el_esotericlibrary", "scholomancehand", "The Scholomance Hand",
+           "In the next Quartermaster Step, one ELITE vampire may buy another "
+           "Elder's Elder Blood gift at its normal Cost. It gains 1 Thirst Marker."),
+    option("el_skullofasaint", "hellskull", "Hell Skull (Court of the Dragon)",
+           "The skull screams as you mount it on a pole to mock God and paint it "
+           "with blasphemous names. Add a Screaming Skull to your Warband's "
+           "Arsenal.",
+           {"gain_all_from_list": {"id": ["rel_fc_eq_hellskull"]}}),
+    option("el_skullofasaint", "groundintogravesoil", "Ground into the Grave-Soil",
+           "One vampire's REGENERATE rises by 1 (maximum 3), and it loses "
+           "Consecrated Wound if it has it."),
+    {"id": SEALED, "name": "A Sealed Crypt", "source": SRC,
+     "tags": {"exploration_table": "et_legendarylocations", "homebrew_id": HB},
+     "contextdata": {"location_rule_option": {}, **COURT_ONLY},
+     "description": D("Court of the Dragon only. A lesser tomb of the Order, its "
+                      "sleeper still waiting. Choose one of the following options:"),
+     "location_value": 28,
+     "options": [{"ref_id": f"ot_hb{HB}_sealedcrypt", "name": "", "tags": {"base_loc": True},
+                  "description": [], "category": "type", "type": "text", "single": True,
+                  "strictness": "strict", "predefined_options": [],
+                  "option_context": {"basic_option_default": {}},
+                  "data_search": {"searchtype": "complex", "searchparam": {
+                      "type": "explorationlocation", "request": {
+                          "operator": "and", "terms": [{
+                              "item": "tags", "value": "location_option",
+                              "equals": True, "strict": True, "istag": True,
+                              "tagvalue": SEALED}], "subparams": []}}}}]},
+    option(SEALED, "wake", "Wake the Sleeper",
+           "Add a Boyar to your Warband at no Cost. You pay for its Order as "
+           "normal, and it has no Battlekit."),
+    option(SEALED, "drain", "Drain It", "Gain 15 Vintage."),
+]
+
+FMR = [{"id": BLED_EXPLORE, "source": SRC, "tags": [], "name": "",
+        "contextdata": {"option_search_viable": {}}, "options": [],
+        "faction_id": [], "model_id": "md_dragoncourt_bled", "captain": False,
+        "mercenary": False, "cost": 12, "cost_type": 0, "restricted_models": [],
+        "warband_minimum": 1, "warband_maximum": 1}]
+
+ADDITIONS = {
+    "patron": PATRONS,
+    "patronrelationship": PATRON_RELS,
+    "skill": SKILLS,
+    "explorationlocation": LOCATIONS,
+    "factionmodelrelationship": FMR,
+}
+
+
+def main():
+    doc = json.load(open(BASE, encoding="utf-8"))
+    blocks = {b["type"]: b for b in doc["files"]}
+    for btype, items in ADDITIONS.items():
+        if btype not in blocks:
+            blocks[btype] = {"type": btype, "data": []}
+            doc["files"].append(blocks[btype])
+        data = blocks[btype]["data"]
+        index = {o["id"]: n for n, o in enumerate(data)}
+        added = replaced = 0
+        for obj in items:
+            if obj["id"] in index:
+                data[index[obj["id"]]] = obj
+                replaced += 1
+            else:
+                data.append(obj)
+                added += 1
+        print(f"  {btype:26} +{added} added, {replaced} replaced, {len(data)} total")
+    json.dump(doc, open(OUT, "w", encoding="utf-8", newline="\n"),
+              indent=2, ensure_ascii=False)
+    print("out:", OUT)
+
+
+if __name__ == "__main__":
+    main()

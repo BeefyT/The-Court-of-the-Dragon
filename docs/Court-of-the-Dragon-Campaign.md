@@ -1,7 +1,7 @@
 # THE COURT OF THE DRAGON
 ### Campaign Play — The Long Hunger
 
-*Campaign v0.6 · Rules v0.12. Everything a Court of the Dragon player needs for a Trench Crusade campaign: the Campaign Phase rules, the Grave-Soil Table, the Exploration rulings and the Bloodline Skill Tables. It has not yet been played through a full campaign; the rates flagged in the design notes are dials.*
+*Campaign v0.6 · Rules v0.12.1. Everything a Court of the Dragon player needs for a Trench Crusade campaign: the Campaign Phase rules, the Grave-Soil Table, the Exploration rulings and the Bloodline Skill Tables. It has not yet been played through a full campaign; the rates flagged in the design notes are dials.*
 
 ---
 ## CAMPAIGN PLAY — THE LONG HUNGER
