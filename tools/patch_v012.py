@@ -99,9 +99,13 @@ LONG_HUNGER = D(
 BLED_DESC = D("The Bled may take one of the following: a Knife, a Trench Club, "
               "or a Polearm (the pitchfork). It may take no other Battlekit.",
               t="default")
-BLED_RESTRICT = {"model_equipment_restriction": {"removed": [
-    {"category": c, "res_type": "all", "value": ""}
-    for c in ["equipment", "ranged", "grenade", "armour", "shield"]]}}
+# Same shape as the official Brazen Bull: "removed" closes whole categories,
+# "required" names the only items allowed in a category.
+BLED_RESTRICT = {"model_equipment_restriction": {
+    "removed": [{"category": c, "res_type": "all", "value": ""}
+                for c in ["equipment", "ranged", "grenade", "armour", "shield"]],
+    "required": [{"category": "melee", "res_type": "id", "value": e}
+                 for e in ["eq_knifedagger", "eq_trenchclub", "eq_trenchpolearm"]]}}
 
 VERSION_OLD = "Rules v0.11."
 VERSION_NEW = "Rules v0.12."
@@ -118,7 +122,10 @@ def main():
     bled = B["model"]["md_dragoncourt_bled"]
     bled["description"] = BLED_DESC
     bled["contextdata"] = BLED_RESTRICT
-    report.append("Bled: Battlekit opened to Knife / Trench Club / Polearm")
+    # stats.potential: 0 normal, 1 Limited Potential, 2 cannot be Promoted.
+    # The Embrace needs the Bled to be Promotable.
+    bled["stats"]["potential"] = 0
+    report.append("Bled: Knife / Trench Club / Polearm only; can be Promoted")
 
     bumped = 0
     for blk in doc["description"]:

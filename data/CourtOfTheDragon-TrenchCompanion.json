@@ -2132,6 +2132,23 @@
                   "res_type": "all",
                   "value": ""
                 }
+              ],
+              "required": [
+                {
+                  "category": "melee",
+                  "res_type": "id",
+                  "value": "eq_knifedagger"
+                },
+                {
+                  "category": "melee",
+                  "res_type": "id",
+                  "value": "eq_trenchclub"
+                },
+                {
+                  "category": "melee",
+                  "res_type": "id",
+                  "value": "eq_trenchpolearm"
+                }
               ]
             }
           },
@@ -2161,7 +2178,7 @@
             ],
             "armour": 0,
             "movetype": 0,
-            "potential": 2
+            "potential": 0
           },
           "keywords": [
             "kw_dragoncourt"
@@ -6650,17 +6667,7 @@
             "homebrew_id": 470028
           },
           "contextdata": {
-            "location_rule_option": {},
-            "validate_location": {
-              "allowed": [
-                {
-                  "type": "faction",
-                  "value": [
-                    "fc_dragoncourt"
-                  ]
-                }
-              ]
-            }
+            "location_rule_option": {}
           },
           "description": [
             {

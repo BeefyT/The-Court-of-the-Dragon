@@ -243,7 +243,9 @@ SEALED = f"el_hb{HB}_sealedcrypt"
 LOCATIONS += [
     {"id": SEALED, "name": "A Sealed Crypt (Court of the Dragon)", "source": SRC,
      "tags": {"exploration_table": "et_legendarylocations", "homebrew_id": HB},
-     "contextdata": {"location_rule_option": {}, **COURT_ONLY},
+     # no faction lock on the Location itself: no official Location has one,
+     # and the app hid it from everyone. Its options carry the lock instead.
+     "contextdata": {"location_rule_option": {}},
      "description": D("Court of the Dragon only. A lesser tomb of the Order, its "
                       "sleeper still waiting. Choose one of the following options. "
                       "Any other Warband discovers nothing on this roll, as the "
