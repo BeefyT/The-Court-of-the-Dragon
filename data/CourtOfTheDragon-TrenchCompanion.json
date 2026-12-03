@@ -13,7 +13,7 @@
       "tags": {
         "desc_type": "paragraph"
       },
-      "content": "Rules v0.12.1. Free community content, requires the Trench Crusade rulebook. Original IP by Well Done Minis."
+      "content": "Rules v0.12.2.2. Free community content, requires the Trench Crusade rulebook. Original IP by Well Done Minis."
     }
   ],
   "files": [
@@ -477,7 +477,7 @@
               "tags": {
                 "desc_type": "paragraph"
               },
-              "content": "The Feed ACTION: a model with the FEED keyword may take a Feed ACTION against an enemy model, or a friendly non-VAMPIRE model, within 1\" that has no BLESSING MARKERS and does not have the ARTIFICIAL keyword, then take a Risky Success Roll. On a Success, place 1 BLOOD MARKER on that model and the feeding model gains 1 SATED MARKER. Feed is a Risky action - a failure ends the Activation - so it is usually taken last."
+              "content": "The Feed ACTION: a model with the FEED keyword may take a Feed ACTION against an enemy model, or a friendly non-VAMPIRE model, within 1\" that has no BLESSING MARKERS and does not have the ARTIFICIAL keyword, then take a Risky Success Roll. On a Success, place 1 BLOOD MARKER on that model and the feeding model gains 1 SATED MARKER. Feed is a Risky action - a failure ends the Activation - so it is usually taken last. The exception is a friendly Bled, which offers the vein and needs no roll (see the Bled's Offer the Vein)."
             }
           ],
           "source": "homebrew",
@@ -1622,7 +1622,7 @@
               "tags": {
                 "desc_type": "default"
               },
-              "content": "Once per Activation, a friendly VAMPIRE within 1\" of a friendly Bled may take a Feed ACTION targeting it, adding +1 DICE to the Risky Success Roll. On a Success or Critical Success, place the BLOOD MARKER and the vampire gains its Sated as normal; then make an Injury Roll against the Bled, which may take it Out of Action. On a Failure, the Bled suffers no Injury Roll and the vampire's Activation ends as normal."
+              "content": "Once per Activation, a friendly VAMPIRE with the FEED keyword within 1\" of a friendly Bled may take a Feed ACTION targeting it without taking a Success Roll: the Bled is offering. Place the BLOOD MARKER on the Bled and the vampire gains its Sated as normal; then make an Injury Roll against the Bled, which may take it Out of Action."
             }
           ],
           "options": []
@@ -1718,44 +1718,6 @@
                 "desc_type": "paragraph"
               },
               "content": "Take a Risky Success Roll. On a Failure the Calusar's Activation ends. On a Success or Critical Success, remove 2 Sated from a friendly VAMPIRE within 3\"."
-            }
-          ],
-          "options": []
-        },
-        {
-          "id": "ab_dc_therainbook",
-          "name": "The Rain-Book (ACTION)",
-          "source": "homebrew",
-          "tags": {
-            "trait": true,
-            "homebrew_id": 470028
-          },
-          "contextdata": [],
-          "description": [
-            {
-              "tags": {
-                "desc_type": "paragraph"
-              },
-              "content": "Take a Risky Success Roll. On a Failure the Solomonar's Activation ends. On a Success pick one of the following; on a Critical Success pick one or both. The effect lasts until the start of his next Activation. Hail: -1 DICE to all Ranged Attacks made by any model. Mountain Fog: no model may be targeted by a Ranged Attack made from more than 12\" away."
-            }
-          ],
-          "options": []
-        },
-        {
-          "id": "ab_dc_mistofthepasses",
-          "name": "Mist of the Passes",
-          "source": "homebrew",
-          "tags": {
-            "trait": true,
-            "homebrew_id": 470028
-          },
-          "contextdata": [],
-          "description": [
-            {
-              "tags": {
-                "desc_type": "paragraph"
-              },
-              "content": "-1 DICE to Ranged Attacks that target the Solomonar."
             }
           ],
           "options": []
@@ -2491,7 +2453,7 @@
             "base": [
               25
             ],
-            "armour": -1,
+            "armour": 0,
             "movetype": 0,
             "potential": 0
           },
@@ -2581,84 +2543,6 @@
             "ab_dc_thecircle",
             "ab_dc_unmoved",
             "ab_dc_thedance",
-            "ab_dc_mercpotential"
-          ]
-        },
-        {
-          "id": "md_dragoncourt_solomonar",
-          "name": "The Solomonar",
-          "source": "homebrew",
-          "tags": [],
-          "contextdata": {
-            "model_equipment_restriction": {
-              "removed": [
-                {
-                  "category": "equipment",
-                  "res_type": "all",
-                  "value": ""
-                },
-                {
-                  "category": "melee",
-                  "res_type": "all",
-                  "value": ""
-                },
-                {
-                  "category": "ranged",
-                  "res_type": "all",
-                  "value": ""
-                },
-                {
-                  "category": "grenade",
-                  "res_type": "all",
-                  "value": ""
-                },
-                {
-                  "category": "armour",
-                  "res_type": "all",
-                  "value": ""
-                },
-                {
-                  "category": "shield",
-                  "res_type": "all",
-                  "value": ""
-                }
-              ]
-            }
-          },
-          "description": [
-            {
-              "tags": {
-                "desc_type": "default"
-              },
-              "content": "The Solomonar has a Polearm - an iron-shod weather-staff."
-            }
-          ],
-          "lore": [
-            {
-              "tags": {
-                "desc_type": "italic"
-              },
-              "content": "Ten scholars enter the Scholomance; nine walk out. He paid, and owes nothing to anyone since."
-            }
-          ],
-          "team": "none",
-          "stats": {
-            "movement": 6,
-            "melee": 0,
-            "ranged": 1,
-            "base": [
-              32
-            ],
-            "armour": 0,
-            "movetype": 0,
-            "potential": 0
-          },
-          "keywords": [
-            "kw_negate"
-          ],
-          "abilities": [
-            "ab_dc_therainbook",
-            "ab_dc_mistofthepasses",
             "ab_dc_mercpotential"
           ]
         },
@@ -2978,27 +2862,6 @@
           "captain": false,
           "mercenary": true,
           "cost": 2,
-          "cost_type": 1,
-          "restricted_models": [],
-          "warband_minimum": 0,
-          "warband_maximum": 1
-        },
-        {
-          "id": "rel_dragoncourt_fc_md_dragoncourt_solomonar",
-          "source": "homebrew",
-          "tags": [],
-          "name": "",
-          "contextdata": {
-            "option_search_viable": []
-          },
-          "options": [],
-          "faction_id": [
-            "fc_dragoncourt"
-          ],
-          "model_id": "md_dragoncourt_solomonar",
-          "captain": false,
-          "mercenary": true,
-          "cost": 3,
           "cost_type": 1,
           "restricted_models": [],
           "warband_minimum": 0,
@@ -5030,6 +4893,34 @@
           ],
           "modifiers": [],
           "abilities": []
+        },
+        {
+          "id": "eq_dc_rainbook",
+          "name": "The Rain-Book",
+          "source": "homebrew",
+          "tags": {
+            "trait": true,
+            "homebrew_id": 470028
+          },
+          "category": "equipment",
+          "distance": null,
+          "stats": [],
+          "contextdata": [],
+          "description": [
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "GLORY ITEM. HELD, Limit 1. Ten scholars enter the Scholomance; nine walk out. The tenth left his book behind, and the weather in it still answers. Read the Weather ACTION: take a Risky Success Roll. On a Failure the model's Activation ends. On a Success pick one of the following; on a Critical Success pick one or both. Each lasts until the start of the bearer's next Activation. Hail: -1 DICE to all Ranged Attacks made by any model. Mountain Fog: no model may be targeted by a Ranged Attack made from more than 12\" away."
+            }
+          ],
+          "lore": [],
+          "options": [],
+          "keywords": [
+            "kw_held"
+          ],
+          "modifiers": [],
+          "abilities": []
         }
       ]
     },
@@ -5959,6 +5850,20 @@
           "cost": 6,
           "costtype": 1,
           "limit": 1
+        },
+        {
+          "id": "rel_dragoncourt_fc_eq_dc_rainbook",
+          "source": "homebrew",
+          "tags": [],
+          "name": "The Rain-Book",
+          "contextdata": [],
+          "faction_id": [
+            "fc_dragoncourt"
+          ],
+          "equipment_id": "eq_dc_rainbook",
+          "cost": 3,
+          "costtype": 1,
+          "limit": 1
         }
       ]
     },
@@ -6026,21 +5931,6 @@
           "mandatory_equipment": [
             "eq_trenchclub",
             "eq_swordaxe"
-          ],
-          "removable": false
-        },
-        {
-          "id": "rel_dragoncourt_md_eq_solomonar",
-          "source": "homebrew",
-          "tags": [],
-          "name": "Weather-Staff",
-          "contextdata": [],
-          "options": [],
-          "model_id": [
-            "md_dragoncourt_solomonar"
-          ],
-          "mandatory_equipment": [
-            "eq_trenchpolearm"
           ],
           "removable": false
         }

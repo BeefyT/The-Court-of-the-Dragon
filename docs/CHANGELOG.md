@@ -5,6 +5,29 @@
 
 ---
 
+## v0.12.2 — Fifth Playtest
+
+From a tester's game (Vein-Wife, Priculici, and a Voivode lost in one round). The game stacked the Court's worst case: a Blessed opponent, a scenario that switched off healing inside the ichor pools, and very hot dice. Changes are limited to what the game showed independently of that.
+
+### Fixed
+
+- **The Vein-Wife** played at Armour −2: her profile had −1 and her fixed Standard Armour added another −1. Her profile Armour is now 0, so she sits at −1 as intended.
+
+### Changed
+
+- **The Solomonar is retired.** His **Rain-Book** is now a Court Glory Item (**3☼, HELD, Limit 1**), with the same Hail and Mountain Fog effects on a Risky ACTION. A Blood-Crazed carrier cannot take the ACTION. Court Mercenaries are now three: the Vein-Wife, the Călușar and the Priculici.
+- **Offer the Vein** no longer takes a Success Roll. Drinking from your own Bled simply happens: place the BLOOD MARKER, gain the Sated, then make the Injury Roll against the Bled. Feeding on any other model is still a Risky ACTION, and the Feed rule now says so.
+
+### Feedback recorded, not acted on
+
+- **Voivode:** −1 DICE to Melee, or Movement 6" (Ascended 8"). Not changed: he has been nerfed twice already, and one game where he died in a round is not evidence he is overtuned. If a nerf is ever needed, take the Movement option.
+- **An enemy that would place BLOOD MARKERS may remove SATED MARKERS instead.** Rejected: it lets the opponent spend the faction's own fuel, the failure that sank the Order of St. Lazarus's infection markers, and it erases the line between Blood Markers (weakness) and Sated (strength).
+- **The Betrayed Church as +1 DICE to hit instead of +1 INJURY DICE.** Held: the Faithful matchup is meant to be the hardest, and Unhallowed Flesh (which cancels this exact bonus) and the Draconist Collar are its answers. Revisit with Unhallowed Flesh if more Faithful games end in wipes.
+
+`tools/patch_v0122.py` applies the changes.
+
+---
+
 ## v0.12.1 — Campaign Rules in Trench Companion
 
 No rules change. The v0.12 campaign rules now use Trench Companion's own campaign data, so they appear in the app's campaign section instead of only as faction-rule text.
