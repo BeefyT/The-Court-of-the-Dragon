@@ -5,6 +5,48 @@
 
 ---
 
+## v0.12 — The Long Hunger, Campaign v0.6
+
+A full pass on campaign play, prompted by a player asking to run the Court over several games. Compared against the official campaign rules, v0.5 had rules holes, a nine-skill advancement ceiling, and a Trauma Step with no roll in it. Nothing in this release changes a one-off game except the Bled's Battlekit.
+
+### Changed — Advancement: the Bloodlines become Skill Tables
+
+- **The Elders are Patrons.** Each ELITE vampire's Patron is the Elder it pledged to; the Warband's Patron (for Patron's Visit) is the Voivode's Elder. Non-vampire ELITE re-roll Patron Skill results.
+- **Court ELITE vampires roll on the standard Skill Tables again**, and their pledged Elder's **Bloodline Skill Table** is an additional table they may pick. The tables are 2D6 with banded results: five skills per Elder, Elder's Choice on 2 and 12. This replaces *choose, don't roll* and the three-rung ladders.
+- **The Elder's Gift.** The ★ is no longer a roll result: from its 4th Advancement onward, a vampire may learn its own Elder's ★ instead of rolling.
+- **Foreign blood.** A vampire may roll another Elder's table; learning a skill from it costs 1 Thirst Marker.
+- **Skills.** All nine former rungs are kept. Shared Feast and The Driven Hunt no longer need another rung first. Knit the Wound caps at REGENERATE (3). Returning from the pre-v0.7 lists: Bloodscent, Voice of the Voivode, Withering Gaze, Greater Dread, Unquiet Body, Grave-Chill. New: Blood in the Water, Bottomless (the Sated-cap half of the old Red Famine), Buried Deep.
+- **Elder Blood** may now be bought whenever a model pledges, not only at Warband creation, so Promoted and Embraced models can take it.
+
+### Changed — Trauma: the Grave-Soil Table
+
+- ELITE vampires roll **D66 on the Grave-Soil Table**, which mirrors the official Trauma Table slot for slot. Results 13–35 give 1 Thirst Marker where others take a Battle Scar. v0.5's automatic 1 Thirst per Out of Action is gone.
+- New results: **Lost to the Hunger** (11, in place of Dead), **Staked** (12, a ransomable Captured), **Blood-Price** (32), **Fattened** (64). The injuries that took a limb or a body part are replaced with ones a vampire cannot regrow: **Consecrated Wound** (14), **The Counting** (26), **Sluggish Blood** (31), **Thin Blood** (34); Lost an Eye becomes **Sun-Blind**.
+- Quenching removes Thirst but not its injury. 'Tis But a Scratch, War-Luck and Buried Deep interact with the table.
+- **The Hunger Gives:** a vampire deploys with 1 Sated per Thirst Marker, to a maximum of 2 (not the Voivode).
+
+### Added
+
+- **The Embrace.** A Promoted Bled may be turned into a Boyar for 50👑 plus an Order. It keeps its Experience and begins with 1 Thirst.
+- **Bled Battlekit:** one of Knife, Trench Club or Polearm.
+- **Exploration rulings** for every faction-keyed Location, and seven Court options on the Legendary table, including a new Court-only result on 28, **A Sealed Crypt**.
+- **Grave-Robbers:** a repeat Location yields 2 Vintage.
+- **Hunted by Both Sides:** an enemy that takes a Court ELITE vampire Out of Action gains +1☼.
+- **Promotions:** the Strix cannot be Promoted; a Promoted Shrike or Leech pledges when Promoted, and a Lost Promoted Shrike reverts to a standard Shrike.
+
+### Tooling
+
+- `docs/Court-of-the-Dragon-Campaign.md` is now **generated** by `gen_codex.py` from the same text as the codex's campaign section, so the two cannot disagree. CI commits it with the codex.
+- The Grave-Soil and Exploration tables are prose constants in the generator, as the Bloodlines already were.
+- `tools/patch_v012.py` applies the JSON changes.
+
+### Planned for v0.13
+
+- **Wake the Elders:** Vintage offered to an Elder until it Stirs, unlocking that Elder's **Emissary** as a Mercenary (Mara's Hunger-Hag, Negru Vodă's Thorn-Knight, Cazimir's Revenant). Until then, Laid Before the Elders (Legendary 16) gives 10 Vintage.
+- The Throne of Thorns redesign is still held.
+
+---
+
 ## v0.11 — Fourth Playtest: Glory Repricing & Rules Fixes
 
 ### Changed — Glory Items and Mercenaries repriced

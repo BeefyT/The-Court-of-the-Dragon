@@ -33,13 +33,14 @@ data/
   CourtOfTheDragon-TrenchCompanion.json   source of truth; the app import file
   core-keywords.json                      id -> display-name map for core keywords
 tools/
-  gen_codex.py    JSON -> docs/Court-of-the-Dragon-Codex.md
-  patch_court.py  additive merge of new content into the JSON
+  gen_codex.py    JSON -> docs/Court-of-the-Dragon-Codex.md and -Campaign.md
+  patch_court.py  additive merge of new content into the JSON (v0.10)
+  patch_v012.py   v0.12 campaign rewrite, Bled Battlekit, version bump
   mkpdf.py        markdown -> PDF (WeasyPrint)
 docs/
   Court-of-the-Dragon-Codex.md    GENERATED - do not hand-edit
   CHANGELOG.md                    hand-written
-  Court-of-the-Dragon-Campaign.md The Long Hunger, with design commentary
+  Court-of-the-Dragon-Campaign.md GENERATED - The Long Hunger supplement, with design notes
   archive/                        superseded docs, kept for their reasoning
 dist/
   *.pdf                           GENERATED

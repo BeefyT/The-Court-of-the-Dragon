@@ -79,57 +79,86 @@ The Court may not take FIRE weapons, and no Court model may wear Machine Armour 
 
 The Court's power flows from three Elders sleeping in the crypts beneath Castle Dracula — the things the Voivode himself first drank from.
 
-**Pledge.** At Warband creation, each **ELITE** vampire pledges to **one** Elder as its origin blood. This is per-model: a Warband may field a Mara Voivode beside a Cazimir Boyar. Origin blood is fixed and never changes. Pledging grants access to that Elder's **Elder Blood** purchase.
+**Pledge.** Each **ELITE** vampire pledges to **one** Elder as its origin blood when it is recruited, or when it becomes ELITE during a campaign. This is per-model: a Warband may field a Mara Voivode beside a Cazimir Boyar. Origin blood is fixed and never changes.
 
-**Elder Blood** — bought with ducats at Warband creation. A vampire may take **1** Elder Blood gift, from its pledged Elder only.
+**Elder Blood** — bought with ducats when the model pledges. A vampire may take **1** Elder Blood gift, from its pledged Elder only. In one-off games, the pledge and its Elder Blood gift are all the Bloodlines do.
 
-**Bloodline Ladders** — earned in campaign. Every Elder has a three-rung ladder. An ELITE vampire may climb **any** Elder's ladder, not only its pledged one — power pulls the blood. Each ladder is climbed **bottom-up**: a rung may be taken only if the rung below it on that ladder is already held.
+**Patron.** In a campaign, each ELITE vampire's Patron is the Elder it pledged to.
 
-**Advancement — choose, don't roll.** When a Court ELITE vampire would make an Advancement Roll, it does not roll on the standard Skill Tables. Instead, choose any one Bloodline rung the model is currently eligible for and the model learns it.
+**Bloodline Skill Tables** — campaign only. When a Court ELITE vampire makes an Advancement Roll, it picks two tables and rolls 2D6 on each as normal; its pledged Elder's Bloodline Skill Table is an additional table it may pick.
+
+- **Patron Skill and Elder's Choice results:** choose any skill on its pledged Elder's table except the ★.
+- **The Elder's Gift (★).** From its 4th Advancement onward, when the vampire would make an Advancement Roll, it may instead learn its pledged Elder's ★ skill. Every Advancement counts, whichever tables it was rolled on. A vampire can only ever learn its own Elder's ★.
+- **Foreign blood.** It may pick another Elder's table instead of its own. If it learns a skill from that table, it gains 1 Thirst Marker — power pulls the blood, and the blood takes its share.
+- **Duplicates** follow the standard rule: a skill it already has becomes the next lowest skill it does not have, otherwise the next highest. Elder's Choice entries are skipped.
 
 ---
 
 ### MARA, THE RED FAMINE
 
-*The eldest and hungriest. Her blood is appetite; it climbs by killing and drinking, and it pays the whole Court back.*
+*The eldest and hungriest. Her blood is appetite; it grows by killing and drinking, and it pays the whole Court back.*
 
 **Elder Blood**
 
 - **Glutton for Blood** *(25👑)* — its Feed ACTION grants 2 Sated instead of 1.
 
-**Ladder**
+**Bloodline Skill Table**
 
-1. **Sate the Kill** — when this model takes an enemy Out of Action with a Melee Attack, it gains 1 Sated (no action, no roll).
-2. **Shared Feast** *(needs Sate the Kill)* — whenever this model gains Sated from Feeding or from Sate the Kill, one friendly VAMPIRE within 6" also gains 1 Sated. Once per Activation.
-3. ★ **The Red Famine** *(needs Shared Feast)* — while Ascended, its Melee Attacks gain +1 INJURY DICE against any model carrying 1 or more BLOOD MARKERS.
+| 2D6 | Skill | Effect |
+|---|---|---|
+| 2 | Elder's Choice | Choose any skill on this table except the ★. |
+| 3–4 | Blood in the Water | Add 2" to its Movement when it takes a Charge ACTION against a model with 1 or more BLOOD MARKERS. |
+| 5–6 | Sate the Kill | When this model takes an enemy Out of Action with a Melee Attack, it gains 1 Sated (no action, no roll). |
+| 7 | Bloodscent | Its Feed ACTION may target a model within 2" instead of 1". |
+| 8–9 | Shared Feast | Whenever this model gains Sated from a Feed ACTION or from Sate the Kill, one friendly VAMPIRE within 6" also gains 1 Sated. Once per Activation. |
+| 10–11 | Bottomless | It can hold up to 8 Sated instead of 6. At 7–8 Sated it is Blood-Crazed. |
+| 12 | Elder's Choice | Choose any skill on this table except the ★. |
+
+★ **The Red Famine** — while Ascended, its Melee Attacks gain +1 INJURY DICE against any model carrying 1 or more BLOOD MARKERS.
 
 ### NEGRU VODĂ, THE THRONE OF THORNS
 
-*The Black Voivode who ruled these mountains first. His blood is rulership — this ladder grows by holding the leash.*
+*The Black Voivode who ruled these mountains first. His blood is rulership — it grows by holding the leash.*
 
 **Elder Blood**
 
 - **Crown of Dread** *(25👑)* — −1 DICE to all Success Rolls for enemy models within 6". With the bearer's FEAR, melee attacks against it suffer −2 in total. A model cannot suffer this penalty from more than one Crown of Dread.
 
-**Ladder**
+**Bloodline Skill Table**
 
-1. **Seat of Command** — gains the DOMINION keyword.
-2. **The Driven Hunt** *(needs Seat of Command)* — friendly Blood-Crazed models within this model's Leash add +1 DICE to their Melee Attacks.
-3. ★ **The Throne of Thorns** *(needs The Driven Hunt)* — enemies treat the area within 6" of this model as Difficult terrain, and while this model is on the battlefield and not Down, your Warband ignores the Shaken rule.
+| 2D6 | Skill | Effect |
+|---|---|---|
+| 2 | Elder's Choice | Choose any skill on this table except the ★. |
+| 3–4 | Withering Gaze | At the end of its Activation, choose 1 enemy model within 8" and in Line of Sight. That model adds −1 DICE to its next Success Roll. |
+| 5–6 | Seat of Command | Gains the DOMINION keyword. |
+| 7 | Voice of the Voivode | While this model is on the battlefield and not Down, add +1 DICE to your Warband's Morale Checks. |
+| 8–9 | The Driven Hunt | Friendly Blood-Crazed models within 6" of this model add +1 DICE to their Melee Attacks. |
+| 10–11 | Greater Dread | Enemy models within 3" of this model treat all their Success Rolls as Risky Success Rolls. This does not apply to Morale Checks. |
+| 12 | Elder's Choice | Choose any skill on this table except the ★. |
+
+★ **The Throne of Thorns** — enemies treat the area within 6" of this model as Difficult terrain, and while this model is on the battlefield and not Down, your Warband ignores the Shaken rule.
 
 ### CAZIMIR, THE HUNDRED-GRAVED
 
-*Buried a hundred times, risen from every grave. His blood is the curse that will not let the body rest. It climbs by refusing to die.*
+*Buried a hundred times, risen from every grave. His blood is the curse that will not let the body rest. It grows by refusing to die.*
 
 **Elder Blood**
 
 - **Unhallowed Flesh** *(25👑)* — Injury Rolls against this model suffer −1 INJURY DICE, applied after all other modifiers; this can cancel The Betrayed Church bonus.
 
-**Ladder**
+**Bloodline Skill Table**
 
-1. **Knit the Wound** — its REGENERATE value rises by 1.
-2. **Rise from the Mire** *(needs Knit the Wound)* — the first time it is taken Down each game, it immediately stands and may move 3". This does not trigger on a Grave-Law reform.
-3. ★ **The Hundred Graves** *(needs Rise from the Mire)* — the first time this model would be taken Out of Action each game, it is instead removed and reforms at a friendly board edge at the start of your next Turn with 2 Sated. This does not trigger if the wound was caused by a FIRE or BLESSED attack.
+| 2D6 | Skill | Effect |
+|---|---|---|
+| 2 | Elder's Choice | Choose any skill on this table except the ★. |
+| 3–4 | Buried Deep | In the Trauma Step, make two D66 rolls on the Grave-Soil Table for this model and choose which result to use. |
+| 5–6 | Knit the Wound | Its REGENERATE value rises by 1, to a maximum of REGENERATE (3). |
+| 7 | Rise from the Mire | The first time it is taken Down each game, it immediately stands and may move 3". This does not trigger on a Grave-Law reform. |
+| 8–9 | Unquiet Body | Gains TOUGH. A model that already has TOUGH re-rolls this result. |
+| 10–11 | Grave-Chill | The first BLOOD MARKER that would be placed on this model each Turn is not placed. |
+| 12 | Elder's Choice | Choose any skill on this table except the ★. |
+
+★ **The Hundred Graves** — the first time this model would be taken Out of Action each game, it is instead removed and reforms at a friendly board edge at the start of your next Turn with 2 Sated. This does not trigger if the wound was caused by a FIRE or BLESSED attack.
 
 ---
 
@@ -484,6 +513,7 @@ Leech only. A Bled chained at the shoulder, walking where it is walked. Chained 
 |---|---|---|---|---|
 | 6"/Infantry | — | −1 DICE | 0 | 25mm |
 
+**Battlekit:** The Bled may take one of the following: a Knife, a Trench Club, or a Polearm (the pitchfork). It may take no other Battlekit.  
 **Keywords:** DRAGON COURT
 
 **Cattle:** When a Bled is taken Out of Action by an enemy, a friendly vampire within 3" may immediately gain 1 Sated.
@@ -636,7 +666,7 @@ The Order learned in 1462 that an army can be turned without being fought. The P
 - A starting Warband has **700 ducats (👑)**.
 - It must include exactly one **Voivode**, who is its Leader.
 - It may include no more than **6 models with the ELITE keyword**.
-- Each ELITE vampire pledges to one Elder Bloodline (Mara, Negru Vodă, or Cazimir) when it is recruited, and may buy 1 Elder Blood gift from that Elder.
+- Each ELITE vampire pledges to one Elder Bloodline (Mara, Negru Vodă, or Cazimir) when it is recruited, and may buy 1 Elder Blood gift from that Elder. A model that becomes an ELITE vampire during a campaign pledges, and may buy its gift, then.
 - **Limited Potential:** the Shrike and the Leech cannot exceed 7 Experience Points, even if Promoted to ELITE.
 - Mercenaries are hired with Glory (☼) and follow **Neither Shepherd Nor Wolf**.
 - Glory Items are purchased with Glory (☼); see **Glory Items**.
@@ -646,13 +676,79 @@ The Order learned in 1462 that an army can be turned without being fought. The P
 
 ## CAMPAIGN PLAY — THE LONG HUNGER
 
-This replaces the Trauma Step for a Court Warband. All other Campaign Phase steps are unchanged. The herd — the Bled and the Strix — are mortal and live and die by the standard rules. All rates in this rule are provisional.
+These rules apply when a Court of the Dragon Warband plays in a campaign. They replace the Trauma Step for ELITE vampires, change how Court ELITE vampires advance, and add rulings for the Exploration Step. Every other Campaign Phase step is unchanged. The herd — the Bled and the Strix — are mortal and follow the standard rules.
 
-The Thirst: an ELITE vampire never rolls on the Trauma Table and never gains Battle Scars. Instead, in the Trauma Step, if it was taken Out of Action during the game it gains 1 Thirst Marker. 1 Thirst — Fraying: it becomes Blood-Crazed at 4+ Sated instead of 5+. 2 Thirst — Slipping: halve its Leash ranges, both projected and received. 3 Thirst — Lost: replace its entry on your Warband Roster with a Shrike; its Experience and Skills are gone and its Battlekit moves to your Arsenal.
+**Patron.** Each ELITE vampire's Patron is the Elder it pledged to. The Warband's Patron, used for Patron's Visit, is the Voivode's Elder; it does not change if the Voivode is Lost and replaced. A model that is not a VAMPIRE re-rolls any Patron Skill result.
+
+**Advancement.** Court ELITE vampires advance on the standard Skill Tables and on the Bloodline Skill Tables, and may learn their Elder's ★ skill from their 4th Advancement onward. See The Bloodlines.
+
+**The Grave-Soil Table.** An ELITE vampire never rolls on the Trauma Table and never gains Battle Scars. In the Trauma Step, make a D66 roll on the Grave-Soil Table for each ELITE vampire taken Out of Action during the game. Results 13-35 give the model 1 Thirst Marker as well as their effect. Injuries are recorded on the Warband Roster and follow the standard rules: a model suffers each injury only once, and a repeat is re-rolled. 'Tis But a Scratch re-rolls a Grave-Soil result, and War-Luck lets a model take 4 Thirst Markers before it is Lost.
+
+**The Thirst.** Thirst Markers stay on the model until Quenched. 1 Thirst — Fraying: it becomes Blood-Crazed at 4+ Sated instead of 5+. 2 Thirst — Slipping: halve its Leash ranges, both projected and received. 3 Thirst — Lost: replace its entry on your Warband Roster with a Shrike; its Experience and Skills are gone and its Battlekit moves to your Arsenal. A Promoted Shrike that becomes Lost loses ELITE, its Experience and its Skills, and returns to a standard Shrike.
+
+**The Hunger Gives.** A vampire deploys with 1 SATED MARKER for each Thirst Marker it has, to a maximum of 2. This does not apply to the Voivode.
 
 If the Voivode is Lost, promote one Boyar to Voivode — keeping its Experience, Skills and any Battlekit it can legally carry — or recruit a new Voivode at the Quartermaster Step.
 
-Torpor: the Shrike and the Leech make Survival Rolls as normal Troops, but on a 1-2 they are not removed from your roster — they enter Torpor and miss the next battle.
+**Torpor.** The Shrike and the Leech make Survival Rolls as normal Troops, but on a 1-2 they are not removed from your roster — they enter Torpor and miss the next battle.
 
-The Vintage: when your Warband collects Loot in the Exploration Step, you may take any portion of it as Vintage instead of ducats, at 10 ducats = 1 Vintage. Vintage cannot be spent on Battlekit, Glory Items or recruits. In the Quartermaster Step you may spend 10 Vintage to remove 1 Thirst Marker from one vampire, no more than once per Campaign Phase.
+**The Vintage.** When your Warband collects Loot in the Exploration Step, you may take any portion of it as Vintage instead of ducats, at 10 ducats = 1 Vintage. Vintage cannot be spent on Battlekit, Glory Items or recruits. Quench: in the Quartermaster Step you may spend 10 Vintage to remove 1 Thirst Marker from one vampire, no more than once per Campaign Phase. Quenching does not remove the injury that came with the Thirst.
+
+**Grave-Robbers.** When your Warband discovers an Exploration Location it has already discovered, it gains 2 Vintage instead of nothing.
+
+**Promotions.** The Strix cannot be Promoted. A Shrike or Leech that is Promoted pledges to one Elder when it is Promoted; Limited Potential still applies. Any model that pledges after Warband creation may buy its Elder's Elder Blood gift in the Quartermaster Step that follows.
+
+**The Embrace.** A Bled may be Promoted, but does not remain a mortal ELITE. In the next Quartermaster Step, choose one. Embrace it: pay 50 ducats plus the cost of an Order, and replace its entry with a Boyar. It keeps its Experience, pledges to one Elder, may buy that Elder's Elder Blood gift, and begins with 1 Thirst Marker. Cast it back: it loses ELITE and remains a Bled.
+
+**Hunted by Both Sides.** When an enemy Warband takes a Court ELITE vampire Out of Action in a campaign game, that Warband gains +1☼. Heaven pays for apostates, and Hell collects on the debt.
+
+**Exploration.** The Court of the Dragon is not The Court named on the Exploration Location Tables, which is the Court of the Seven-Headed Serpent. Use the Court of the Dragon rulings and Court options below. The Court may always take an option open to any Warband instead.
+
+### The Grave-Soil Table
+
+Bold results carry rules of their own. Every other result has the same effect as the standard Trauma Table result in the same slot, renamed for the dead.
+
+| D66 | Result | Effect | Thirst |
+|---|---|---|---|
+| 11 | **Lost to the Hunger** | It gains Thirst Markers until it is Lost. | To Lost |
+| 12 | **Staked** | The enemy has the head and the heart. Resolve as Captured: your opponent may ransom it back, and if the ransom is paid, treat this result as Grave-Sleep. If no ransom is paid, it misses the next game and the captor gains 2☼. | 2 if not ransomed |
+| 13 | Grave-Palsy | All Success Rolls for this model are Risky Success Rolls. | 1 |
+| 14 | **Consecrated Wound** | A blessed blade's cut that will not close. Its REGENERATE is reduced by 1 (minimum 0). | 1 |
+| 15 | Sun-Blind | −1 DICE to its Ranged Attacks; what the sun burns does not regrow. If it suffers this a second time, it is Lost. | 1 |
+| 16 | The Stake Is Still In | +1 INJURY DICE to Injury Rolls for attacks that target it. | 1 |
+| 21 | Restless in the Coffin | It must be the first model you deploy in any game it takes part in, and loses INFILTRATOR. | 1 |
+| 22 | A Century Forgotten | It can no longer gain Experience. It may be assigned Promotion Dice as if it were a Troop; if one rolls a 6, it regains the ability to gain Experience. | 1 |
+| 23 | Sun-Sick | The first time it is deployed in a game, roll a D6. On a 1–2, −1 DICE to its rolls for the rest of the game. | 1 |
+| 24 | Fear of the Slayer | Write down the enemy Warband. −1 DICE to its Melee Attacks against models from that Warband. | 1 |
+| 25 | Solitary Hunger | It cannot be deployed within 8" of a friendly model. | 1 |
+| 26 | **The Counting** | The strigoi's curse: it must count every spilled seed. At the start of each of its Activations, roll a D6. On a 1 it takes no ACTIONS that Activation. | 1 |
+| 31 | **Sluggish Blood** | While it is in its Base state (0–2 Sated), −2" Movement and −1 DICE to the Risky Success Roll for its Dash ACTIONS. | 1 |
+| 32 | **Blood-Price** | Before you deploy it, spend 1 Vintage or 10👑 from your Strongbox. This does not count towards your Threshold Value. | 1 |
+| 33 | The Elder's Voice | When it is Activated more than 1" from any enemy model, its first ACTION must be a Dash, and the first 3" of that move must be in a straight line away from where it started. If it is Down, it stands and moves 3" in a straight line away. | 1 |
+| 34 | **Thin Blood** | −1 DICE to the Risky Success Roll for its Feed ACTION. | 1 |
+| 35 | Torpor | It cannot be used in the next game. | 1 |
+| 36 | Grave-Robbed | All of its Battlekit is lost, unless it cannot be removed. | 0 |
+| 41–63 | Grave-Sleep | No effect. | 0 |
+| 64 | **Fattened** | Remove 1 Thirst Marker from it. | −1 |
+| 65 | Bitter Vintage | It gains D3 Experience. | 0 |
+| 66 | Grudge of the Blood | Write down the enemy Warband. +1 DICE to its Melee Attacks against models from that Warband. | 0 |
+
+### Exploration — Court of the Dragon
+
+Rulings for Locations that name a Faction or assume Battle Scars, and the Court's own options. A Court option is taken instead of the Location's other options.
+
+| Table · Roll | Location | Court of the Dragon |
+|---|---|---|
+| Common · 4 | Moonshine Stash | Sell, or **Cellar It**: gain 3 Vintage. |
+| Common · 9 | Survivor | Add a Bled with no Battlekit, or **Drain Them**: gain 2 Vintage. |
+| Common · 16 | Sniper's Lair | A Vein-Seeker Rifle. If you cannot take it, gain its Cost in 👑 instead. |
+| Rare · 12 | Ransacked Alchemist Workshop | Curative Fluids remove 1 Thirst Marker from a vampire, but not the injury that came with it. This does not count towards the once-per-Campaign-Phase Quench. |
+| Rare · 32 | Abandoned Resurrection Machines | The Salvaged Resurrection Machine removes 1 Thirst Marker and the injury that came with it from one vampire. |
+| Legendary · 8 | Esoteric Library | The Court may choose **Study**, or **The Scholomance Hand**: in the next Quartermaster Step, one ELITE vampire may buy another Elder's Elder Blood gift at its normal Cost. It gains 1 Thirst Marker. |
+| Legendary · 10 | Hidden Passages | Duplicate, or **The Crypt Road**: choose one model. In every game, it may use the Coffin of Grave-Soil's Buried Advance. |
+| Legendary · 16 | Treasure of the Holies | Score the D3 Campaign Victory Points as normal. Instead of the Glory Item, you may take **Laid Before the Elders**: gain 10 Vintage. |
+| Legendary · 18 | Skull of a Saint | The Screaming Skull option, or **Ground into the Grave-Soil**: one vampire's REGENERATE rises by 1 (maximum 3), and it loses Consecrated Wound if it has it. |
+| Legendary · 23 | Patron's Visit | Exchange ☼ for Campaign Victory Points as normal, or **The Elder Dreams**: one vampire pledged to the Voivode's Elder learns that Elder's ★ now, without waiting for its 4th Advancement. |
+| Legendary · 26 | Sample of Holy DNA | It cannot be given to a VAMPIRE; a Bled or a Mercenary may be treated with it. Or **Grace Drunk Down**: one vampire drinks it, and The Betrayed Church no longer applies to attacks against it. |
+| Legendary · 28 | **A Sealed Crypt** (Court only) | A lesser tomb of the Order. Choose one. Wake the sleeper: add a Boyar to your Warband at no Cost; you pay for its Order as normal, and it has no Battlekit. Drain it: gain 15 Vintage. |
 
