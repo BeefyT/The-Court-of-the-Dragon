@@ -2999,7 +2999,7 @@
           "contextdata": {
             "replace_model": {
               "new_id": "md_dragoncourt_boyar",
-              "new_price": 70,
+              "new_price": 82,
               "self_discount": true
             }
           },
@@ -3032,7 +3032,7 @@
           "contextdata": {
             "replace_model": {
               "new_id": "md_dragoncourt_boyar",
-              "new_price": 75,
+              "new_price": 87,
               "self_discount": true
             }
           },
@@ -3065,7 +3065,7 @@
           "contextdata": {
             "replace_model": {
               "new_id": "md_dragoncourt_boyar",
-              "new_price": 80,
+              "new_price": 92,
               "self_discount": true
             }
           },
@@ -3098,7 +3098,7 @@
           "contextdata": {
             "replace_model": {
               "new_id": "md_dragoncourt_boyar",
-              "new_price": 90,
+              "new_price": 102,
               "self_discount": true
             }
           },

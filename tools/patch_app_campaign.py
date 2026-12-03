@@ -293,7 +293,11 @@ def embrace(slug, order, cost):
           "name": f"The Embrace: {order} (campaign, Promoted Bled only)",
           "source": SRC, "tags": {"trait": True, "homebrew_id": HB},
           "contextdata": {"replace_model": {"new_id": "md_dragoncourt_boyar",
-                                            "new_price": 50 + cost, "self_discount": True}},
+                                            # the model's value after the swap: the
+                                            # Bled's 12 plus what the Embrace cost
+                                            # (tested: new_price sets it outright)
+                                            "new_price": 12 + 50 + cost,
+                                            "self_discount": True}},
           "description": D(
               "Campaign only. A Bled that has been Promoted may be Embraced in the "
               f"next Quartermaster Step: it becomes a Boyar with the Order of the "
