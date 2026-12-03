@@ -14,6 +14,8 @@ text. Shapes follow the app's data snapshot
   explorationlocation           Court-only options on existing Locations, and
                                 A Sealed Crypt on Legendary 28 (an empty roll)
   factionmodelrelationship      the Bled the Survivor Location adds
+  upgrade + modelupgraderel.    The Embrace: a Bled upgrade that swaps it for a
+                                Boyar (the app's replace_model hook)
 
 Rules that have no app type stay as text in the Long Hunger faction rule: the
 Grave-Soil Table (the app's injury table is shared by every faction), Thirst,
@@ -273,7 +275,30 @@ FMR = [{"id": BLED_EXPLORE, "source": SRC, "tags": [], "name": "",
         "mercenary": False, "cost": 12, "cost_type": 0, "restricted_models": [],
         "warband_minimum": 1, "warband_maximum": 1}]
 
+# The Embrace, as a Bled upgrade that swaps the model for a Boyar. Same shape as
+# the official Martyr Penitent resurrection (up_resurrection), which uses the
+# app's replace_model hook. The app cannot check that the Bled was Promoted or
+# that this is a campaign, so the text says so.
+EMBRACE = {"id": f"up_hb{HB}_embrace", "name": "The Embrace (campaign, Promoted Bled only)",
+           "source": SRC, "tags": {"trait": True, "homebrew_id": HB},
+           "contextdata": {"replace_model": {"new_id": "md_dragoncourt_boyar",
+                                             "new_price": 50, "self_discount": True}},
+           "description": D("Campaign only. A Bled that has been Promoted may be "
+                            "Embraced in the next Quartermaster Step: pay 50 ducats "
+                            "plus the cost of an Order, and it becomes a Boyar. It "
+                            "keeps its Experience, pledges to one Elder (and may buy "
+                            "that Elder's Elder Blood gift), and begins with 1 Thirst "
+                            "Marker. Choose its Order after the swap."),
+           "options": [], "keywords": [], "modifiers": []}
+EMBRACE_REL = {"id": f"rel_dragoncourt_md_up_hb{HB}_embrace", "source": SRC, "tags": [],
+               "name": "", "contextdata": [], "options": [],
+               "model_id_set": ["md_dragoncourt_bled"], "upgrade_id": EMBRACE["id"],
+               "cost": 50, "cost_type": 0, "restricted_upgrades": [],
+               "warband_limit": 0, "required_upgrades": []}
+
 ADDITIONS = {
+    "upgrade": [EMBRACE],
+    "modelupgraderelationship": [EMBRACE_REL],
     "skillgroup": SKILLGROUPS,
     "patron": PATRONS,
     "patronrelationship": PATRON_RELS,

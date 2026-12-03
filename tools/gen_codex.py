@@ -480,7 +480,10 @@ def entry_block(mid, rel):
            if mid in r["model_id_set"]
            for u in [B["upgrade"][r["upgrade_id"]]]
            if not (isinstance(u.get("tags"), dict)
-                   and u["tags"].get("special_category") == "bloodline")]
+                   and u["tags"].get("special_category") == "bloodline")
+           # campaign model swaps (The Embrace) are campaign rules, not Orders
+           and not (isinstance(u.get("contextdata"), dict)
+                    and "replace_model" in u["contextdata"])]
     if ups:
         lines.append("**Orders** \u2014 chosen when recruited.\n")
         for u, r in sorted(ups, key=lambda x: x[1]["cost"]):

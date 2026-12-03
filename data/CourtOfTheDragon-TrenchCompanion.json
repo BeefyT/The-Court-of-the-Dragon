@@ -2987,6 +2987,33 @@
           "options": [],
           "keywords": [],
           "modifiers": []
+        },
+        {
+          "id": "up_hb470028_embrace",
+          "name": "The Embrace (campaign, Promoted Bled only)",
+          "source": "homebrew",
+          "tags": {
+            "trait": true,
+            "homebrew_id": 470028
+          },
+          "contextdata": {
+            "replace_model": {
+              "new_id": "md_dragoncourt_boyar",
+              "new_price": 50,
+              "self_discount": true
+            }
+          },
+          "description": [
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "Campaign only. A Bled that has been Promoted may be Embraced in the next Quartermaster Step: pay 50 ducats plus the cost of an Order, and it becomes a Boyar. It keeps its Experience, pledges to one Elder (and may buy that Elder's Elder Blood gift), and begins with 1 Thirst Marker. Choose its Order after the swap."
+            }
+          ],
+          "options": [],
+          "keywords": [],
+          "modifiers": []
         }
       ]
     },
@@ -3136,6 +3163,23 @@
           ],
           "upgrade_id": "up_dc_eb_unhallowedflesh",
           "cost": 25,
+          "cost_type": 0,
+          "restricted_upgrades": [],
+          "warband_limit": 0,
+          "required_upgrades": []
+        },
+        {
+          "id": "rel_dragoncourt_md_up_hb470028_embrace",
+          "source": "homebrew",
+          "tags": [],
+          "name": "",
+          "contextdata": [],
+          "options": [],
+          "model_id_set": [
+            "md_dragoncourt_bled"
+          ],
+          "upgrade_id": "up_hb470028_embrace",
+          "cost": 50,
           "cost_type": 0,
           "restricted_upgrades": [],
           "warband_limit": 0,

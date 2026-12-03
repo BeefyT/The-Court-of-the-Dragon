@@ -13,6 +13,8 @@ No rules change. The v0.12 campaign rules now use Trench Companion's own campaig
 - **Patrons:** Mara, Negru Vodă and Cazimir are app Patrons for the Court of the Dragon. Each offers one Patron Skill, Blood of the Elder, which points to its Bloodline Skill Table, so the table is not listed twice.
 - **Exploration:** Court-only options on Moonshine Stash, Survivor (a free Bled, or Drain Them), Sniper's Lair (Vein-Seeker Rifle), Esoteric Library (Study, The Scholomance Hand) and Skull of a Saint (Screaming Skull, Ground into the Grave-Soil), and A Sealed Crypt on Legendary 28, a roll the official table leaves empty. Like the official faction options, they are listed for every Warband and the app refuses them at the point of choosing for any faction but the Court.
 - **Still rule text only:** the Grave-Soil Table (the app's injury table is shared by every faction), Thirst, Vintage and the Quench, the Embrace, and the Court rulings for Ransacked Alchemist Workshop, Abandoned Resurrection Machines, Hidden Passages, Treasure of the Holies, Patron's Visit and Sample of Holy DNA, whose app entries take no options.
+- **The Embrace in the app:** an upgrade on the Bled, *The Embrace (campaign, Promoted Bled only)*, swaps it for a Boyar using the same mechanism as the official Martyr Penitent resurrection. The app can't check that the Bled was Promoted or that the game is a campaign; the upgrade's text says so.
+- **Bled fixes:** the Bled could take no melee weapon in the app; it now has an explicit Knife / Trench Club / Polearm list. It was also flagged as unable to be Promoted, which would have blocked the Embrace.
 - `tools/patch_app_campaign.py` applies the changes.
 
 ---
