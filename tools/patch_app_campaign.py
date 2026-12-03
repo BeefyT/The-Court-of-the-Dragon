@@ -7,7 +7,8 @@ text. Shapes follow the app's data snapshot
 (github.com/Bob-The-Seagull-King/trenchcompaniondatasnapshot):
 
   patron + patronrelationship   the three Elders, available to the Court only
-  skill (skill_group = patron)  each Elder's Bloodline Skill Table + its star
+  skill                         the Bloodline Skills (in their skillgroup), and
+                                one Patron Skill per Elder pointing at its table
   skillgroup                    the three Bloodline Skill Tables, rollable by
                                 any vampire like the standard tables
   explorationlocation           Court-only options on existing Locations
@@ -99,10 +100,23 @@ def skill(slug, elder, name, roll, text, ctx=None, gift=False):
     out = {"id": f"sk_hb{HB}_{slug}", "name": name + (" (Elder's Gift)" if gift else ""),
            "source": SRC, "tags": {"trait": True, "homebrew_id": HB},
            "contextdata": ctx or {}, "description": D(head, text), "options": [],
-           "skill_group": [sg(elder), pid]}
+           "skill_group": [sg(elder)]}
     if roll:
         out["table_val"] = roll_val(roll)
     return out
+
+
+def patron_skill(elder):
+    """The one Skill each Elder offers as a Patron. Listing the whole table
+    under the Patron as well duplicated it on the Advancement screen."""
+    n = ELDER_NAME[elder]
+    return {"id": f"sk_hb{HB}_bloodof{elder}", "name": f"Blood of {n}",
+            "source": SRC, "tags": {"homebrew_id": HB}, "contextdata": {},
+            "description": D(f"Patron Skill: choose any Skill on the {n} Bloodline "
+                             "Skill Table except the Elder's Gift. A vampire "
+                             f"pledged to another Elder gains 1 Thirst Marker "
+                             "if it does."),
+            "options": [], "skill_group": [f"pt_hb{HB}_{elder}"]}
 
 
 def elders_choice(slug, val):
@@ -176,7 +190,7 @@ SKILLS = [
           "caused by a FIRE or BLESSED attack.", gift=True),
     elders_choice("elderschoice", 2),
     elders_choice("elderschoice_end", 12),
-]
+] + [patron_skill(e) for e in ELDER_NAME]
 
 
 # ---------------------------------------------------------------- exploration

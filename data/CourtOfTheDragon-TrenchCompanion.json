@@ -5722,8 +5722,7 @@
           ],
           "options": [],
           "skill_group": [
-            "sg_hb470028_mara",
-            "pt_hb470028_mara"
+            "sg_hb470028_mara"
           ],
           "table_val": [
             3,
@@ -5755,8 +5754,7 @@
           ],
           "options": [],
           "skill_group": [
-            "sg_hb470028_mara",
-            "pt_hb470028_mara"
+            "sg_hb470028_mara"
           ],
           "table_val": [
             5,
@@ -5788,8 +5786,7 @@
           ],
           "options": [],
           "skill_group": [
-            "sg_hb470028_mara",
-            "pt_hb470028_mara"
+            "sg_hb470028_mara"
           ],
           "table_val": 7
         },
@@ -5818,8 +5815,7 @@
           ],
           "options": [],
           "skill_group": [
-            "sg_hb470028_mara",
-            "pt_hb470028_mara"
+            "sg_hb470028_mara"
           ],
           "table_val": [
             8,
@@ -5851,8 +5847,7 @@
           ],
           "options": [],
           "skill_group": [
-            "sg_hb470028_mara",
-            "pt_hb470028_mara"
+            "sg_hb470028_mara"
           ],
           "table_val": [
             10,
@@ -5884,8 +5879,7 @@
           ],
           "options": [],
           "skill_group": [
-            "sg_hb470028_mara",
-            "pt_hb470028_mara"
+            "sg_hb470028_mara"
           ]
         },
         {
@@ -5913,8 +5907,7 @@
           ],
           "options": [],
           "skill_group": [
-            "sg_hb470028_negruvoda",
-            "pt_hb470028_negruvoda"
+            "sg_hb470028_negruvoda"
           ],
           "table_val": [
             3,
@@ -5952,8 +5945,7 @@
           ],
           "options": [],
           "skill_group": [
-            "sg_hb470028_negruvoda",
-            "pt_hb470028_negruvoda"
+            "sg_hb470028_negruvoda"
           ],
           "table_val": [
             5,
@@ -5985,8 +5977,7 @@
           ],
           "options": [],
           "skill_group": [
-            "sg_hb470028_negruvoda",
-            "pt_hb470028_negruvoda"
+            "sg_hb470028_negruvoda"
           ],
           "table_val": 7
         },
@@ -6015,8 +6006,7 @@
           ],
           "options": [],
           "skill_group": [
-            "sg_hb470028_negruvoda",
-            "pt_hb470028_negruvoda"
+            "sg_hb470028_negruvoda"
           ],
           "table_val": [
             8,
@@ -6048,8 +6038,7 @@
           ],
           "options": [],
           "skill_group": [
-            "sg_hb470028_negruvoda",
-            "pt_hb470028_negruvoda"
+            "sg_hb470028_negruvoda"
           ],
           "table_val": [
             10,
@@ -6081,8 +6070,7 @@
           ],
           "options": [],
           "skill_group": [
-            "sg_hb470028_negruvoda",
-            "pt_hb470028_negruvoda"
+            "sg_hb470028_negruvoda"
           ]
         },
         {
@@ -6110,8 +6098,7 @@
           ],
           "options": [],
           "skill_group": [
-            "sg_hb470028_cazimir",
-            "pt_hb470028_cazimir"
+            "sg_hb470028_cazimir"
           ],
           "table_val": [
             3,
@@ -6143,8 +6130,7 @@
           ],
           "options": [],
           "skill_group": [
-            "sg_hb470028_cazimir",
-            "pt_hb470028_cazimir"
+            "sg_hb470028_cazimir"
           ],
           "table_val": [
             5,
@@ -6176,8 +6162,7 @@
           ],
           "options": [],
           "skill_group": [
-            "sg_hb470028_cazimir",
-            "pt_hb470028_cazimir"
+            "sg_hb470028_cazimir"
           ],
           "table_val": 7
         },
@@ -6212,8 +6197,7 @@
           ],
           "options": [],
           "skill_group": [
-            "sg_hb470028_cazimir",
-            "pt_hb470028_cazimir"
+            "sg_hb470028_cazimir"
           ],
           "table_val": [
             8,
@@ -6245,8 +6229,7 @@
           ],
           "options": [],
           "skill_group": [
-            "sg_hb470028_cazimir",
-            "pt_hb470028_cazimir"
+            "sg_hb470028_cazimir"
           ],
           "table_val": [
             10,
@@ -6278,8 +6261,7 @@
           ],
           "options": [],
           "skill_group": [
-            "sg_hb470028_cazimir",
-            "pt_hb470028_cazimir"
+            "sg_hb470028_cazimir"
           ]
         },
         {
@@ -6328,6 +6310,69 @@
             "sg_hb470028_mara",
             "sg_hb470028_negruvoda",
             "sg_hb470028_cazimir"
+          ]
+        },
+        {
+          "id": "sk_hb470028_bloodofmara",
+          "name": "Blood of Mara",
+          "source": "homebrew",
+          "tags": {
+            "homebrew_id": 470028
+          },
+          "contextdata": {},
+          "description": [
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "Patron Skill: choose any Skill on the Mara Bloodline Skill Table except the Elder's Gift. A vampire pledged to another Elder gains 1 Thirst Marker if it does."
+            }
+          ],
+          "options": [],
+          "skill_group": [
+            "pt_hb470028_mara"
+          ]
+        },
+        {
+          "id": "sk_hb470028_bloodofnegruvoda",
+          "name": "Blood of Negru Voda",
+          "source": "homebrew",
+          "tags": {
+            "homebrew_id": 470028
+          },
+          "contextdata": {},
+          "description": [
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "Patron Skill: choose any Skill on the Negru Voda Bloodline Skill Table except the Elder's Gift. A vampire pledged to another Elder gains 1 Thirst Marker if it does."
+            }
+          ],
+          "options": [],
+          "skill_group": [
+            "pt_hb470028_negruvoda"
+          ]
+        },
+        {
+          "id": "sk_hb470028_bloodofcazimir",
+          "name": "Blood of Cazimir",
+          "source": "homebrew",
+          "tags": {
+            "homebrew_id": 470028
+          },
+          "contextdata": {},
+          "description": [
+            {
+              "tags": {
+                "desc_type": "default"
+              },
+              "content": "Patron Skill: choose any Skill on the Cazimir Bloodline Skill Table except the Elder's Gift. A vampire pledged to another Elder gains 1 Thirst Marker if it does."
+            }
+          ],
+          "options": [],
+          "skill_group": [
+            "pt_hb470028_cazimir"
           ]
         }
       ]
